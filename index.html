@@ -1,0 +1,3795 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Разговорник — English и Español</title>
+  <meta name="description" content="Офлайн-разговорник (PWA) с русского на английский и испанский для круиза и путешествий: такси, аэропорт, еда, магазины и помощь." />
+  <meta property="og:title" content="Разговорник — English и Español" />
+  <meta property="og:description" content="Офлайн-разговорник (PWA) с русского на английский и испанский для круиза и путешествий." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Mobile & iOS Safari PWA tags -->
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b4f6c" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c171d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Разговорник" />
+
+  <style>
+    :root {
+      --bg: #eef3f6;
+      --bg-elev: #e4ecf1;
+      --card: #ffffff;
+      --ink: #12242f;
+      --muted: #566d7c;
+      --sea: #0b4f6c;
+      --sea-hover: #083d54;
+      --sea-soft: #e0eef4;
+      --sea-ink: #ffffff;
+      --coral: #d9532b;
+      --coral-hover: #b8421f;
+      --coral-soft: #fdeee8;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --green: #0f766e;
+      --green-soft: #e6f4f2;
+      --line: #d4dfe6;
+      --chip: #ffffff;
+      --chip-on: #0b4f6c;
+      --chip-on-ink: #ffffff;
+      --trans: #0b4f6c;
+      --star: #d97706;
+      --shadow: 0 2px 6px rgba(11, 79, 108, .08);
+      --shadow-lg: 0 12px 32px rgba(11, 79, 108, .18);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c171d;
+        --bg-elev: #112029;
+        --card: #15242d;
+        --ink: #e8f1f5;
+        --muted: #98b1be;
+        --sea: #1a7ba3;
+        --sea-hover: #218fbb;
+        --sea-soft: #173444;
+        --coral: #ff7347;
+        --coral-hover: #ff8862;
+        --coral-soft: #33201a;
+        --amber: #fbbf24;
+        --amber-soft: #362812;
+        --green: #2dd4bf;
+        --green-soft: #132e2c;
+        --line: #263b47;
+        --chip: #15242d;
+        --chip-on: #1a7ba3;
+        --chip-on-ink: #ffffff;
+        --trans: #7fc7e3;
+        --star: #fbbf24;
+        --shadow: 0 1px 4px rgba(0, 0, 0, .25);
+        --shadow-lg: 0 16px 40px rgba(0, 0, 0, .48);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+      min-height: 100vh;
+      padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; min-height: 44px; touch-action: manipulation; }
+
+    /* Top app bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--sea);
+      color: #fff;
+      padding: max(10px, env(safe-area-inset-top, 0px)) 14px 10px;
+      box-shadow: 0 2px 10px rgba(11, 79, 108, .22);
+    }
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: #0b4f6c;
+      box-shadow: 0 0 0 1.5px rgba(255,255,255,.28);
+    }
+    .brand-title {
+      min-width: 0;
+    }
+    .brand-title h1 {
+      font-size: 1.12rem;
+      margin: 0;
+      line-height: 1.15;
+      font-weight: 750;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: .76rem;
+      opacity: .84;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid rgba(255,255,255,.32);
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      border-radius: 11px;
+      padding: 0 11px;
+      min-height: 40px;
+      font-size: .86rem;
+      font-weight: 600;
+      transition: background .15s, transform .1s;
+    }
+    .top-btn:hover { background: rgba(255,255,255,.22); }
+    .top-btn:active { transform: scale(.97); }
+    .top-btn.install-btn {
+      background: #fff;
+      color: #0b4f6c;
+      border-color: #fff;
+      font-weight: 700;
+    }
+    .top-btn.install-btn:hover { background: #e8f3f8; }
+    .top-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .top-btn .lbl-hide-xs { display: inline; }
+    @media (max-width: 440px) {
+      .top-btn .lbl-hide-xs { display: none; }
+      .top-btn { padding: 0 9px; }
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+    }
+
+    /* Connectivity / update notice */
+    .banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: .88rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+    }
+    .banner.show { display: flex; }
+    .banner.offline {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(180, 83, 9, .28);
+    }
+    .banner.update {
+      background: var(--sea-soft);
+      color: var(--trans);
+      border-color: var(--sea);
+    }
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .banner-left svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .banner button {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: none;
+      background: var(--sea);
+      color: #fff;
+      font-size: .84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .route {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+    .route b { color: var(--ink); }
+
+    /* Language switch */
+    .lang {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin: 0 0 8px;
+    }
+    .lang button {
+      border: 2px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 10px 11px;
+      text-align: left;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      transition: border-color .15s, background .15s, transform .1s;
+    }
+    .lang button:active { transform: scale(.985); }
+    .lang button > span:first-child { min-width: 0; }
+    .lang button .big {
+      font-size: 1.08rem;
+      font-weight: 750;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lang button .small {
+      font-size: .78rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lang button .code-badge {
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      padding: 4px 7px;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .lang button[aria-pressed="true"] {
+      border-color: var(--sea);
+      background: var(--sea);
+      color: var(--sea-ink);
+    }
+    .lang button[aria-pressed="true"] .small { color: #d0e8f2; }
+    .lang button[aria-pressed="true"] .code-badge {
+      background: rgba(255,255,255,.22);
+      color: #fff;
+    }
+    .lang-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+    .lang-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px dashed var(--line);
+      background: var(--card);
+      color: var(--trans);
+      border-radius: 10px;
+      padding: 0 11px;
+      min-height: 36px;
+      font-size: .83rem;
+      font-weight: 700;
+      transition: border-color .15s, background .15s;
+    }
+    .lang-tool-btn:hover { border-style: solid; border-color: var(--sea); background: var(--sea-soft); }
+    .lang-tool-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .lang-sync-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--sea-soft);
+      border: 1.5px solid var(--sea);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 0 0 10px;
+      font-size: .86rem;
+      color: var(--ink);
+    }
+    .lang-sync-bar.show { display: flex; }
+    .lang-sync-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-sync-actions button {
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--sea);
+      background: var(--sea);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .lang-sync-actions button.ghost {
+      background: var(--card);
+      color: var(--trans);
+    }
+    .untranslated-box {
+      background: var(--bg);
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: .86rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .untranslated-box button {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--sea);
+      background: var(--sea-soft);
+      color: var(--trans);
+      font-size: .8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* SOS + Trip card row */
+    .quick-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    @media (min-width: 600px) {
+      .quick-row { grid-template-columns: 1.35fr 1fr; }
+    }
+    .sos-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--coral);
+      color: #fff;
+      font-weight: 750;
+      font-size: 1rem;
+      padding: 13px 16px;
+      min-height: 54px;
+      box-shadow: 0 3px 10px rgba(217, 83, 43, .28);
+      transition: background .15s, transform .1s;
+    }
+    .sos-btn:hover { background: var(--coral-hover); }
+    .sos-btn:active { transform: scale(.985); }
+    .sos-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .trip-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      min-height: 54px;
+      text-align: left;
+      box-shadow: var(--shadow);
+      transition: border-color .15s, transform .1s;
+    }
+    .trip-btn:hover { border-color: var(--sea); }
+    .trip-btn:active { transform: scale(.985); }
+    .trip-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .trip-btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sea-soft);
+      color: var(--trans);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .trip-btn-icon svg { width: 18px; height: 18px; }
+    .trip-btn-title { font-size: .92rem; font-weight: 700; display: block; line-height: 1.2; }
+    .trip-btn-sub {
+      font-size: .79rem;
+      color: var(--muted);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-ico {
+      position: absolute;
+      left: 14px;
+      width: 20px;
+      height: 20px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search {
+      width: 100%;
+      font-size: 1.02rem;
+      padding: 13px 46px 13px 44px;
+      border-radius: var(--radius);
+      border: 2px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      min-height: 52px;
+      box-shadow: var(--shadow);
+    }
+    .search:focus { outline: none; border-color: var(--sea); }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 38px;
+      height: 38px;
+      min-height: 38px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: flex; }
+    .search-clear svg { width: 18px; height: 18px; }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 7px;
+      margin: 12px -14px 4px;
+      padding: 2px 14px 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    @media (min-width: 680px) {
+      .chips { flex-wrap: wrap; overflow-x: visible; margin: 12px 0 4px; padding: 0; }
+    }
+    .chips button {
+      border: 1.5px solid var(--line);
+      background: var(--chip);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: .92rem;
+      font-weight: 550;
+      min-height: 42px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .15s, border-color .15s;
+    }
+    .chips button[aria-pressed="true"] {
+      background: var(--chip-on);
+      color: var(--chip-on-ink);
+      border-color: var(--chip-on);
+      font-weight: 700;
+    }
+    .chips button .cnt {
+      font-size: .78rem;
+      opacity: .72;
+    }
+    .chips button.fav-chip svg {
+      width: 15px;
+      height: 15px;
+      color: var(--star);
+    }
+    .chips button.fav-chip[aria-pressed="true"] svg { color: #fde68a; }
+
+    /* Meta bar */
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 2px 6px;
+    }
+    .count {
+      color: var(--muted);
+      font-size: .86rem;
+      margin: 0;
+    }
+    .add-phrase-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--trans);
+      border-radius: 10px;
+      padding: 0 11px;
+      min-height: 36px;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+    .add-phrase-link svg { width: 15px; height: 15px; }
+
+    h2.cat {
+      font-size: 1.08rem;
+      margin: 20px 2px 10px;
+      color: var(--sea);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    @media (prefers-color-scheme: dark) { h2.cat { color: var(--trans); } }
+    h2.cat::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      transition: border-color .15s;
+    }
+    .card.custom-card { border-left: 4px solid var(--green); }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ru {
+      font-size: .95rem;
+      color: var(--muted);
+      line-height: 1.35;
+      flex: 1;
+    }
+    .card-icons {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin: -4px -6px 0 0;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      min-height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .12s, color .12s, transform .1s;
+    }
+    .icon-btn:hover { background: var(--bg-elev); }
+    .icon-btn:active { transform: scale(.92); }
+    .icon-btn svg { width: 19px; height: 19px; }
+    .icon-btn.fav-on { color: var(--star); }
+    .icon-btn.del-btn:hover { color: var(--coral); }
+
+    .tr {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .pron {
+      font-size: .92rem;
+      color: var(--trans);
+      line-height: 1.35;
+    }
+    .pron::before {
+      content: "произносится: ";
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .acts {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .acts button {
+      flex: 1;
+      border-radius: 11px;
+      border: 1.5px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: .92rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background .15s, border-color .15s, transform .1s;
+    }
+    .acts button svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .acts button.listen {
+      background: var(--sea);
+      border-color: var(--sea);
+      color: #fff;
+      font-weight: 650;
+    }
+    .acts button.listen:hover { background: var(--sea-hover); }
+    .acts button.listen.speaking {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .acts button.show-btn:hover { border-color: var(--sea); background: var(--sea-soft); }
+    .acts button:active { transform: scale(.975); }
+
+    .empty {
+      background: var(--card);
+      border: 1.5px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+    .empty b { color: var(--ink); }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.55;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    footer b { color: var(--ink); }
+    .footer-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: .82rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 650;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .badge.warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Fullscreen Show-to-Person Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: #0b4f6c;
+      color: #fff;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      padding: max(18px, env(safe-area-inset-top, 0px)) 20px max(22px, env(safe-area-inset-bottom, 0px));
+    }
+    .overlay.sos-mode { background: #a93215; }
+    .overlay.open { display: flex; }
+    .o-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .o-lang-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,.16);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .o-lang-switch button {
+      min-height: 36px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 700;
+    }
+    .o-lang-switch button[aria-pressed="true"] {
+      background: #fff;
+      color: #0b4f6c;
+    }
+    .overlay.sos-mode .o-lang-switch button[aria-pressed="true"] {
+      color: #a93215;
+    }
+    .o-close-top {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,.45);
+      background: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .o-close-top svg { width: 22px; height: 22px; }
+    .o-sos-pills {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .overlay.sos-mode .o-sos-pills { display: flex; }
+    .o-sos-pills button {
+      min-height: 36px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,.5);
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .o-sos-pills button.active {
+      background: #fff;
+      color: #a93215;
+      border-color: #fff;
+    }
+    .o-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 6px;
+      overflow-y: auto;
+    }
+    .o-ru {
+      font-size: 1.08rem;
+      opacity: .9;
+      margin-bottom: 14px;
+      max-width: 680px;
+    }
+    .o-tr {
+      font-size: clamp(2rem, 8.5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.18;
+      max-width: 820px;
+      word-break: break-word;
+    }
+    .o-pron {
+      opacity: .88;
+      font-size: 1.08rem;
+      margin-top: 18px;
+      max-width: 680px;
+    }
+    .o-btns {
+      display: grid;
+      grid-template-columns: 1.2fr .9fr .9fr;
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .o-btns { grid-template-columns: 1fr 1fr; }
+      .o-btns .o-copy { grid-column: span 2; }
+    }
+    .overlay .o-btns button {
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,.55);
+      background: transparent;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 650;
+      padding: 12px;
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .overlay .o-btns button svg { width: 19px; height: 19px; }
+    .overlay .o-btns button.primary {
+      background: #fff;
+      color: #0b4f6c;
+      font-weight: 750;
+      border-color: #fff;
+    }
+    .overlay.sos-mode .o-btns button.primary { color: #a93215; }
+
+    /* Modal Dialogs (Settings, Trip Card, Custom Phrase, iOS Guide) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 30, .62);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 18px max(22px, env(safe-area-inset-bottom, 0px));
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line);
+    }
+    @media (min-width: 600px) {
+      .modal { border-radius: 20px; padding: 22px; }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 750;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 650;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 46px;
+      font-size: .98rem;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--sea);
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 440px) {
+      .field-grid { grid-template-columns: 1fr; }
+    }
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      background: var(--sea);
+      color: #fff;
+      font-weight: 700;
+      font-size: .98rem;
+      padding: 12px 16px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn-primary:hover { background: var(--sea-hover); }
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 650;
+      font-size: .94rem;
+      padding: 11px 14px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn-secondary:hover { border-color: var(--sea); background: var(--sea-soft); }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .seg button {
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 10px;
+      font-size: .88rem;
+      font-weight: 650;
+      min-height: 42px;
+    }
+    .seg button[aria-pressed="true"] {
+      background: var(--sea);
+      border-color: var(--sea);
+      color: #fff;
+    }
+    .section-divider {
+      margin: 16px 0;
+      border: none;
+      border-top: 1px solid var(--line);
+    }
+    .help-text {
+      font-size: .84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 6px 0 0;
+    }
+    .ios-steps {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ios-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: .92rem;
+      line-height: 1.4;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--sea);
+      color: #fff;
+      font-weight: 800;
+      font-size: .84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      background: #12242f;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: .9rem;
+      font-weight: 600;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Trip card preview items */
+    .trip-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .trip-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .trip-item-label { font-size: .78rem; color: var(--muted); }
+    .trip-item-val { font-size: 1rem; font-weight: 700; word-break: break-word; }
+    .trip-item button {
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--trans);
+      white-space: nowrap;
+    }
+    .translate-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: -2px 0 14px;
+    }
+    .btn-translate {
+      width: 100%;
+      border: 1.5px solid var(--sea);
+      border-radius: 12px;
+      background: var(--sea-soft);
+      color: var(--trans);
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 11px 14px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background .15s, border-color .15s, opacity .15s;
+    }
+    .btn-translate:hover:not(:disabled) {
+      background: var(--sea);
+      color: #fff;
+    }
+    .btn-translate:disabled {
+      opacity: .7;
+      cursor: wait;
+    }
+    .btn-translate svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .tr-status {
+      display: none;
+      font-size: .84rem;
+      line-height: 1.4;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .tr-status.show { display: block; }
+    .tr-status.ok { background: var(--green-soft); color: var(--green); }
+    .tr-status.warn { background: var(--amber-soft); color: var(--amber); }
+    .tr-status.err { background: var(--coral-soft); color: var(--coral); }
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .field-label-row label { margin-bottom: 0; }
+    .mini-link {
+      border: none;
+      background: transparent;
+      color: var(--trans);
+      font-size: .8rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      min-height: 28px;
+      border-radius: 7px;
+    }
+    .mini-link:hover { background: var(--sea-soft); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.3px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      flex-shrink: 0;
+    }
+    /* Language modal tabs, presets, progress, guide */
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-tabs button {
+      min-height: 40px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .modal-tabs button[aria-selected="true"] {
+      background: var(--card);
+      color: var(--sea);
+      box-shadow: var(--shadow);
+    }
+    @media (prefers-color-scheme: dark) {
+      .modal-tabs button[aria-selected="true"] { color: var(--trans); }
+    }
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .preset-chip {
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 11px;
+      min-height: 36px;
+      font-size: .84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .preset-chip:hover { border-color: var(--sea); background: var(--sea-soft); }
+    .preset-chip.added { opacity: .52; }
+    .preset-chip .pcode {
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      font-size: .88rem;
+      line-height: 1.38;
+      cursor: pointer;
+    }
+    .check-row input { width: 19px; height: 19px; margin-top: 1px; accent-color: var(--sea); flex-shrink: 0; }
+    .progress-box {
+      display: none;
+      background: var(--bg);
+      border: 1.5px solid var(--sea);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .progress-box.show { display: block; }
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sea);
+      border-radius: 999px;
+      transition: width .2s ease;
+    }
+    .progress-note { font-size: .8rem; color: var(--muted); margin-top: 7px; }
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 4px 0 14px;
+    }
+    .guide-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 13px;
+    }
+    .guide-card-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 750;
+      font-size: .95rem;
+      margin-bottom: 5px;
+    }
+    .guide-card p, .guide-card ul {
+      margin: 0;
+      font-size: .86rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+    .guide-card ul { padding-left: 18px; margin-top: 4px; }
+    .guide-card b { color: var(--ink); }
+    .guide-card code {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: .82rem;
+      color: var(--trans);
+    }
+    .lang-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lang-manage-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lang-manage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lang-manage-name { font-weight: 700; font-size: .95rem; }
+    .lang-manage-meta { font-size: .79rem; color: var(--muted); }
+    .lang-manage-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-manage-btns button {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      font-size: .8rem;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .lang-manage-btns button.primary-sm {
+      background: var(--sea-soft);
+      border-color: var(--sea);
+      color: var(--trans);
+    }
+    .lang-manage-btns button.danger-sm {
+      border-color: rgba(217, 83, 43, .4);
+      color: var(--coral);
+    }
+    .lang-manage-btns button.danger-solid {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+    }
+    .o-lang-switch { flex-wrap: wrap; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="brand-icon" src="/pwa-192x192.png" alt="Разговорник" width="36" height="36" />
+      <div class="brand-title">
+        <h1>Разговорник</h1>
+        <div class="brand-sub">English и Español · офлайн</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="top-btn install-btn" id="btn-install" hidden aria-label="Установить приложение">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="lbl-hide-xs">Установить</span>
+      </button>
+      <button class="top-btn" id="btn-settings" aria-label="Настройки, скорость речи и резервная копия">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="lbl-hide-xs">Меню</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="banner offline" id="banner-offline" role="status">
+    <span class="banner-left">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      Офлайн-режим — все фразы доступны без интернета
+    </span>
+  </div>
+
+  <div class="banner update" id="banner-update" role="status">
+    <span class="banner-left">Доступна обновлённая версия</span>
+    <button id="btn-apply-update" type="button">Обновить</button>
+  </div>
+
+  <p class="route" id="route-desc">Фразы с русского на <b>английский</b> и <b>испанский</b> — на корабле и на берегу: такси, аэропорт, магазины, еда и помощь.</p>
+
+  <div class="lang" id="lang-grid" role="group" aria-label="Язык перевода">
+    <button id="btn-en" aria-pressed="true" type="button">
+      <span><span class="big">English</span><span class="small">английский язык</span></span>
+      <span class="code-badge">EN</span>
+    </button>
+    <button id="btn-es" aria-pressed="false" type="button">
+      <span><span class="big">Español</span><span class="small">испанский язык</span></span>
+      <span class="code-badge">ES</span>
+    </button>
+  </div>
+
+  <div class="lang-tools">
+    <button class="lang-tool-btn" id="btn-open-add-lang" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Добавить язык
+    </button>
+    <button class="lang-tool-btn" id="btn-open-lang-guide" type="button" style="border-style:solid;background:transparent">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Инструкция по языкам
+    </button>
+  </div>
+
+  <div class="lang-sync-bar" id="lang-sync-bar" role="status">
+    <span id="lang-sync-text">Переведено 0 из 205 фраз</span>
+    <div class="lang-sync-actions">
+      <button type="button" id="btn-sync-active-lang">Доперевести онлайн</button>
+      <button type="button" class="ghost" id="btn-sync-guide">Инструкция</button>
+    </div>
+  </div>
+
+  <div class="quick-row">
+    <button class="sos-btn" id="sos-btn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Мне нужна помощь — крупно
+    </button>
+    <button class="trip-btn" id="trip-btn" type="button">
+      <span class="trip-btn-left">
+        <span class="trip-btn-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+        </span>
+        <span>
+          <span class="trip-btn-title">Моя памятка</span>
+          <span class="trip-btn-sub" id="trip-summary">Корабль, каюта, адрес, телефон</span>
+        </span>
+      </span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted);flex-shrink:0"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="search-wrap">
+    <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="search" id="search" type="search" placeholder="Найти фразу: такси, чек, багаж…" aria-label="Поиск фразы" autocomplete="off" />
+    <button class="search-clear" id="search-clear" type="button" aria-label="Очистить поиск">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Разделы"></div>
+
+  <div class="meta-bar">
+    <p class="count" id="count"></p>
+    <button class="add-phrase-link" id="btn-add-phrase" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Своя фраза
+    </button>
+  </div>
+
+  <div id="list"></div>
+
+  <footer>
+    <b>Как пользоваться без интернета.</b> Установите разговорник на экран телефона кнопкой «Установить» — все фразы сохраняются прямо в приложении, интернет в море и за границей не нужен.
+    Кнопка «Слушать» использует встроенный синтез речи телефона; чтобы голос работал офлайн, заранее скачайте в настройках устройства пакеты <b>English</b> и <b>Español</b>.
+    Кнопка «Крупно» разворачивает фразу на весь экран и удерживает подсветку активной, чтобы удобно показать текст таксисту, продавцу или врачу.
+    <div class="footer-status">
+      <span class="badge" id="sw-status"><span class="dot"></span><span id="sw-status-text">Готов к офлайну</span></span>
+      <span id="storage-hint">Избранное, свои фразы и памятка хранятся только на этом устройстве.</span>
+    </div>
+  </footer>
+</main>
+
+<!-- Fullscreen Show-to-Person Overlay -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Фраза крупно">
+  <div class="o-top">
+    <div class="o-lang-switch" id="o-lang-switch" role="group" aria-label="Язык на экране">
+      <button id="o-btn-en" type="button" aria-pressed="true">EN</button>
+      <button id="o-btn-es" type="button" aria-pressed="false">ES</button>
+    </div>
+    <button class="o-close-top" id="o-close-top" type="button" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="o-sos-pills" id="o-sos-pills"></div>
+  <div class="o-body">
+    <div class="o-ru" id="o-ru"></div>
+    <div class="o-tr" id="o-tr"></div>
+    <div class="o-pron" id="o-pron"></div>
+  </div>
+  <div class="o-btns">
+    <button class="primary" id="o-listen" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      Слушать
+    </button>
+    <button id="o-slow" type="button">Медленно</button>
+    <button class="o-copy" id="o-close" type="button">Закрыть</button>
+  </div>
+</div>
+
+<!-- Trip Card Modal -->
+<div class="modal-backdrop" id="modal-trip" role="dialog" aria-modal="true" aria-labelledby="trip-title">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="trip-title">Моя памятка</h3>
+      <button class="icon-btn" data-close="modal-trip" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="trip-preview" id="trip-preview"></div>
+    <form id="trip-form">
+      <div class="field">
+        <label for="trip-ship">Название корабля / круизной линии</label>
+        <input id="trip-ship" type="text" placeholder="Например: MSC World Europa" />
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="trip-cabin">Номер каюты</label>
+          <input id="trip-cabin" type="text" placeholder="Например: 10244" />
+        </div>
+        <div class="field">
+          <label for="trip-phone">Экстренный телефон</label>
+          <input id="trip-phone" type="tel" placeholder="+358 ..." />
+        </div>
+      </div>
+      <div class="field">
+        <label for="trip-hotel">Адрес отеля / порта возврата</label>
+        <input id="trip-hotel" type="text" placeholder="Например: Cruise Terminal, Gate B" />
+      </div>
+      <button class="btn-primary" type="submit">Сохранить памятку</button>
+      <p class="help-text">Заполните заранее — сможете в один клик показать крупно таксисту или на стойке информации. Данные хранятся только на вашем телефоне.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Add / Edit Custom Phrase Modal -->
+<div class="modal-backdrop" id="modal-add" role="dialog" aria-modal="true" aria-labelledby="add-title">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="add-title">Добавить свою фразу</h3>
+      <button class="icon-btn" data-close="modal-add" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="add-form">
+      <input id="edit-phrase-id" type="hidden" value="" />
+      <div class="field">
+        <label for="new-cat">Раздел</label>
+        <select id="new-cat"></select>
+      </div>
+      <div class="field">
+        <label for="new-ru">По-русски *</label>
+        <input id="new-ru" type="text" required placeholder="Например: Отвезите нас к терминалу 3" />
+      </div>
+      <div class="translate-bar">
+        <button class="btn-translate" id="btn-auto-translate" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="auto-tr-label">Перевести из интернета (EN + ES)</span>
+        </button>
+        <div class="tr-status" id="tr-status" role="status" aria-live="polite"></div>
+      </div>
+      <div class="field">
+        <label for="new-en">English (перевод)</label>
+        <input id="new-en" type="text" placeholder="Take us to Terminal 3" />
+      </div>
+      <div class="field">
+        <div class="field-label-row">
+          <label for="new-et">English (как произносится)</label>
+          <button class="mini-link" id="btn-pron-en" type="button">Подобрать</button>
+        </div>
+        <input id="new-et" type="text" placeholder="тэйк ас ту тёрминал сри" />
+      </div>
+      <div class="field">
+        <label for="new-es">Español (перевод)</label>
+        <input id="new-es" type="text" placeholder="Llévenos a la Terminal 3" />
+      </div>
+      <div class="field">
+        <div class="field-label-row">
+          <label for="new-st">Español (как произносится)</label>
+          <button class="mini-link" id="btn-pron-es" type="button">Подобрать</button>
+        </div>
+        <input id="new-st" type="text" placeholder="ЛЬЕ-ве-нос а ла тер-ми-НАЛЬ трес" />
+      </div>
+      <div id="extra-lang-fields"></div>
+      <button class="btn-primary" id="btn-save-phrase" type="submit">Сохранить фразу</button>
+      <p class="help-text">Без интернета перевод и произношение можно ввести вручную — фраза сохранится прямо на телефоне.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Add Language & Detailed Guide Modal -->
+<div class="modal-backdrop" id="modal-lang" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="lang-modal-title">Языки разговорника</h3>
+      <button class="icon-btn" data-close="modal-lang" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-tabs" role="tablist">
+      <button type="button" role="tab" id="tab-lang-add" aria-selected="true">Добавить язык</button>
+      <button type="button" role="tab" id="tab-lang-guide" aria-selected="false">Инструкция</button>
+    </div>
+
+    <div id="panel-lang-add">
+      <div class="field">
+        <label>Быстрый выбор популярного языка</label>
+        <div class="preset-grid" id="lang-presets"></div>
+      </div>
+
+      <form id="add-lang-form">
+        <div class="field-grid">
+          <div class="field">
+            <label for="lang-name">Название на языке *</label>
+            <input id="lang-name" type="text" required placeholder="Например: Italiano" />
+          </div>
+          <div class="field">
+            <label for="lang-ru">Название по-русски</label>
+            <input id="lang-ru" type="text" placeholder="итальянский язык" />
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="lang-code">Код языка (ISO 639-1) *</label>
+            <input id="lang-code" type="text" required maxlength="5" placeholder="it" pattern="[a-zA-Z]{2,3}(-[a-zA-Z]{2})?" />
+          </div>
+          <div class="field">
+            <label for="lang-tts">Код голоса для озвучки</label>
+            <input id="lang-tts" type="text" maxlength="10" placeholder="it-IT" />
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="lang-auto-fetch" checked />
+          <span><b>Сразу перевести все фразы из интернета</b> и сохранить их на телефон для офлайн-работы.</span>
+        </label>
+
+        <div class="tr-status" id="lang-status" role="status" aria-live="polite" style="margin-bottom:10px"></div>
+
+        <div class="progress-box" id="lang-progress-box">
+          <div class="progress-top">
+            <span id="lang-progress-title">Переводим фразы…</span>
+            <span id="lang-progress-count">0 / 0</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="lang-progress-fill"></div></div>
+          <div class="progress-note" id="lang-progress-note">Не закрывайте окно, пока идёт загрузка. Готовые фразы сразу сохраняются на телефон.</div>
+          <div style="margin-top:8px">
+            <button type="button" class="btn-secondary" id="btn-cancel-bulk" style="min-height:38px">Остановить (сохранить уже переведённое)</button>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="btn-submit-lang" type="submit">Добавить язык</button>
+      </form>
+      <p class="help-text">Нужны подробности про коды языков, офлайн-голоса или перенос на другой телефон? Откройте вкладку <b>«Инструкция»</b> выше.</p>
+    </div>
+
+    <div id="panel-lang-guide" hidden>
+      <div class="guide-list">
+        <div class="guide-card">
+          <div class="guide-card-head"><span class="step-num">1</span>Выберите готовый язык или укажите свой код</div>
+          <p>Во вкладке <b>«Добавить язык»</b> нажмите на одну из готовых кнопок (Французский, Итальянский, Немецкий, Португальский, Греческий, Турецкий и др.) — все поля заполнятся автоматически.</p>
+          <p style="margin-top:6px">Если нужного языка нет в списке, введите его название и двухбуквенный код <b>ISO 639-1</b>, например: <code>fr</code> (французский), <code>it</code> (итальянский), <code>de</code> (немецкий), <code>pt</code> (португальский), <code>el</code> (греческий), <code>tr</code> (турецкий), <code>hr</code> (хорватский), <code>no</code> (норвежский), <code>da</code> (датский), <code>cs</code> (чешский), <code>th</code> (тайский), <code>ja</code> (японский), <code>ar</code> (арабский).</p>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head"><span class="step-num">2</span>Загрузите переводы заранее, пока есть интернет</div>
+          <p>Оставьте галочку <b>«Сразу перевести все фразы из интернета»</b> и нажмите «Добавить язык». Приложение пакетами переведёт все 205 базовых и ваши личные фразы, а затем сохранит их прямо в память телефона.</p>
+          <ul>
+            <li>Интернет нужен <b>только один раз</b> — на корабле и без роуминга новый язык работает полностью офлайн.</li>
+            <li>Если связь прервалась или вы остановили загрузку, переведённые фразы не пропадут: позже нажмите <b>«Доперевести онлайн»</b> в жёлто-синей полоске над списком или в разделе «Меню».</li>
+            <li>Любую отдельную непереведённую карточку можно перевести прямо на месте кнопкой <b>«Перевести»</b> или заполнить вручную.</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head"><span class="step-num">3</span>Проверьте подсказку произношения</div>
+          <p>Для языков на латинице (итальянский, французский, немецкий, португальский и др.) приложение автоматически подбирает чтение русскими буквами. Для нелатинских алфавитов (греческий, японский, арабский, тайский) лучше пользоваться кнопкой <b>«Слушать»</b> и показом экрана <b>«Крупно»</b>, а при желании можно вписать произношение вручную.</p>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head"><span class="step-num">4</span>Скачайте голос для офлайн-озвучивания</div>
+          <p>Чтобы кнопка <b>«Слушать»</b> работала без интернета на добавленном языке, заранее скачайте его голосовой пакет на телефоне:</p>
+          <ul>
+            <li><b>iPhone / iPad:</b> Настройки → Универсальный доступ → Устный контент → Голоса → выберите язык → скачайте голос.</li>
+            <li><b>Android:</b> Настройки → Спец. возможности (или Система) → Синтез речи → значок шестерёнки рядом с Google TTS → Установить голосовые данные → выберите язык.</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head"><span class="step-num">5</span>Передайте язык на второй телефон и сохраните копию</div>
+          <p>После загрузки переводов откройте <b>«Меню» → «Экспорт JSON»</b>. Все добавленные языки и их переводы сохранятся в один файл: его можно отправить попутчику и загрузить через <b>«Импорт JSON»</b> — качать переводы повторно не придётся.</p>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head"><span class="step-num">?</span>Частые вопросы</div>
+          <ul>
+            <li><b>Не удаляются ли English и Español?</b> Нет — они встроены в приложение навсегда.</li>
+            <li><b>Сколько языков можно добавить?</b> Ограничений нет — добавляйте языки для всех портов маршрута.</li>
+            <li><b>Как удалить ненужный язык?</b> Откройте <b>«Меню» → «Языки разговорника» → «Удалить»</b> рядом с нужным языком.</li>
+            <li><b>Окно «Перевести из интернета» пишет об ошибке.</b> Проверьте связь или подождите 1–2 минуты: бесплатные сервисы перевода иногда ограничивают частые запросы. Вы всегда можете нажать «Доперевести онлайн» позже.</li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn-primary" id="btn-guide-to-add" type="button">Перейти к добавлению языка</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Single-Phrase Edit Modal (for editing a single translation in custom language) -->
+<div class="modal-backdrop" id="modal-quick-tr" role="dialog" aria-modal="true" aria-labelledby="quick-tr-title">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="quick-tr-title">Перевод фразы</h3>
+      <button class="icon-btn" data-close="modal-quick-tr" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="quick-tr-form">
+      <input type="hidden" id="qtr-phrase-id" />
+      <input type="hidden" id="qtr-lang" />
+      <div class="field">
+        <label>По-русски</label>
+        <div id="qtr-ru" style="font-weight:650;padding:8px 0"></div>
+      </div>
+      <div class="field">
+        <label for="qtr-text" id="qtr-label">Перевод</label>
+        <input id="qtr-text" type="text" required placeholder="Введите перевод" />
+      </div>
+      <div class="field">
+        <div class="field-label-row">
+          <label for="qtr-pron">Произношение кириллицей</label>
+          <button class="mini-link" id="btn-qtr-pron" type="button">Подобрать</button>
+        </div>
+        <input id="qtr-pron" type="text" placeholder="Необязательно" />
+      </div>
+      <button class="btn-primary" type="submit">Сохранить перевод</button>
+    </form>
+  </div>
+</div>
+
+<!-- Settings & Backup Modal -->
+<div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="settings-title">Настройки и данные</h3>
+      <button class="icon-btn" data-close="modal-settings" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="field">
+      <label>Скорость озвучивания</label>
+      <div class="seg" role="group" aria-label="Скорость озвучивания">
+        <button type="button" data-rate="0.65" aria-pressed="false">Медленно</button>
+        <button type="button" data-rate="0.85" aria-pressed="true">Обычно</button>
+        <button type="button" data-rate="1.05" aria-pressed="false">Быстро</button>
+      </div>
+      <p class="help-text" id="voice-info">Используется встроенный голос устройства.</p>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="field">
+      <label>Резервная копия (JSON)</label>
+      <p class="help-text" style="margin-bottom:8px">Сохраните избранное, свои фразы и памятку в файл или восстановите их на другом телефоне — всё работает без интернета.</p>
+      <div class="btn-row">
+        <button class="btn-secondary" id="btn-export" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Экспорт JSON
+        </button>
+        <button class="btn-secondary" id="btn-import" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Импорт JSON
+        </button>
+      </div>
+      <input type="file" id="import-file" accept=".json,application/json" hidden />
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="field">
+      <label>Языки разговорника</label>
+      <div class="lang-manage-list" id="lang-manage-list"></div>
+      <div class="btn-row">
+        <button class="btn-secondary" id="btn-settings-add-lang" type="button">+ Добавить язык</button>
+        <button class="btn-secondary" id="btn-settings-lang-guide" type="button">Инструкция</button>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="field" id="settings-install-wrap">
+      <label>Установка на телефон</label>
+      <button class="btn-primary" id="btn-install-settings" type="button">Как установить приложение</button>
+      <p class="help-text" id="install-status-text">Разговорник работает как обычное приложение и открывается без браузера и интернета.</p>
+    </div>
+  </div>
+</div>
+
+<!-- iOS / Manual Install Guide Modal -->
+<div class="modal-backdrop" id="modal-ios" role="dialog" aria-modal="true" aria-labelledby="ios-title">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="ios-title">Как установить на телефон</h3>
+      <button class="icon-btn" data-close="modal-ios" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <ol class="ios-steps" id="install-steps-list">
+      <li><span class="step-num">1</span><span>Нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) на панели Safari.</span></li>
+      <li><span class="step-num">2</span><span>Прокрутите список вниз и выберите <b>«На экран «Домой»»</b>.</span></li>
+      <li><span class="step-num">3</span><span>Нажмите <b>«Добавить»</b> — иконка «Разговорник» появится на главном экране и будет работать без интернета.</span></li>
+    </ol>
+    <button class="btn-primary" data-close="modal-ios" type="button">Понятно</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+var STORAGE_KEY = "cruise_phrasebook_v1";
+
+var CATS = [
+  ["help", "Срочно и помощь"],
+  ["basic", "Приветствия"],
+  ["ship", "На корабле"],
+  ["food", "Еда и ресторан"],
+  ["taxi", "Такси и транспорт"],
+  ["airport", "Аэропорт"],
+  ["shop", "Магазины и деньги"],
+  ["beach", "Пляж и экскурсии"],
+  ["health", "Здоровье и аптека"],
+  ["nums", "Числа и время"]
+];
+
+/* c: раздел, r: по-русски, e: English, et: произношение EN, s: Español, st: произношение ES */
+var BASE_PHRASES = [
+  /* ---- Срочно и помощь ---- */
+  {c:"help",r:"Помогите, пожалуйста!",e:"Help me, please!",et:"хэлп ми, плиз",s:"¡Ayúdeme, por favor!",st:"а-Ю-де-ме, пор фа-ВОР"},
+  {c:"help",r:"Мне нужна помощь.",e:"I need help.",et:"ай нид хэлп",s:"Necesito ayuda.",st:"не-се-СИ-то а-Ю-да"},
+  {c:"help",r:"Вызовите скорую помощь.",e:"Call an ambulance, please.",et:"кол эн ЭМ-бью-ланс, плиз",s:"Llame a una ambulancia, por favor.",st:"ЛЬЯ-ме а У-на ам-бу-ЛАН-сья, пор фа-ВОР"},
+  {c:"help",r:"Вызовите полицию.",e:"Call the police, please.",et:"кол зэ по-ЛИС, плиз",s:"Llame a la policía, por favor.",st:"ЛЬЯ-ме а ла по-ли-СИ-а, пор фа-ВОР"},
+  {c:"help",r:"Я потерялась.",e:"I'm lost.",et:"айм лост",s:"Estoy perdida.",st:"эс-ТОЙ пер-ДИ-да"},
+  {c:"help",r:"Моя дочь потерялась.",e:"My daughter is lost.",et:"май ДО-тэр из лост",s:"Mi hija se ha perdido.",st:"ми И-ха се а пер-ДИ-до"},
+  {c:"help",r:"У меня украли телефон.",e:"My phone was stolen.",et:"май фоун уоз СТОУ-лен",s:"Me robaron el teléfono.",st:"ме ро-БА-рон эль те-ЛЕ-фо-но"},
+  {c:"help",r:"У меня украли сумку.",e:"My bag was stolen.",et:"май бэг уоз СТОУ-лен",s:"Me robaron la bolsa.",st:"ме ро-БА-рон ла БОЛЬ-са"},
+  {c:"help",r:"Мне плохо.",e:"I feel unwell.",et:"ай фил ан-УЭЛ",s:"Me siento mal.",st:"ме СЬЕН-то маль"},
+  {c:"help",r:"Это срочно.",e:"It's urgent.",et:"итс ЁР-джент",s:"Es urgente.",st:"эс ур-ХЕН-те"},
+  {c:"help",r:"Где ближайшая больница?",e:"Where is the nearest hospital?",et:"уЭар из зэ НИ-рист ХОС-пи-тэл",s:"¿Dónde está el hospital más cercano?",st:"ДОН-де эс-ТА эль ос-пи-ТАЛЬ мас сер-КА-но"},
+  {c:"help",r:"Я плохо говорю по-английски.",e:"I don't speak English well.",et:"ай доунт спик ИН-глиш уэл",s:"No hablo bien español.",st:"но А-бло бьен эс-па-НЬОЛЬ"},
+  {c:"help",r:"Говорите медленнее, пожалуйста.",e:"Please speak more slowly.",et:"плиз спик мор СЛОУ-ли",s:"Hable más despacio, por favor.",st:"А-бле мас дес-ПА-сьо, пор фа-ВОР"},
+  {c:"help",r:"Повторите, пожалуйста.",e:"Please repeat that.",et:"плиз ри-ПИТ зэт",s:"Repita, por favor.",st:"ре-ПИ-та, пор фа-ВОР"},
+  {c:"help",r:"Напишите это, пожалуйста.",e:"Please write it down.",et:"плиз райт ит даун",s:"Escríbalo, por favor.",st:"эс-КРИ-ба-ло, пор фа-ВОР"},
+  {c:"help",r:"Покажите на карте, пожалуйста.",e:"Please show me on the map.",et:"плиз шоу ми он зэ мэп",s:"Muéstremelo en el mapa, por favor.",st:"МУЭС-тре-ме-ло эн эль МА-па, пор фа-ВОР"},
+  {c:"help",r:"Я не понимаю.",e:"I don't understand.",et:"ай доунт ан-дэр-СТЭНД",s:"No entiendo.",st:"но эн-ТЬЕН-до"},
+  {c:"help",r:"Позвоните, пожалуйста, по этому номеру.",e:"Please call this number.",et:"плиз кол зис НАМ-бэр",s:"Llame a este número, por favor.",st:"ЛЬЯ-ме а ЭС-те НУ-ме-ро, пор фа-ВОР"},
+  /* ---- Приветствия ---- */
+  {c:"basic",r:"Здравствуйте!",e:"Hello!",et:"хэ-ЛОУ",s:"¡Hola!",st:"О-ла"},
+  {c:"basic",r:"Доброе утро!",e:"Good morning!",et:"гуд МОР-нинг",s:"¡Buenos días!",st:"БУЭ-нос ДИ-ас"},
+  {c:"basic",r:"Добрый вечер!",e:"Good evening!",et:"гуд ИВ-нинг",s:"¡Buenas tardes!",st:"БУЭ-нас ТАР-дес"},
+  {c:"basic",r:"До свидания!",e:"Goodbye!",et:"гуд-БАЙ",s:"¡Adiós!",st:"а-ДЬОС"},
+  {c:"basic",r:"Спасибо большое!",e:"Thank you very much!",et:"сэнк ю ВЭ-ри мач",s:"¡Muchas gracias!",st:"МУ-час ГРА-сьяс"},
+  {c:"basic",r:"Пожалуйста (в ответ на спасибо).",e:"You're welcome.",et:"йор УЭЛ-кам",s:"De nada.",st:"де НА-да"},
+  {c:"basic",r:"Извините.",e:"Excuse me.",et:"икс-КЬЮЗ ми",s:"Perdón.",st:"пер-ДОН"},
+  {c:"basic",r:"Да / Нет.",e:"Yes / No.",et:"йес / ноу",s:"Sí / No.",st:"си / но"},
+  {c:"basic",r:"Хорошо, договорились.",e:"Okay, agreed.",et:"оу-КЕЙ, э-ГРИД",s:"De acuerdo.",st:"де а-КУЭР-до"},
+  {c:"basic",r:"Меня зовут Ольга. Я из Финляндии.",e:"My name is Olga. I'm from Finland.",et:"май нэйм из ОЛЬ-га. айм фром ФИН-лэнд",s:"Me llamo Olga. Soy de Finlandia.",st:"ме ЛЬЯ-мо ОЛЬ-га. сой де фин-ЛАН-дья"},
+  {c:"basic",r:"Очень приятно!",e:"Nice to meet you!",et:"найс ту мит ю",s:"¡Mucho gusto!",st:"МУ-чо ГУС-то"},
+  {c:"basic",r:"Подождите минуту, пожалуйста.",e:"Wait a minute, please.",et:"уэйт э МИ-нит, плиз",s:"Espere un minuto, por favor.",st:"эс-ПЕ-ре ун ми-НУ-то, пор фа-ВОР"},
+  {c:"basic",r:"Я сейчас вернусь.",e:"I'll be right back.",et:"айл би райт бэк",s:"Vuelvo enseguida.",st:"БУЭЛЬ-во эн-се-ГИ-да"},
+  {c:"basic",r:"Где туалет?",e:"Where is the toilet?",et:"уЭар из зэ ТОЙ-лет",s:"¿Dónde está el baño?",st:"ДОН-де эс-ТА эль БА-ньо"},
+  {c:"basic",r:"Где выход?",e:"Where is the exit?",et:"уЭар из зэ ЭГ-зит",s:"¿Dónde está la salida?",st:"ДОН-де эс-ТА ла са-ЛИ-да"},
+  {c:"basic",r:"Сфотографируйте нас, пожалуйста.",e:"Please take a photo of us.",et:"плиз тэйк э ФОУ-тоу ов ас",s:"Sáquenos una foto, por favor.",st:"СА-ке-нос У-на ФО-то, пор фа-ВОР"},
+  {c:"basic",r:"Можно?",e:"May I?",et:"мэй ай",s:"¿Puedo?",st:"ПУЭ-до"},
+  {c:"basic",r:"Сколько это стоит?",e:"How much does it cost?",et:"хау мач даз ит кост",s:"¿Cuánto cuesta?",st:"КУАН-то КУЭС-та"},
+  /* ---- На корабле ---- */
+  {c:"ship",r:"Где моя каюта? Вот номер.",e:"Where is my cabin? Here is the number.",et:"уЭар из май КЭ-бин? хиар из зэ НАМ-бэр",s:"¿Dónde está mi camarote? Aquí está el número.",st:"ДОН-де эс-ТА ми ка-ма-РО-те? а-КИ эс-ТА эль НУ-ме-ро"},
+  {c:"ship",r:"Где стойка информации?",e:"Where is Guest Services?",et:"уЭар из гест СЁР-ви-сиз",s:"¿Dónde está la recepción?",st:"ДОН-де эс-ТА ла ре-сеп-СЬОН"},
+  {c:"ship",r:"У меня не работает ключ-карта.",e:"My key card doesn't work.",et:"май ки кард ДАЗ-нт уорк",s:"Mi tarjeta llave no funciona.",st:"ми тар-ХЕ-та ЛЬЯ-ве но фун-СЬО-на"},
+  {c:"ship",r:"В каюте не работает кондиционер.",e:"The air conditioning in my cabin doesn't work.",et:"зи эар кэн-ДИ-шэ-нинг ин май КЭ-бин ДАЗ-нт уорк",s:"El aire acondicionado de mi camarote no funciona.",st:"эль АЙ-ре а-кон-ди-сьо-НА-до де ми ка-ма-РО-те но фун-СЬО-на"},
+  {c:"ship",r:"В каюте не работает душ / туалет.",e:"The shower / toilet in my cabin doesn't work.",et:"зэ ШАУ-эр / ТОЙ-лет ин май КЭ-бин ДАЗ-нт уорк",s:"La ducha / el baño de mi camarote no funciona.",st:"ла ДУ-ча / эль БА-ньо де ми ка-ма-РО-те но фун-СЬО-на"},
+  {c:"ship",r:"Принесите, пожалуйста, полотенца.",e:"Please bring some towels.",et:"плиз бринг сам ТАУ-элз",s:"Traiga toallas, por favor.",st:"ТРАЙ-га то-А-льяс, пор фа-ВОР"},
+  {c:"ship",r:"Уберите каюту, пожалуйста.",e:"Please clean my cabin.",et:"плиз клин май КЭ-бин",s:"Limpie mi camarote, por favor.",st:"ЛИМ-пье ми ка-ма-РО-те, пор фа-ВОР"},
+  {c:"ship",r:"Не беспокоить.",e:"Do not disturb.",et:"ду нот дис-ТЁРБ",s:"No molestar.",st:"но мо-лес-ТАР"},
+  {c:"ship",r:"Где ресторан / буфет?",e:"Where is the restaurant / buffet?",et:"уЭар из зэ РЭС-тэ-рант / бу-ФЕЙ",s:"¿Dónde está el restaurante / el bufé?",st:"ДОН-де эс-ТА эль рес-тау-РАН-те / эль бу-ФЕ"},
+  {c:"ship",r:"Во сколько ужин?",e:"What time is dinner?",et:"уот тайм из ДИ-нэр",s:"¿A qué hora es la cena?",st:"а ке О-ра эс ла СЕ-на"},
+  {c:"ship",r:"Где театр?",e:"Where is the theatre?",et:"уЭар из зэ СИ-э-тэр",s:"¿Dónde está el teatro?",st:"ДОН-де эс-ТА эль те-А-тро"},
+  {c:"ship",r:"Где бассейн?",e:"Where is the pool?",et:"уЭар из зэ пул",s:"¿Dónde está la piscina?",st:"ДОН-де эс-ТА ла пис-СИ-на"},
+  {c:"ship",r:"Где лифт?",e:"Where is the elevator?",et:"уЭар из зи Э-ле-вэй-тэр",s:"¿Dónde está el ascensor?",st:"ДОН-де эс-ТА эль ас-сен-СОР"},
+  {c:"ship",r:"Во сколько мы отплываем?",e:"What time do we sail?",et:"уот тайм ду уи сэйл",s:"¿A qué hora zarpamos?",st:"а ке О-ра сар-ПА-мос"},
+  {c:"ship",r:"Во сколько нужно вернуться на корабль?",e:"What time must we be back on board?",et:"уот тайм маст уи би бэк он борд",s:"¿A qué hora debemos volver al barco?",st:"а ке О-ра де-БЕ-мос воль-ВЕР аль БАР-ко"},
+  {c:"ship",r:"Где выход на берег?",e:"Where is the gangway?",et:"уЭар из зэ ГЭНГ-уэй",s:"¿Dónde está la salida del barco?",st:"ДОН-де эс-ТА ла са-ЛИ-да дель БАР-ко"},
+  {c:"ship",r:"Я опаздываю на корабль!",e:"I'm late for the ship!",et:"айм лэйт фор зэ шип",s:"¡Llego tarde al barco!",st:"ЛЬЕ-го ТАР-де аль БАР-ко"},
+  {c:"ship",r:"Где медицинский пункт?",e:"Where is the medical center?",et:"уЭар из зэ МЭ-ди-кэл СЭН-тэр",s:"¿Dónde está el centro médico?",st:"ДОН-де эс-ТА эль СЕН-тро МЕ-ди-ко"},
+  {c:"ship",r:"Как подключиться к Wi-Fi?",e:"How do I connect to the Wi-Fi?",et:"хау ду ай кэ-НЭКТ ту зэ УАЙ-фай",s:"¿Cómo me conecto al wifi?",st:"КО-мо ме ко-НЕК-то аль УИ-фи"},
+  {c:"ship",r:"Покажите мой счёт, пожалуйста.",e:"Please show me my bill.",et:"плиз шоу ми май бил",s:"Muéstreme mi cuenta, por favor.",st:"МУЭС-тре-ме ми КУЭН-та, пор фа-ВОР"},
+  {c:"ship",r:"Я хочу забронировать экскурсию.",e:"I would like to book an excursion.",et:"ай ууд лайк ту бук эн икс-КЁР-жэн",s:"Quiero reservar una excursión.",st:"КЬЕ-ро ре-сер-ВАР У-на экс-кур-СЬОН"},
+  {c:"ship",r:"Где собираются на экскурсию?",e:"Where do we meet for the excursion?",et:"уЭар ду уи мит фор зи икс-КЁР-жэн",s:"¿Dónde nos reunimos para la excursión?",st:"ДОН-де нос ре-у-НИ-мос ПА-ра ла экс-кур-СЬОН"},
+  {c:"ship",r:"Где спасательные шлюпки?",e:"Where are the lifeboats?",et:"уЭар ар зэ ЛАЙФ-боутс",s:"¿Dónde están los botes salvavidas?",st:"ДОН-де эс-ТАН лос БО-тес саль-ва-ВИ-дас"},
+  /* ---- Еда и ресторан ---- */
+  {c:"food",r:"Столик на двоих, пожалуйста.",e:"A table for two, please.",et:"э ТЭЙ-бэл фор ту, плиз",s:"Una mesa para dos, por favor.",st:"У-на МЕ-са ПА-ра дос, пор фа-ВОР"},
+  {c:"food",r:"Можно столик у окна?",e:"Can we have a table by the window?",et:"кэн уи хэв э ТЭЙ-бэл бай зэ УИН-доу",s:"¿Podemos sentarnos junto a la ventana?",st:"по-ДЕ-мос сен-ТАР-нос ХУН-то а ла вен-ТА-на"},
+  {c:"food",r:"Меню, пожалуйста.",e:"The menu, please.",et:"зэ МЭН-ю, плиз",s:"El menú, por favor.",st:"эль ме-НУ, пор фа-ВОР"},
+  {c:"food",r:"Что вы рекомендуете?",e:"What do you recommend?",et:"уот ду ю рэ-кэ-МЭНД",s:"¿Qué recomienda?",st:"ке ре-ко-МЬЕН-да"},
+  {c:"food",r:"Без острого, пожалуйста.",e:"Not spicy, please.",et:"нот СПАЙ-си, плиз",s:"Sin picante, por favor.",st:"син пи-КАН-те, пор фа-ВОР"},
+  {c:"food",r:"У меня аллергия на орехи.",e:"I'm allergic to nuts.",et:"айм э-ЛЁР-джик ту натс",s:"Soy alérgica a los frutos secos.",st:"сой а-ЛЕР-хи-ка а лос ФРУ-тос СЕ-кос"},
+  {c:"food",r:"Воду без газа, пожалуйста.",e:"Still water, please.",et:"стил УО-тэр, плиз",s:"Agua sin gas, por favor.",st:"А-гуа син гас, пор фа-ВОР"},
+  {c:"food",r:"Воду с газом, пожалуйста.",e:"Sparkling water, please.",et:"СПАР-клинг УО-тэр, плиз",s:"Agua con gas, por favor.",st:"А-гуа кон гас, пор фа-ВОР"},
+  {c:"food",r:"Без льда, пожалуйста.",e:"No ice, please.",et:"ноу айс, плиз",s:"Sin hielo, por favor.",st:"син ЙЕ-ло, пор фа-ВОР"},
+  {c:"food",r:"Кофе с молоком, пожалуйста.",e:"Coffee with milk, please.",et:"КО-фи уиз милк, плиз",s:"Café con leche, por favor.",st:"ка-ФЕ кон ЛЕ-че, пор фа-ВОР"},
+  {c:"food",r:"Чай, пожалуйста.",e:"Tea, please.",et:"ти, плиз",s:"Té, por favor.",st:"те, пор фа-ВОР"},
+  {c:"food",r:"Очень вкусно!",e:"It's delicious!",et:"итс ди-ЛИ-шэс",s:"¡Está delicioso!",st:"эс-ТА де-ли-СЬО-со"},
+  {c:"food",r:"Ещё, пожалуйста.",e:"More, please.",et:"мор, плиз",s:"Más, por favor.",st:"мас, пор фа-ВОР"},
+  {c:"food",r:"Больше не надо, спасибо.",e:"No more, thank you.",et:"ноу мор, сэнк ю",s:"Nada más, gracias.",st:"НА-да мас, ГРА-сьяс"},
+  {c:"food",r:"С собой, пожалуйста.",e:"To take away, please.",et:"ту тэйк э-УЭЙ, плиз",s:"Para llevar, por favor.",st:"ПА-ра лье-ВАР, пор фа-ВОР"},
+  {c:"food",r:"Счёт, пожалуйста.",e:"The bill, please.",et:"зэ бил, плиз",s:"La cuenta, por favor.",st:"ла КУЭН-та, пор фа-ВОР"},
+  {c:"food",r:"Чаевые включены?",e:"Is the tip included?",et:"из зэ тип ин-КЛУ-дид",s:"¿La propina está incluida?",st:"ла про-ПИ-на эс-ТА ин-клу-И-да"},
+  {c:"food",r:"Во сколько завтрак?",e:"What time is breakfast?",et:"уот тайм из БРЭК-фэст",s:"¿A qué hora es el desayuno?",st:"а ке О-ра эс эль де-са-Ю-но"},
+  {c:"food",r:"Мы ждём уже давно.",e:"We have been waiting a long time.",et:"уи хэв бин УЭЙ-тинг э лонг тайм",s:"Llevamos mucho tiempo esperando.",st:"лье-ВА-мос МУ-чо ТЬЕМ-по эс-пе-РАН-до"},
+  /* ---- Такси и транспорт ---- */
+  {c:"taxi",r:"Отвезите меня по этому адресу, пожалуйста.",e:"Take me to this address, please.",et:"тэйк ми ту зис э-ДРЭС, плиз",s:"Lléveme a esta dirección, por favor.",st:"ЛЬЕ-ве-ме а ЭС-та ди-рек-СЬОН, пор фа-ВОР"},
+  {c:"taxi",r:"Сколько стоит поездка до порта?",e:"How much is the ride to the port?",et:"хау мач из зэ райд ту зэ порт",s:"¿Cuánto cuesta el viaje al puerto?",st:"КУАН-то КУЭС-та эль БЬЯ-хе аль ПУЭР-то"},
+  {c:"taxi",r:"Сколько стоит поездка до аэропорта?",e:"How much is the ride to the airport?",et:"хау мач из зэ райд ту зи ЭАР-порт",s:"¿Cuánto cuesta el viaje al aeropuerto?",st:"КУАН-то КУЭС-та эль БЬЯ-хе аль а-э-ро-ПУЭР-то"},
+  {c:"taxi",r:"Сколько стоит поездка до центра города?",e:"How much is the ride to the city center?",et:"хау мач из зэ райд ту зэ СИ-ти СЭН-тэр",s:"¿Cuánto cuesta el viaje al centro?",st:"КУАН-то КУЭС-та эль БЬЯ-хе аль СЕН-тро"},
+  {c:"taxi",r:"Давайте договоримся о цене до поездки.",e:"Let's agree on the price before we go.",et:"летс э-ГРИ он зэ прайс би-ФОР уи гоу",s:"Acordemos el precio antes de salir.",st:"а-кор-ДЕ-мос эль ПРЕ-сьо АН-тес де са-ЛИР"},
+  {c:"taxi",r:"Это слишком дорого.",e:"That's too expensive.",et:"зэтс ту икс-ПЭН-сив",s:"Es demasiado caro.",st:"эс де-ма-СЬЯ-до КА-ро"},
+  {c:"taxi",r:"Можете дешевле?",e:"Can you do it cheaper?",et:"кэн ю ду ит ЧИ-пэр",s:"¿Puede hacerlo más barato?",st:"ПУЭ-де а-СЕР-ло мас ба-РА-то"},
+  {c:"taxi",r:"Включите счётчик, пожалуйста.",e:"Please turn on the meter.",et:"плиз тёрн он зэ МИ-тэр",s:"Ponga el taxímetro, por favor.",st:"ПОН-га эль так-СИ-ме-тро, пор фа-ВОР"},
+  {c:"taxi",r:"Почему счётчик не включён?",e:"Why is the meter not on?",et:"уай из зэ МИ-тэр нот он",s:"¿Por qué no está puesto el taxímetro?",st:"пор ке но эс-ТА ПУЭС-то эль так-СИ-ме-тро"},
+  {c:"taxi",r:"Я плачу только по счётчику.",e:"I will only pay by the meter.",et:"ай уил ОУН-ли пэй бай зэ МИ-тэр",s:"Solo pago según el taxímetro.",st:"СО-ло ПА-го се-ГУН эль так-СИ-ме-тро"},
+  {c:"taxi",r:"Можно оплатить картой?",e:"Can I pay by card?",et:"кэн ай пэй бай кард",s:"¿Puedo pagar con tarjeta?",st:"ПУЭ-до па-ГАР кон тар-ХЕ-та"},
+  {c:"taxi",r:"Вы принимаете наличные доллары?",e:"Do you accept cash in dollars?",et:"ду ю эк-СЭПТ кэш ин ДО-лэрз",s:"¿Acepta efectivo en dólares?",st:"а-СЕП-та э-фек-ТИ-во эн ДО-ла-рес"},
+  {c:"taxi",r:"У меня только крупные купюры.",e:"I only have large bills.",et:"ай ОУН-ли хэв лардж билз",s:"Solo tengo billetes grandes.",st:"СО-ло ТЕН-го би-ЛЬЕ-тес ГРАН-дес"},
+  {c:"taxi",r:"Дайте сдачу, пожалуйста.",e:"Please give me the change.",et:"плиз гив ми зэ чейндж",s:"Déme el cambio, por favor.",st:"ДЕ-ме эль КАМ-бьо, пор фа-ВОР"},
+  {c:"taxi",r:"Оставьте сдачу себе.",e:"Keep the change.",et:"кип зэ чейндж",s:"Quédese con el cambio.",st:"КЕ-де-се кон эль КАМ-бьо"},
+  {c:"taxi",r:"Чек, пожалуйста.",e:"A receipt, please.",et:"э ри-СИТ, плиз",s:"Un recibo, por favor.",st:"ун ре-СИ-бо, пор фа-ВОР"},
+  {c:"taxi",r:"Помогите с багажом, пожалуйста.",e:"Please help me with the luggage.",et:"плиз хэлп ми уиз зэ ЛА-гидж",s:"Ayúdeme con el equipaje, por favor.",st:"а-Ю-де-ме кон эль э-ки-ПА-хе, пор фа-ВОР"},
+  {c:"taxi",r:"Положите чемодан в багажник, пожалуйста.",e:"Please put the suitcase in the trunk.",et:"плиз пут зэ СУТ-кейс ин зэ транк",s:"Ponga la maleta en el maletero, por favor.",st:"ПОН-га ла ма-ЛЕ-та эн эль ма-ле-ТЕ-ро, пор фа-ВОР"},
+  {c:"taxi",r:"Осторожно, там хрупкие вещи.",e:"Careful, there are fragile things inside.",et:"КЭАР-фул, зэар ар ФРЭ-джайл сингз ин-САЙД",s:"Cuidado, hay cosas frágiles dentro.",st:"куй-ДА-до, ай КО-сас ФРА-хи-лес ДЕН-тро"},
+  {c:"taxi",r:"Остановитесь здесь, пожалуйста.",e:"Stop here, please.",et:"стоп хиар, плиз",s:"Pare aquí, por favor.",st:"ПА-ре а-КИ, пор фа-ВОР"},
+  {c:"taxi",r:"Подождите меня здесь, я вернусь через десять минут.",e:"Wait for me here, I'll be back in ten minutes.",et:"уэйт фор ми хиар, айл би бэк ин тен МИ-нитс",s:"Espéreme aquí, vuelvo en diez minutos.",st:"эс-ПЕ-ре-ме а-КИ, БУЭЛЬ-во эн дьес ми-НУ-тос"},
+  {c:"taxi",r:"Не ждите, спасибо.",e:"Don't wait, thank you.",et:"доунт уэйт, сэнк ю",s:"No espere, gracias.",st:"но эс-ПЕ-ре, ГРА-сьяс"},
+  {c:"taxi",r:"Поезжайте медленнее, пожалуйста.",e:"Please drive more slowly.",et:"плиз драйв мор СЛОУ-ли",s:"Conduzca más despacio, por favor.",st:"кон-ДУС-ка мас дес-ПА-сьо, пор фа-ВОР"},
+  {c:"taxi",r:"Я спешу, пожалуйста, побыстрее.",e:"I'm in a hurry, please go faster.",et:"айм ин э ХЁ-ри, плиз гоу ФАС-тэр",s:"Tengo prisa, vaya más rápido, por favor.",st:"ТЕН-го ПРИ-са, ВА-ья мас РА-пи-до, пор фа-ВОР"},
+  {c:"taxi",r:"Мы едем правильно?",e:"Are we going the right way?",et:"ар уи ГОУ-инг зэ райт уэй",s:"¿Vamos por el camino correcto?",st:"ВА-мос пор эль ка-МИ-но ко-РЕК-то"},
+  {c:"taxi",r:"Сколько ещё ехать?",e:"How much longer is the ride?",et:"хау мач ЛОН-гэр из зэ райд",s:"¿Cuánto falta para llegar?",st:"КУАН-то ФАЛЬ-та ПА-ра лье-ГАР"},
+  {c:"taxi",r:"Отвезите меня в порт, к круизному кораблю.",e:"Take me to the port, to the cruise ship.",et:"тэйк ми ту зэ порт, ту зэ круз шип",s:"Lléveme al puerto, al barco de crucero.",st:"ЛЬЕ-ве-ме аль ПУЭР-то, аль БАР-ко де кру-СЕ-ро"},
+  {c:"taxi",r:"Где стоянка такси?",e:"Where is the taxi stand?",et:"уЭар из зэ ТЭ-кси стэнд",s:"¿Dónde está la parada de taxis?",st:"ДОН-де эс-ТА ла па-РА-да де ТАК-сис"},
+  {c:"taxi",r:"Мне нужно такси для двоих с багажом.",e:"I need a taxi for two people with luggage.",et:"ай нид э ТЭ-кси фор ту ПИ-пэл уиз ЛА-гидж",s:"Necesito un taxi para dos personas con equipaje.",st:"не-се-СИ-то ун ТАК-си ПА-ра дос пер-СО-нас кон э-ки-ПА-хе"},
+  {c:"taxi",r:"Включите кондиционер, пожалуйста.",e:"Please turn on the air conditioning.",et:"плиз тёрн он зи эар кэн-ДИ-шэ-нинг",s:"Ponga el aire acondicionado, por favor.",st:"ПОН-га эль АЙ-ре а-кон-ди-сьо-НА-до, пор фа-ВОР"},
+  {c:"taxi",r:"Я забыла вещи в такси.",e:"I left my things in the taxi.",et:"ай лефт май сингз ин зэ ТЭ-кси",s:"Olvidé mis cosas en el taxi.",st:"оль-ви-ДЕ мис КО-сас эн эль ТАК-си"},
+  /* ---- Аэропорт ---- */
+  {c:"airport",r:"Где регистрация на мой рейс?",e:"Where is check-in for my flight?",et:"уЭар из чек-ин фор май флайт",s:"¿Dónde está el registro de mi vuelo?",st:"ДОН-де эс-ТА эль ре-ГИС-тро де ми БУЭ-ло"},
+  {c:"airport",r:"Вот мой паспорт и билет.",e:"Here is my passport and ticket.",et:"хиар из май ПАС-порт энд ТИ-кит",s:"Aquí están mi pasaporte y mi billete.",st:"а-КИ эс-ТАН ми па-са-ПОР-те и ми би-ЛЬЕ-те"},
+  {c:"airport",r:"У меня один чемодан и ручная кладь.",e:"I have one suitcase and hand luggage.",et:"ай хэв уан СУТ-кейс энд хэнд ЛА-гидж",s:"Tengo una maleta y equipaje de mano.",st:"ТЕН-го У-на ма-ЛЕ-та и э-ки-ПА-хе де МА-но"},
+  {c:"airport",r:"Место у окна, пожалуйста.",e:"A window seat, please.",et:"э УИН-доу сит, плиз",s:"Un asiento junto a la ventana, por favor.",st:"ун а-СЬЕН-то ХУН-то а ла вен-ТА-на, пор фа-ВОР"},
+  {c:"airport",r:"Место у прохода, пожалуйста.",e:"An aisle seat, please.",et:"эн айл сит, плиз",s:"Un asiento de pasillo, por favor.",st:"ун а-СЬЕН-то де па-СИ-льо, пор фа-ВОР"},
+  {c:"airport",r:"Мы летим вместе, дайте места рядом.",e:"We are travelling together, seats together please.",et:"уи ар ТРЭ-вэ-линг ту-ГЭ-зэр, ситс ту-ГЭ-зэр плиз",s:"Viajamos juntas, asientos juntos, por favor.",st:"бья-ХА-мос ХУН-тас, а-СЬЕН-тос ХУН-тос, пор фа-ВОР"},
+  {c:"airport",r:"Сколько весит мой чемодан?",e:"How much does my suitcase weigh?",et:"хау мач даз май СУТ-кейс уэй",s:"¿Cuánto pesa mi maleta?",st:"КУАН-то ПЕ-са ми ма-ЛЕ-та"},
+  {c:"airport",r:"Сколько доплатить за багаж?",e:"How much extra for the luggage?",et:"хау мач ЭКС-тра фор зэ ЛА-гидж",s:"¿Cuánto cuesta el equipaje extra?",st:"КУАН-то КУЭС-та эль э-ки-ПА-хе ЭКС-тра"},
+  {c:"airport",r:"Где контроль безопасности?",e:"Where is security control?",et:"уЭар из си-КЬЮ-ри-ти кэн-ТРОУЛ",s:"¿Dónde está el control de seguridad?",st:"ДОН-де эс-ТА эль кон-ТРОЛЬ де се-гу-ри-ДАД"},
+  {c:"airport",r:"Где паспортный контроль?",e:"Where is passport control?",et:"уЭар из ПАС-порт кэн-ТРОУЛ",s:"¿Dónde está el control de pasaportes?",st:"ДОН-де эс-ТА эль кон-ТРОЛЬ де па-са-ПОР-тес"},
+  {c:"airport",r:"Я турист, еду в круиз.",e:"I'm a tourist, I'm going on a cruise.",et:"айм э ТУ-рист, айм ГОУ-инг он э круз",s:"Soy turista, voy de crucero.",st:"сой ту-РИС-та, вой де кру-СЕ-ро"},
+  {c:"airport",r:"У меня есть обратный билет.",e:"I have a return ticket.",et:"ай хэв э ри-ТЁРН ТИ-кит",s:"Tengo billete de vuelta.",st:"ТЕН-го би-ЛЬЕ-те де БУЭЛЬ-та"},
+  {c:"airport",r:"Мы пробудем здесь несколько дней.",e:"We will stay here for a few days.",et:"уи уил стэй хиар фор э фью дэйз",s:"Nos quedaremos aquí unos días.",st:"нос ке-да-РЕ-мос а-КИ У-нос ДИ-ас"},
+  {c:"airport",r:"Где выход на посадку? Вот номер.",e:"Where is the boarding gate? Here is the number.",et:"уЭар из зэ БОР-динг гейт? хиар из зэ НАМ-бэр",s:"¿Dónde está la puerta de embarque? Aquí está el número.",st:"ДОН-де эс-ТА ла ПУЭР-та де эм-БАР-ке? а-КИ эс-ТА эль НУ-ме-ро"},
+  {c:"airport",r:"Посадка уже началась?",e:"Has boarding started?",et:"хэз БОР-динг СТАР-тид",s:"¿Ya ha empezado el embarque?",st:"ья а эм-пе-СА-до эль эм-БАР-ке"},
+  {c:"airport",r:"Вот мой посадочный талон.",e:"Here is my boarding pass.",et:"хиар из май БОР-динг пас",s:"Aquí está mi tarjeta de embarque.",st:"а-КИ эс-ТА ми тар-ХЕ-та де эм-БАР-ке"},
+  {c:"airport",r:"Рейс задерживается? На сколько?",e:"Is the flight delayed? For how long?",et:"из зэ флайт ди-ЛЭЙД? фор хау лонг",s:"¿El vuelo está retrasado? ¿Cuánto tiempo?",st:"эль БУЭ-ло эс-ТА ре-тра-СА-до? КУАН-то ТЬЕМ-по"},
+  {c:"airport",r:"Рейс отменён. Что мне делать?",e:"The flight is cancelled. What should I do?",et:"зэ флайт из КЭН-сэлд. уот шуд ай ду",s:"El vuelo está cancelado. ¿Qué debo hacer?",st:"эль БУЭ-ло эс-ТА кан-се-ЛА-до. ке ДЕ-бо а-СЕР"},
+  {c:"airport",r:"У меня пересадка. Я успею?",e:"I have a connecting flight. Will I make it?",et:"ай хэв э кэ-НЭК-тинг флайт. уил ай мэйк ит",s:"Tengo un vuelo de conexión. ¿Llegaré a tiempo?",st:"ТЕН-го ун БУЭ-ло де ко-нек-СЬОН. лье-га-РЕ а ТЬЕМ-по"},
+  {c:"airport",r:"Где пересадка на рейс до Хельсинки?",e:"Where do I transfer for the flight to Helsinki?",et:"уЭар ду ай трэнс-ФЁР фор зэ флайт ту ХЭЛ-син-ки",s:"¿Dónde hago la conexión para el vuelo a Helsinki?",st:"ДОН-де А-го ла ко-нек-СЬОН ПА-ра эль БУЭ-ло а ХЭЛЬ-син-ки"},
+  {c:"airport",r:"Я опаздываю на пересадку, помогите, пожалуйста.",e:"I'm late for my connection, please help me.",et:"айм лэйт фор май кэ-НЭК-шэн, плиз хэлп ми",s:"Llego tarde a mi conexión, ayúdeme, por favor.",st:"ЛЬЕ-го ТАР-де а ми ко-нек-СЬОН, а-Ю-де-ме, пор фа-ВОР"},
+  {c:"airport",r:"Можно пройти без очереди? У меня пересадка.",e:"Can I go first? I have a connection.",et:"кэн ай гоу фёрст? ай хэв э кэ-НЭК-шэн",s:"¿Puedo pasar primero? Tengo una conexión.",st:"ПУЭ-до па-САР при-МЕ-ро? ТЕН-го У-на ко-нек-СЬОН"},
+  {c:"airport",r:"Мой багаж не прилетел.",e:"My luggage didn't arrive.",et:"май ЛА-гидж ДИД-нт э-РАЙВ",s:"Mi equipaje no ha llegado.",st:"ми э-ки-ПА-хе но а лье-ГА-до"},
+  {c:"airport",r:"Где стойка потерянного багажа?",e:"Where is the lost luggage desk?",et:"уЭар из зэ лост ЛА-гидж дэск",s:"¿Dónde está el mostrador de equipaje perdido?",st:"ДОН-де эс-ТА эль мос-тра-ДОР де э-ки-ПА-хе пер-ДИ-до"},
+  {c:"airport",r:"Мой чемодан повреждён.",e:"My suitcase is damaged.",et:"май СУТ-кейс из ДЭ-миджд",s:"Mi maleta está dañada.",st:"ми ма-ЛЕ-та эс-ТА да-НЬЯ-да"},
+  {c:"airport",r:"Где получить багаж?",e:"Where do I collect my luggage?",et:"уЭар ду ай кэ-ЛЭКТ май ЛА-гидж",s:"¿Dónde recojo mi equipaje?",st:"ДОН-де ре-КО-хо ми э-ки-ПА-хе"},
+  {c:"airport",r:"Где тележки для багажа?",e:"Where are the luggage carts?",et:"уЭар ар зэ ЛА-гидж картс",s:"¿Dónde están los carros de equipaje?",st:"ДОН-де эс-ТАН лос КА-ррос де э-ки-ПА-хе"},
+  {c:"airport",r:"Где банкомат?",e:"Where is an ATM?",et:"уЭар из эн эй-ти-ЭМ",s:"¿Dónde hay un cajero automático?",st:"ДОН-де ай ун ка-ХЕ-ро ау-то-МА-ти-ко"},
+  {c:"airport",r:"Где можно поесть и подождать?",e:"Where can I eat and wait?",et:"уЭар кэн ай ит энд уэйт",s:"¿Dónde puedo comer y esperar?",st:"ДОН-де ПУЭ-до ко-МЕР и эс-пе-РАР"},
+  /* ---- Магазины и деньги ---- */
+  {c:"shop",r:"Сколько это стоит?",e:"How much is this?",et:"хау мач из зис",s:"¿Cuánto cuesta esto?",st:"КУАН-то КУЭС-та ЭС-то"},
+  {c:"shop",r:"Это слишком дорого.",e:"That's too expensive.",et:"зэтс ту икс-ПЭН-сив",s:"Es demasiado caro.",st:"эс де-ма-СЬЯ-до КА-ро"},
+  {c:"shop",r:"Есть скидка?",e:"Is there a discount?",et:"из зэар э ДИС-каунт",s:"¿Hay descuento?",st:"ай дес-КУЭН-то"},
+  {c:"shop",r:"Сделайте скидку, пожалуйста.",e:"Please give me a discount.",et:"плиз гив ми э ДИС-каунт",s:"Hágame un descuento, por favor.",st:"А-га-ме ун дес-КУЭН-то, пор фа-ВОР"},
+  {c:"shop",r:"Это окончательная цена?",e:"Is that your final price?",et:"из зэт йор ФАЙ-нэл прайс",s:"¿Es el precio final?",st:"эс эль ПРЕ-сьо фи-НАЛЬ"},
+  {c:"shop",r:"Налог включён в цену?",e:"Is tax included in the price?",et:"из тэкс ин-КЛУ-дид ин зэ прайс",s:"¿El impuesto está incluido en el precio?",st:"эль им-ПУЭС-то эс-ТА ин-клу-И-до эн эль ПРЕ-сьо"},
+  {c:"shop",r:"Есть размер больше?",e:"Do you have a bigger size?",et:"ду ю хэв э БИ-гэр сайз",s:"¿Tiene una talla más grande?",st:"ТЬЕ-не У-на ТА-лья мас ГРАН-де"},
+  {c:"shop",r:"Есть размер меньше?",e:"Do you have a smaller size?",et:"ду ю хэв э СМО-лэр сайз",s:"¿Tiene una talla más pequeña?",st:"ТЬЕ-не У-на ТА-лья мас пе-КЕ-нья"},
+  {c:"shop",r:"Какой это размер?",e:"What size is this?",et:"уот сайз из зис",s:"¿Qué talla es esta?",st:"ке ТА-лья эс ЭС-та"},
+  {c:"shop",r:"Можно примерить?",e:"Can I try it on?",et:"кэн ай трай ит он",s:"¿Puedo probármelo?",st:"ПУЭ-до про-БАР-ме-ло"},
+  {c:"shop",r:"Где примерочная?",e:"Where is the fitting room?",et:"уЭар из зэ ФИ-тинг рум",s:"¿Dónde está el probador?",st:"ДОН-де эс-ТА эль про-ба-ДОР"},
+  {c:"shop",r:"Мне велико.",e:"It's too big for me.",et:"итс ту биг фор ми",s:"Me queda grande.",st:"ме КЕ-да ГРАН-де"},
+  {c:"shop",r:"Мне мало.",e:"It's too small for me.",et:"итс ту смол фор ми",s:"Me queda pequeño.",st:"ме КЕ-да пе-КЕ-ньо"},
+  {c:"shop",r:"Подходит идеально.",e:"It fits perfectly.",et:"ит фитс ПЁР-фект-ли",s:"Me queda perfecto.",st:"ме КЕ-да пер-ФЕК-то"},
+  {c:"shop",r:"Есть другой цвет?",e:"Do you have another color?",et:"ду ю хэв э-НА-зэр КА-лэр",s:"¿Tiene otro color?",st:"ТЬЕ-не О-тро ко-ЛОР"},
+  {c:"shop",r:"Я просто смотрю, спасибо.",e:"I'm just looking, thank you.",et:"айм джаст ЛУ-кинг, сэнк ю",s:"Solo estoy mirando, gracias.",st:"СО-ло эс-ТОЙ ми-РАН-до, ГРА-сьяс"},
+  {c:"shop",r:"Я возьму это.",e:"I'll take this.",et:"айл тэйк зис",s:"Me llevo esto.",st:"ме ЛЬЕ-во ЭС-то"},
+  {c:"shop",r:"Можно оплатить картой?",e:"Can I pay by card?",et:"кэн ай пэй бай кард",s:"¿Puedo pagar con tarjeta?",st:"ПУЭ-до па-ГАР кон тар-ХЕ-та"},
+  {c:"shop",r:"Я плачу наличными.",e:"I'll pay in cash.",et:"айл пэй ин кэш",s:"Pago en efectivo.",st:"ПА-го эн э-фек-ТИ-во"},
+  {c:"shop",r:"Карта не проходит. Попробуйте ещё раз, пожалуйста.",e:"The card doesn't work. Please try again.",et:"зэ кард ДАЗ-нт уорк. плиз трай э-ГЕЙН",s:"La tarjeta no funciona. Inténtelo otra vez, por favor.",st:"ла тар-ХЕ-та но фун-СЬО-на. ин-ТЕН-те-ло О-тра вес, пор фа-ВОР"},
+  {c:"shop",r:"Чек, пожалуйста.",e:"A receipt, please.",et:"э ри-СИТ, плиз",s:"Un recibo, por favor.",st:"ун ре-СИ-бо, пор фа-ВОР"},
+  {c:"shop",r:"Пакет нужен, пожалуйста.",e:"I need a bag, please.",et:"ай нид э бэг, плиз",s:"Necesito una bolsa, por favor.",st:"не-се-СИ-то У-на БОЛЬ-са, пор фа-ВОР"},
+  {c:"shop",r:"Пакет не нужен, спасибо.",e:"No bag, thank you.",et:"ноу бэг, сэнк ю",s:"Sin bolsa, gracias.",st:"син БОЛЬ-са, ГРА-сьяс"},
+  {c:"shop",r:"Можно вернуть товар?",e:"Can I return this item?",et:"кэн ай ри-ТЁРН зис АЙ-тэм",s:"¿Puedo devolver este artículo?",st:"ПУЭ-до де-воль-ВЕР ЭС-те ар-ТИ-ку-ло"},
+  {c:"shop",r:"Я хочу вернуть это, вот чек.",e:"I want to return this, here is the receipt.",et:"ай уонт ту ри-ТЁРН зис, хиар из зэ ри-СИТ",s:"Quiero devolver esto, aquí está el recibo.",st:"КЬЕ-ро де-воль-ВЕР ЭС-то, а-КИ эс-ТА эль ре-СИ-бо"},
+  {c:"shop",r:"Можно обменять на другой размер?",e:"Can I exchange it for another size?",et:"кэн ай икс-ЧЕЙНДЖ ит фор э-НА-зэр сайз",s:"¿Puedo cambiarlo por otra talla?",st:"ПУЭ-до кам-БЬЯР-ло пор О-тра ТА-лья"},
+  {c:"shop",r:"Это подарок, заверните, пожалуйста.",e:"It's a gift, please wrap it.",et:"итс э гифт, плиз рэп ит",s:"Es un regalo, envuélvalo, por favor.",st:"эс ун ре-ГА-ло, эн-БУЭЛЬ-ва-ло, пор фа-ВОР"},
+  {c:"shop",r:"Покажите местные сувениры, пожалуйста.",e:"Please show me local souvenirs.",et:"плиз шоу ми ЛОУ-кэл су-вэ-НИАРЗ",s:"Muéstreme recuerdos locales, por favor.",st:"МУЭС-тре-ме ре-КУЭР-дос ло-КА-лес, пор фа-ВОР"},
+  {c:"shop",r:"Где касса?",e:"Where is the checkout?",et:"уЭар из зэ ЧЕК-аут",s:"¿Dónde está la caja?",st:"ДОН-де эс-ТА ла КА-ха"},
+  {c:"shop",r:"До скольки вы открыты?",e:"Until what time are you open?",et:"ан-ТИЛ уот тайм ар ю ОУ-пэн",s:"¿Hasta qué hora están abiertos?",st:"АС-та ке О-ра эс-ТАН а-БЬЕР-тос"},
+  {c:"shop",r:"Разменяйте сто долларов, пожалуйста.",e:"Please change a hundred dollars.",et:"плиз чейндж э ХАН-дрэд ДО-лэрз",s:"Cámbieme cien dólares, por favor.",st:"КАМ-бье-ме сьен ДО-ла-рес, пор фа-ВОР"},
+  {c:"shop",r:"Дайте сдачу мелкими купюрами, пожалуйста.",e:"Please give the change in small bills.",et:"плиз гив зэ чейндж ин смол билз",s:"Déme el cambio en billetes pequeños, por favor.",st:"ДЕ-ме эль КАМ-бьо эн би-ЛЬЕ-тес пе-КЕ-ньос, пор фа-ВОР"},
+  /* ---- Пляж и экскурсии ---- */
+  {c:"beach",r:"Где пляж?",e:"Where is the beach?",et:"уЭар из зэ бич",s:"¿Dónde está la playa?",st:"ДОН-де эс-ТА ла ПЛА-ья"},
+  {c:"beach",r:"Здесь можно купаться? Это безопасно?",e:"Can we swim here? Is it safe?",et:"кэн уи суим хиар? из ит сэйф",s:"¿Se puede nadar aquí? ¿Es seguro?",st:"се ПУЭ-де на-ДАР а-КИ? эс се-ГУ-ро"},
+  {c:"beach",r:"Есть спасатель на пляже?",e:"Is there a lifeguard on the beach?",et:"из зэар э ЛАЙФ-гард он зэ бич",s:"¿Hay socorrista en la playa?",st:"ай со-ко-РРИС-та эн ла ПЛА-ья"},
+  {c:"beach",r:"Сколько стоит лежак и зонтик?",e:"How much is a sun lounger and umbrella?",et:"хау мач из э сан ЛАУН-джэр энд ам-БРЭ-ла",s:"¿Cuánto cuesta una hamaca y una sombrilla?",st:"КУАН-то КУЭС-та У-на а-МА-ка и У-на сом-БРИ-лья"},
+  {c:"beach",r:"Где можно переодеться?",e:"Where can I change clothes?",et:"уЭар кэн ай чейндж клоуз",s:"¿Dónde puedo cambiarme?",st:"ДОН-де ПУЭ-до кам-БЬЯР-ме"},
+  {c:"beach",r:"Я не умею плавать.",e:"I can't swim.",et:"ай кант суим",s:"No sé nadar.",st:"но се на-ДАР"},
+  {c:"beach",r:"Во сколько начинается экскурсия?",e:"What time does the excursion start?",et:"уот тайм даз зи икс-КЁР-жэн старт",s:"¿A qué hora empieza la excursión?",st:"а ке О-ра эм-ПЬЕ-са ла экс-кур-СЬОН"},
+  {c:"beach",r:"Во сколько мы вернёмся?",e:"What time will we be back?",et:"уот тайм уил уи би бэк",s:"¿A qué hora volvemos?",st:"а ке О-ра воль-ВЕ-мос"},
+  {c:"beach",r:"Мы вернёмся к кораблю вовремя?",e:"Will we be back to the ship on time?",et:"уил уи би бэк ту зэ шип он тайм",s:"¿Volveremos al barco a tiempo?",st:"воль-ве-РЕ-мос аль БАР-ко а ТЬЕМ-по"},
+  {c:"beach",r:"Обед включён в экскурсию?",e:"Is lunch included in the excursion?",et:"из ланч ин-КЛУ-дид ин зи икс-КЁР-жэн",s:"¿La comida está incluida en la excursión?",st:"ла ко-МИ-да эс-ТА ин-клу-И-да эн ла экс-кур-СЬОН"},
+  {c:"beach",r:"Где лодка обратно на корабль?",e:"Where is the boat back to the ship?",et:"уЭар из зэ боут бэк ту зэ шип",s:"¿Dónde está el bote de vuelta al barco?",st:"ДОН-де эс-ТА эль БО-те де БУЭЛЬ-та аль БАР-ко"},
+  {c:"beach",r:"Маска для снорклинга напрокат есть?",e:"Can I rent a snorkel mask?",et:"кэн ай рэнт э СНОР-кэл маск",s:"¿Puedo alquilar una máscara de esnórquel?",st:"ПУЭ-до аль-ки-ЛАР У-на МАС-ка-ра де эс-НОР-кель"},
+  /* ---- Здоровье и аптека ---- */
+  {c:"health",r:"У меня болит голова.",e:"I have a headache.",et:"ай хэв э ХЭД-эйк",s:"Me duele la cabeza.",st:"ме ДУЭ-ле ла ка-БЕ-са"},
+  {c:"health",r:"У меня болит живот.",e:"I have a stomach ache.",et:"ай хэв э СТА-мак эйк",s:"Me duele el estómago.",st:"ме ДУЭ-ле эль эс-ТО-ма-го"},
+  {c:"health",r:"У меня болит зуб.",e:"I have a toothache.",et:"ай хэв э ТУС-эйк",s:"Me duele una muela.",st:"ме ДУЭ-ле У-на МУЭ-ла"},
+  {c:"health",r:"Меня укачивает.",e:"I feel seasick.",et:"ай фил СИ-сик",s:"Estoy mareada.",st:"эс-ТОЙ ма-ре-А-да"},
+  {c:"health",r:"Мне нужно лекарство от укачивания.",e:"I need medicine for seasickness.",et:"ай нид МЭ-ди-син фор СИ-сик-нэс",s:"Necesito medicina para el mareo.",st:"не-се-СИ-то ме-ди-СИ-на ПА-ра эль ма-РЕ-о"},
+  {c:"health",r:"У меня температура.",e:"I have a fever.",et:"ай хэв э ФИ-вэр",s:"Tengo fiebre.",st:"ТЕН-го ФЬЕ-бре"},
+  {c:"health",r:"Где аптека?",e:"Where is a pharmacy?",et:"уЭар из э ФАР-ма-си",s:"¿Dónde hay una farmacia?",st:"ДОН-де ай У-на фар-МА-сья"},
+  {c:"health",r:"Дайте обезболивающее, пожалуйста.",e:"Painkillers, please.",et:"ПЭЙН-ки-лэрз, плиз",s:"Analgésicos, por favor.",st:"а-наль-ХЕ-си-кос, пор фа-ВОР"},
+  {c:"health",r:"Дайте пластырь, пожалуйста.",e:"A band-aid, please.",et:"э БЭНД-эйд, плиз",s:"Una tirita, por favor.",st:"У-на ти-РИ-та, пор фа-ВОР"},
+  {c:"health",r:"Крем от солнечных ожогов, пожалуйста.",e:"Sunburn cream, please.",et:"САН-бёрн крим, плиз",s:"Crema para quemaduras de sol, por favor.",st:"КРЕ-ма ПА-ра ке-ма-ДУ-рас де соль, пор фа-ВОР"},
+  {c:"health",r:"Мне нужен врач.",e:"I need a doctor.",et:"ай нид э ДОК-тэр",s:"Necesito un médico.",st:"не-се-СИ-то ун МЕ-ди-ко"},
+  {c:"health",r:"У меня есть страховка.",e:"I have insurance.",et:"ай хэв ин-ШУ-ранс",s:"Tengo seguro.",st:"ТЕН-го се-ГУ-ро"},
+  /* ---- Числа и время ---- */
+  {c:"nums",r:"Один, два, три, четыре, пять.",e:"One, two, three, four, five.",et:"уан, ту, сри, фор, файв",s:"Uno, dos, tres, cuatro, cinco.",st:"У-но, дос, трес, КУА-тро, СИН-ко"},
+  {c:"nums",r:"Шесть, семь, восемь, девять, десять.",e:"Six, seven, eight, nine, ten.",et:"сикс, СЭ-вэн, эйт, найн, тен",s:"Seis, siete, ocho, nueve, diez.",st:"сейс, СЬЕ-те, О-чо, НУЭ-ве, дьес"},
+  {c:"nums",r:"Двадцать, тридцать, пятьдесят, сто.",e:"Twenty, thirty, fifty, one hundred.",et:"ТУЭН-ти, СЁР-ти, ФИФ-ти, уан ХАН-дрэд",s:"Veinte, treinta, cincuenta, cien.",st:"ВЕЙН-те, ТРЕЙН-та, син-КУЭН-та, сьен"},
+  {c:"nums",r:"Сегодня / завтра / вчера.",e:"Today / tomorrow / yesterday.",et:"ту-ДЭЙ / ту-МО-роу / ЙЕС-тэр-дэй",s:"Hoy / mañana / ayer.",st:"ой / ма-НЬЯ-на / а-ЙЕР"},
+  {c:"nums",r:"Сейчас / позже.",e:"Now / later.",et:"нау / ЛЭЙ-тэр",s:"Ahora / más tarde.",st:"а-О-ра / мас ТАР-де"},
+  {c:"nums",r:"Утром / днём / вечером.",e:"In the morning / in the afternoon / in the evening.",et:"ин зэ МОР-нинг / ин зи АФ-тэр-нун / ин зи ИВ-нинг",s:"Por la mañana / por la tarde / por la noche.",st:"пор ла ма-НЬЯ-на / пор ла ТАР-де / пор ла НО-че"},
+  {c:"nums",r:"Который час?",e:"What time is it?",et:"уот тайм из ит",s:"¿Qué hora es?",st:"ке О-ра эс"},
+  {c:"nums",r:"Во сколько?",e:"At what time?",et:"эт уот тайм",s:"¿A qué hora?",st:"а ке О-ра"},
+  {c:"nums",r:"Минута / час / день.",e:"Minute / hour / day.",et:"МИ-нит / АУ-эр / дэй",s:"Minuto / hora / día.",st:"ми-НУ-то / О-ра / ДИ-а"},
+  {c:"nums",r:"Левый / правый / прямо.",e:"Left / right / straight ahead.",et:"лефт / райт / стрэйт э-ХЭД",s:"Izquierda / derecha / todo recto.",st:"ис-КЬЕР-да / де-РЕ-ча / ТО-до РЕК-то"},
+  {c:"nums",r:"Близко / далеко.",e:"Near / far.",et:"ниар / фар",s:"Cerca / lejos.",st:"СЕР-ка / ЛЕ-хос"}
+];
+
+var SOS_IDS = ["b0", "b1", "b2", "b3", "b4", "b8"];
+
+var BUILTIN_LANGS = [
+  { code: "en", name: "English", ru: "английский язык", tts: "en-US", builtin: true },
+  { code: "es", name: "Español", ru: "испанский язык", tts: "es-MX", builtin: true }
+];
+
+var PRESET_LANGS = [
+  { code: "fr", name: "Français", ru: "французский язык", tts: "fr-FR" },
+  { code: "it", name: "Italiano", ru: "итальянский язык", tts: "it-IT" },
+  { code: "de", name: "Deutsch", ru: "немецкий язык", tts: "de-DE" },
+  { code: "pt", name: "Português", ru: "португальский язык", tts: "pt-PT" },
+  { code: "el", name: "Ελληνικά", ru: "греческий язык", tts: "el-GR" },
+  { code: "tr", name: "Türkçe", ru: "турецкий язык", tts: "tr-TR" },
+  { code: "hr", name: "Hrvatski", ru: "хорватский язык", tts: "hr-HR" },
+  { code: "fi", name: "Suomi", ru: "финский язык", tts: "fi-FI" },
+  { code: "sv", name: "Svenska", ru: "шведский язык", tts: "sv-SE" },
+  { code: "nl", name: "Nederlands", ru: "нидерландский язык", tts: "nl-NL" },
+  { code: "pl", name: "Polski", ru: "польский язык", tts: "pl-PL" },
+  { code: "ja", name: "日本語", ru: "японский язык", tts: "ja-JP" },
+  { code: "ar", name: "العربية", ru: "арабский язык", tts: "ar-SA" },
+  { code: "th", name: "ไทย", ru: "тайский язык", tts: "th-TH" }
+];
+
+var defaultState = {
+  lang: "en",
+  rate: 0.85,
+  favorites: [],
+  customPhrases: [],
+  customLangs: [],
+  extraTranslations: {},
+  trip: { ship: "", cabin: "", phone: "", hotel: "" }
+};
+
+function normalizeLangCode(code) {
+  return String(code || "").trim().toLowerCase().replace(/[^a-z-]/g, "").slice(0, 8);
+}
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    var parsed = JSON.parse(raw);
+    var customLangs = Array.isArray(parsed.customLangs)
+      ? parsed.customLangs.filter(function (l) {
+          return l && typeof l.code === "string" && l.code !== "en" && l.code !== "es" && l.name;
+        }).map(function (l) {
+          return {
+            code: normalizeLangCode(l.code),
+            name: String(l.name).trim(),
+            ru: String(l.ru || "").trim(),
+            tts: String(l.tts || l.code).trim()
+          };
+        })
+      : [];
+    var allowedCodes = ["en", "es"].concat(customLangs.map(function (l) { return l.code; }));
+    var lang = allowedCodes.indexOf(parsed.lang) !== -1 ? parsed.lang : "en";
+    var extraTranslations = (parsed.extraTranslations && typeof parsed.extraTranslations === "object" && !Array.isArray(parsed.extraTranslations))
+      ? parsed.extraTranslations
+      : {};
+    return {
+      lang: lang,
+      rate: [0.65, 0.85, 1.05].indexOf(parsed.rate) !== -1 ? parsed.rate : 0.85,
+      favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+      customPhrases: Array.isArray(parsed.customPhrases) ? parsed.customPhrases : [],
+      customLangs: customLangs,
+      extraTranslations: extraTranslations,
+      trip: {
+        ship: (parsed.trip && typeof parsed.trip.ship === "string") ? parsed.trip.ship : "",
+        cabin: (parsed.trip && typeof parsed.trip.cabin === "string") ? parsed.trip.cabin : "",
+        phone: (parsed.trip && typeof parsed.trip.phone === "string") ? parsed.trip.phone : "",
+        hotel: (parsed.trip && typeof parsed.trip.hotel === "string") ? parsed.trip.hotel : ""
+      }
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+
+function getAllLangs() {
+  return BUILTIN_LANGS.concat(state.customLangs);
+}
+
+function getLangMeta(code) {
+  var list = getAllLangs();
+  for (var i = 0; i < list.length; i++) if (list[i].code === code) return list[i];
+  return BUILTIN_LANGS[0];
+}
+
+function isCustomLang(code) {
+  return code !== "en" && code !== "es";
+}
+
+function countTranslatedForLang(code) {
+  var map = state.extraTranslations[code] || {};
+  var list = allPhrases();
+  var n = 0;
+  for (var i = 0; i < list.length; i++) {
+    if (map[list[i].id] && map[list[i].id].t) n++;
+  }
+  return { done: n, total: list.length };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+var state = loadState();
+var cat = "all";
+var query = "";
+var currentPhrase = null;
+var overlaySosMode = false;
+var wakeLock = null;
+var toastTimer = null;
+var deferredPrompt = null;
+var waitingWorker = null;
+var speakingBtn = null;
+
+var listEl = document.getElementById("list");
+var chipsEl = document.getElementById("chips");
+var countEl = document.getElementById("count");
+var overlay = document.getElementById("overlay");
+var searchEl = document.getElementById("search");
+var searchClearEl = document.getElementById("search-clear");
+
+function allPhrases() {
+  var list = [];
+  for (var i = 0; i < state.customPhrases.length; i++) {
+    var cp = state.customPhrases[i];
+    list.push({
+      id: cp.id,
+      c: cp.c || "basic",
+      r: cp.r || "",
+      e: cp.e || cp.r || "",
+      et: cp.et || "",
+      s: cp.s || cp.e || cp.r || "",
+      st: cp.st || "",
+      custom: true
+    });
+  }
+  for (var j = 0; j < BASE_PHRASES.length; j++) {
+    var bp = BASE_PHRASES[j];
+    list.push({
+      id: "b" + j,
+      c: bp.c,
+      r: bp.r,
+      e: bp.e,
+      et: bp.et,
+      s: bp.s,
+      st: bp.st,
+      custom: false
+    });
+  }
+  return list;
+}
+
+function findPhraseById(id) {
+  var list = allPhrases();
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id === id) return list[i];
+  }
+  return null;
+}
+
+function esc(t) {
+  return String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function tr(p, langCode) {
+  var lc = langCode || state.lang;
+  if (lc === "en") return p.e;
+  if (lc === "es") return p.s;
+  var map = state.extraTranslations[lc];
+  if (map && map[p.id] && map[p.id].t) return map[p.id].t;
+  return "";
+}
+function pron(p, langCode) {
+  var lc = langCode || state.lang;
+  if (lc === "en") return p.et;
+  if (lc === "es") return p.st;
+  var map = state.extraTranslations[lc];
+  if (map && map[p.id] && map[p.id].p) return map[p.id].p;
+  return "";
+}
+function hasTranslation(p, langCode) {
+  var lc = langCode || state.lang;
+  if (lc === "en" || lc === "es") return true;
+  var map = state.extraTranslations[lc];
+  return !!(map && map[p.id] && map[p.id].t);
+}
+function catName(id) {
+  if (id === "fav") return "Избранное";
+  if (id === "custom") return "Свои фразы";
+  for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === id) return CATS[i][1];
+  return id;
+}
+
+function showToast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+
+/* Speech synthesis */
+function clearSpeakingState() {
+  if (speakingBtn) {
+    speakingBtn.classList.remove("speaking");
+    speakingBtn = null;
+  }
+}
+
+function speak(text, customRate, btn) {
+  try {
+    if (!("speechSynthesis" in window)) {
+      showToast("Озвучивание не поддерживается на этом устройстве");
+      return;
+    }
+    speechSynthesis.cancel();
+    clearSpeakingState();
+    var clean = String(text || "").replace(/\//g, ", ");
+    var u = new SpeechSynthesisUtterance(clean);
+    var meta = getLangMeta(state.lang);
+    u.lang = meta.tts || meta.code;
+    u.rate = customRate || state.rate;
+    var voices = speechSynthesis.getVoices() || [];
+    var target = u.lang.slice(0, 2).toLowerCase();
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(target) === 0) {
+        u.voice = voices[i];
+        break;
+      }
+    }
+    if (btn) {
+      speakingBtn = btn;
+      btn.classList.add("speaking");
+    }
+    u.onend = clearSpeakingState;
+    u.onerror = clearSpeakingState;
+    speechSynthesis.speak(u);
+  } catch (e) {
+    clearSpeakingState();
+  }
+}
+
+function updateVoiceInfo() {
+  var info = document.getElementById("voice-info");
+  if (!("speechSynthesis" in window)) {
+    info.textContent = "Синтез речи не поддерживается браузером — пользуйтесь кнопкой «Крупно».";
+    return;
+  }
+  var voices = speechSynthesis.getVoices() || [];
+  var parts = getAllLangs().map(function (l) {
+    var prefix = (l.tts || l.code).slice(0, 2).toLowerCase();
+    var ok = voices.some(function (v) { return v.lang && v.lang.toLowerCase().indexOf(prefix) === 0; });
+    return l.name + ": " + (ok ? "голос найден" : "нет офлайн-голоса");
+  });
+  info.textContent = parts.join(" · ");
+}
+
+/* Favorites */
+function isFav(id) {
+  return state.favorites.indexOf(id) !== -1;
+}
+
+function toggleFav(id) {
+  var idx = state.favorites.indexOf(id);
+  if (idx === -1) {
+    state.favorites.push(id);
+    showToast("Добавлено в избранное");
+  } else {
+    state.favorites.splice(idx, 1);
+    showToast("Убрано из избранного");
+  }
+  saveState();
+  buildChips();
+  render();
+}
+
+/* Chips */
+var SVG_STAR_OUTLINE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+var SVG_STAR_FILL = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+var SVG_SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+var SVG_EXPAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+var SVG_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+var SVG_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+function buildChips() {
+  var list = allPhrases();
+  var favCount = list.filter(function (p) { return isFav(p.id); }).length;
+  var customCount = state.customPhrases.length;
+  var html = '<button type="button" data-cat="all" aria-pressed="' + (cat === "all") + '">Все разделы <span class="cnt">' + list.length + '</span></button>';
+  html += '<button type="button" class="fav-chip" data-cat="fav" aria-pressed="' + (cat === "fav") + '">' + (favCount ? SVG_STAR_FILL : SVG_STAR_OUTLINE) + 'Избранное <span class="cnt">' + favCount + '</span></button>';
+  if (customCount > 0) {
+    html += '<button type="button" data-cat="custom" aria-pressed="' + (cat === "custom") + '">Свои <span class="cnt">' + customCount + '</span></button>';
+  }
+  CATS.forEach(function (c) {
+    var n = list.filter(function (p) { return p.c === c[0]; }).length;
+    html += '<button type="button" data-cat="' + c[0] + '" aria-pressed="' + (cat === c[0]) + '">' + esc(c[1]) + ' <span class="cnt">' + n + '</span></button>';
+  });
+  chipsEl.innerHTML = html;
+  chipsEl.querySelectorAll("button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      cat = b.getAttribute("data-cat");
+      buildChips();
+      render();
+    });
+  });
+}
+
+function matches(p) {
+  if (cat === "fav" && !isFav(p.id)) return false;
+  if (cat === "custom" && !p.custom) return false;
+  if (cat !== "all" && cat !== "fav" && cat !== "custom" && p.c !== cat) return false;
+  if (!query) return true;
+  var extra = isCustomLang(state.lang) ? (tr(p, state.lang) + " " + pron(p, state.lang)) : "";
+  var hay = (p.r + " " + p.e + " " + p.s + " " + p.et + " " + p.st + " " + extra + " " + catName(p.c)).toLowerCase();
+  return query.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+}
+
+function renderLangSyncBar() {
+  var bar = document.getElementById("lang-sync-bar");
+  if (!isCustomLang(state.lang)) {
+    bar.classList.remove("show");
+    return;
+  }
+  var stats = countTranslatedForLang(state.lang);
+  if (stats.done >= stats.total) {
+    bar.classList.remove("show");
+    return;
+  }
+  var meta = getLangMeta(state.lang);
+  document.getElementById("lang-sync-text").textContent =
+    meta.name + ": переведено " + stats.done + " из " + stats.total + " фраз";
+  bar.classList.add("show");
+}
+
+function render() {
+  renderLangSyncBar();
+  var list = allPhrases();
+  var shown = list.filter(matches);
+  var meta = getLangMeta(state.lang);
+  countEl.textContent = shown.length
+    ? "Фраз: " + shown.length + " · язык: " + meta.name
+    : "";
+
+  if (!shown.length) {
+    if (cat === "fav" && !query) {
+      listEl.innerHTML = '<div class="empty"><b>В избранном пока пусто.</b><br>Нажмите на звёздочку у нужных фраз, чтобы они всегда были под рукой.</div>';
+    } else {
+      listEl.innerHTML = '<div class="empty">Ничего не нашлось по запросу «' + esc(query) + '».<br>Попробуйте другое слово: такси, чек, размер, багаж.</div>';
+    }
+    return;
+  }
+
+  var html = "";
+  var lastCat = null;
+  shown.forEach(function (p) {
+    var groupKey = cat === "fav" ? "fav" : (cat === "custom" ? "custom" : p.c);
+    if (groupKey !== lastCat) {
+      if (lastCat !== null) html += "</div>";
+      html += '<h2 class="cat">' + esc(catName(groupKey)) + '</h2><div class="grid">';
+      lastCat = groupKey;
+    }
+    var fav = isFav(p.id);
+    var translated = hasTranslation(p, state.lang);
+    var trText = tr(p, state.lang);
+    var pronText = pron(p, state.lang);
+    html += '<article class="card' + (p.custom ? " custom-card" : "") + '">'
+      + '<div class="card-head">'
+      + '<div class="ru">' + esc(p.r) + '</div>'
+      + '<div class="card-icons">'
+      + '<button type="button" class="icon-btn' + (fav ? " fav-on" : "") + '" data-act="fav" data-id="' + esc(p.id) + '" aria-label="' + (fav ? "Убрать из избранного" : "В избранное") + '">' + (fav ? SVG_STAR_FILL : SVG_STAR_OUTLINE) + '</button>'
+      + ((p.custom || isCustomLang(state.lang)) ? '<button type="button" class="icon-btn" data-act="' + (p.custom ? "edit" : "edit-tr") + '" data-id="' + esc(p.id) + '" aria-label="Изменить перевод">' + SVG_EDIT + '</button>' : '')
+      + (p.custom ? '<button type="button" class="icon-btn del-btn" data-act="del" data-id="' + esc(p.id) + '" aria-label="Удалить свою фразу">' + SVG_TRASH + '</button>' : '')
+      + '</div></div>';
+    if (translated) {
+      html += '<div class="tr" lang="' + esc(state.lang) + '">' + esc(trText) + '</div>'
+        + (pronText ? '<div class="pron">' + esc(pronText) + '</div>' : '')
+        + '<div class="acts">'
+        + '<button type="button" class="listen" data-act="listen" data-id="' + esc(p.id) + '">' + SVG_SPEAKER + 'Слушать</button>'
+        + '<button type="button" class="show-btn" data-act="show" data-id="' + esc(p.id) + '">' + SVG_EXPAND + 'Крупно</button>'
+        + '</div>';
+    } else {
+      html += '<div class="untranslated-box"><span>Ещё не переведено на ' + esc(meta.name) + '</span>'
+        + '<button type="button" data-act="tr-one" data-id="' + esc(p.id) + '">Перевести</button></div>';
+    }
+    html += '</article>';
+  });
+  html += "</div>";
+  listEl.innerHTML = html;
+
+  listEl.querySelectorAll("button[data-act]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.getAttribute("data-id");
+      var act = b.getAttribute("data-act");
+      if (act === "fav") { toggleFav(id); return; }
+      if (act === "edit") {
+        var ep = findPhraseById(id);
+        if (ep && ep.custom) openPhraseModal(ep);
+        return;
+      }
+      if (act === "edit-tr") {
+        var qp = findPhraseById(id);
+        if (qp) openQuickTrModal(qp, state.lang);
+        return;
+      }
+      if (act === "tr-one") {
+        var tp = findPhraseById(id);
+        if (!tp) return;
+        if (typeof navigator !== "undefined" && navigator.onLine === false) {
+          showToast("Нет интернета — нажмите иконку карандаша, чтобы ввести вручную");
+          return;
+        }
+        b.disabled = true;
+        b.textContent = "…";
+        translateOnline(tp.r, state.lang).then(function (txt) {
+          if (!state.extraTranslations[state.lang]) state.extraTranslations[state.lang] = {};
+          state.extraTranslations[state.lang][tp.id] = { t: txt, p: pronounceByLang(txt, state.lang) };
+          saveState();
+          render();
+          renderLangManageList();
+          showToast("Перевод сохранён");
+        }).catch(function () {
+          b.disabled = false;
+          b.textContent = "Перевести";
+          showToast("Не удалось перевести — проверьте интернет");
+        });
+        return;
+      }
+      if (act === "del") {
+        state.customPhrases = state.customPhrases.filter(function (cp) { return cp.id !== id; });
+        state.favorites = state.favorites.filter(function (fid) { return fid !== id; });
+        Object.keys(state.extraTranslations).forEach(function (lc) {
+          if (state.extraTranslations[lc]) delete state.extraTranslations[lc][id];
+        });
+        saveState();
+        if (cat === "custom" && state.customPhrases.length === 0) cat = "all";
+        buildChips();
+        render();
+        showToast("Фраза удалена");
+        return;
+      }
+      var p = findPhraseById(id);
+      if (!p) return;
+      if (act === "listen") speak(tr(p), state.rate, b);
+      else openOverlay(p, false);
+    });
+  });
+}
+
+/* Fullscreen Overlay + Wake Lock */
+function requestWakeLock() {
+  try {
+    if ("wakeLock" in navigator && !wakeLock) {
+      navigator.wakeLock.request("screen").then(function (lock) {
+        wakeLock = lock;
+        lock.addEventListener("release", function () { wakeLock = null; });
+      }).catch(function () {});
+    }
+  } catch (e) {}
+}
+
+function releaseWakeLock() {
+  try {
+    if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+  } catch (e) {}
+}
+
+function buildSosPills() {
+  var wrap = document.getElementById("o-sos-pills");
+  wrap.innerHTML = "";
+  SOS_IDS.forEach(function (sid) {
+    var sp = findPhraseById(sid);
+    if (!sp) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = sp.r.replace(/[.!]+$/, "");
+    if (currentPhrase && currentPhrase.id === sp.id) btn.classList.add("active");
+    btn.addEventListener("click", function () { openOverlay(sp, true); });
+    wrap.appendChild(btn);
+  });
+}
+
+function renderOverlayLangSwitch() {
+  var wrap = document.getElementById("o-lang-switch");
+  wrap.innerHTML = "";
+  getAllLangs().forEach(function (l) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = l.code.slice(0, 2).toUpperCase();
+    b.setAttribute("aria-pressed", String(state.lang === l.code));
+    b.addEventListener("click", function () {
+      setLang(l.code);
+      updateOverlayContent();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+function updateOverlayContent() {
+  if (!currentPhrase) return;
+  document.getElementById("o-ru").textContent = currentPhrase.r;
+  var trText = tr(currentPhrase);
+  var elTr = document.getElementById("o-tr");
+  if (currentPhrase.id === "trip") {
+    elTr.textContent = (state.lang === "es") ? currentPhrase.s : currentPhrase.e;
+  } else {
+    elTr.textContent = trText || currentPhrase.e;
+  }
+  elTr.setAttribute("lang", state.lang);
+  var pronText = trText ? pron(currentPhrase) : "";
+  document.getElementById("o-pron").textContent = pronText ? pronText : (trText ? "" : "(перевод для этого языка ещё не загружен — показан английский)");
+  renderOverlayLangSwitch();
+  if (overlaySosMode) buildSosPills();
+}
+
+function openOverlay(p, isSos) {
+  currentPhrase = p;
+  overlaySosMode = !!isSos;
+  overlay.classList.toggle("sos-mode", overlaySosMode);
+  updateOverlayContent();
+  overlay.classList.add("open");
+  requestWakeLock();
+}
+
+function closeOverlay() {
+  overlay.classList.remove("open");
+  overlay.classList.remove("sos-mode");
+  releaseWakeLock();
+  clearSpeakingState();
+  try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
+}
+
+document.getElementById("o-close").addEventListener("click", closeOverlay);
+document.getElementById("o-close-top").addEventListener("click", closeOverlay);
+document.getElementById("o-listen").addEventListener("click", function () {
+  if (!currentPhrase) return;
+  var txt = currentPhrase.id === "trip"
+    ? (state.lang === "es" ? currentPhrase.s : currentPhrase.e)
+    : (tr(currentPhrase) || currentPhrase.e);
+  speak(txt, state.rate);
+});
+document.getElementById("o-slow").addEventListener("click", function () {
+  if (!currentPhrase) return;
+  var txt = currentPhrase.id === "trip"
+    ? (state.lang === "es" ? currentPhrase.s : currentPhrase.e)
+    : (tr(currentPhrase) || currentPhrase.e);
+  speak(txt, 0.62);
+});
+document.getElementById("sos-btn").addEventListener("click", function () {
+  var p = findPhraseById("b1") || allPhrases()[0];
+  if (p) openOverlay(p, true);
+});
+
+/* Modals helper */
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+document.querySelectorAll("[data-close]").forEach(function (btn) {
+  btn.addEventListener("click", function () { closeModal(btn.getAttribute("data-close")); });
+});
+document.querySelectorAll(".modal-backdrop").forEach(function (bd) {
+  bd.addEventListener("click", function (e) {
+    if (e.target === bd) bd.classList.remove("open");
+  });
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    closeOverlay();
+    document.querySelectorAll(".modal-backdrop.open").forEach(function (m) { m.classList.remove("open"); });
+  }
+});
+
+/* Trip Card */
+function renderTripSummary() {
+  var t = state.trip;
+  var parts = [];
+  if (t.ship) parts.push(t.ship);
+  if (t.cabin) parts.push("каюта " + t.cabin);
+  if (!parts.length && t.hotel) parts.push(t.hotel);
+  if (!parts.length && t.phone) parts.push(t.phone);
+  document.getElementById("trip-summary").textContent = parts.length ? parts.join(" · ") : "Корабль, каюта, адрес, телефон";
+}
+
+function renderTripPreview() {
+  var t = state.trip;
+  var items = [];
+  if (t.ship) items.push({ label: "Корабль", val: t.ship, show: "My cruise ship is: " + t.ship, es: "Mi barco de crucero es: " + t.ship });
+  if (t.cabin) items.push({ label: "Каюта", val: t.cabin, show: "My cabin number is " + t.cabin, es: "Mi número de camarote es " + t.cabin });
+  if (t.hotel) items.push({ label: "Адрес / порт возврата", val: t.hotel, show: "Please take me to: " + t.hotel, es: "Lléveme a: " + t.hotel });
+  if (t.phone) items.push({ label: "Экстренный телефон", val: t.phone, show: "Please call this number: " + t.phone, es: "Llame a este número: " + t.phone });
+
+  var wrap = document.getElementById("trip-preview");
+  wrap.innerHTML = "";
+  items.forEach(function (it) {
+    var row = document.createElement("div");
+    row.className = "trip-item";
+    row.innerHTML = '<div><div class="trip-item-label">' + esc(it.label) + '</div><div class="trip-item-val">' + esc(it.val) + '</div></div>';
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Крупно";
+    btn.addEventListener("click", function () {
+      closeModal("modal-trip");
+      openOverlay({ id: "trip", c: "ship", r: it.label + ": " + it.val, e: it.show, et: "", s: it.es, st: "" }, false);
+    });
+    row.appendChild(btn);
+    wrap.appendChild(row);
+  });
+}
+
+document.getElementById("trip-btn").addEventListener("click", function () {
+  document.getElementById("trip-ship").value = state.trip.ship;
+  document.getElementById("trip-cabin").value = state.trip.cabin;
+  document.getElementById("trip-phone").value = state.trip.phone;
+  document.getElementById("trip-hotel").value = state.trip.hotel;
+  renderTripPreview();
+  openModal("modal-trip");
+});
+
+document.getElementById("trip-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  state.trip = {
+    ship: document.getElementById("trip-ship").value.trim(),
+    cabin: document.getElementById("trip-cabin").value.trim(),
+    phone: document.getElementById("trip-phone").value.trim(),
+    hotel: document.getElementById("trip-hotel").value.trim()
+  };
+  saveState();
+  renderTripSummary();
+  renderTripPreview();
+  showToast("Памятка сохранена");
+});
+
+/* Add / Edit Custom Phrase + Online Translation */
+(function initCatSelect() {
+  var sel = document.getElementById("new-cat");
+  CATS.forEach(function (c) {
+    var opt = document.createElement("option");
+    opt.value = c[0];
+    opt.textContent = c[1];
+    sel.appendChild(opt);
+  });
+})();
+
+function setTrStatus(msg, kind) {
+  var el = document.getElementById("tr-status");
+  if (!msg) {
+    el.className = "tr-status";
+    el.textContent = "";
+    return;
+  }
+  el.className = "tr-status show " + (kind || "ok");
+  el.textContent = msg;
+}
+
+function pronounceSpanish(text) {
+  if (!text) return "";
+  var s = String(text).toLowerCase()
+    .replace(/[¡¿]/g, "")
+    .replace(/á/g, "А").replace(/é/g, "Э").replace(/í/g, "И").replace(/ó/g, "О").replace(/ú/g, "У")
+    .replace(/ü/g, "у");
+  var words = s.split(/(\s+|[,.;:!?()]+)/);
+  return words.map(function (w) {
+    if (!/[a-zñАЭИОУ]/.test(w)) return w;
+    var out = "";
+    for (var i = 0; i < w.length; i++) {
+      var ch = w[i];
+      var next = w[i + 1] || "";
+      var next2 = w[i + 2] || "";
+      if (ch === "c" && next === "h") { out += "ч"; i++; continue; }
+      if (ch === "l" && next === "l") { out += "§"; i++; continue; }
+      if (ch === "r" && next === "r") { out += "рр"; i++; continue; }
+      if (ch === "q" && next === "u") { out += "к"; i++; continue; }
+      if (ch === "g" && next === "u" && (next2 === "e" || next2 === "i" || next2 === "Э" || next2 === "И")) { out += "г"; i++; continue; }
+      if (ch === "g" && (next === "e" || next === "i" || next === "Э" || next === "И")) { out += "х"; continue; }
+      if (ch === "c" && (next === "e" || next === "i" || next === "Э" || next === "И")) { out += "с"; continue; }
+      if (ch === "c") { out += "к"; continue; }
+      if (ch === "h") { continue; }
+      if (ch === "j") { out += "х"; continue; }
+      if (ch === "ñ") { out += "¤"; continue; }
+      if (ch === "z") { out += "с"; continue; }
+      if (ch === "v") { out += "в"; continue; }
+      if (ch === "x") { out += "кс"; continue; }
+      if (ch === "y") {
+        if (i === w.length - 1 || !/[aeiouАЭИОУ]/.test(next)) out += "и";
+        else out += "й";
+        continue;
+      }
+      if (ch === "a") { out += "а"; continue; }
+      if (ch === "e") { out += "э"; continue; }
+      if (ch === "i") { out += "и"; continue; }
+      if (ch === "o") { out += "о"; continue; }
+      if (ch === "u") { out += "у"; continue; }
+      var map = { b:"б", d:"д", f:"ф", g:"г", k:"к", l:"л", m:"м", n:"н", p:"п", r:"р", s:"с", t:"т", w:"у" };
+      out += map[ch] || ch;
+    }
+    return out
+      .replace(/§([аА])/g, function (_, v) { return v === "А" ? "льЯ" : "лья"; })
+      .replace(/§([эЭ])/g, function (_, v) { return v === "Э" ? "льЕ" : "лье"; })
+      .replace(/§([оО])/g, function (_, v) { return v === "О" ? "льО" : "льо"; })
+      .replace(/§([уУ])/g, function (_, v) { return v === "У" ? "льЮ" : "лью"; })
+      .replace(/§([иИ])/g, function (_, v) { return v === "И" ? "льИ" : "льи"; })
+      .replace(/§/g, "ль")
+      .replace(/¤([аА])/g, function (_, v) { return v === "А" ? "ньЯ" : "нья"; })
+      .replace(/¤([эЭ])/g, function (_, v) { return v === "Э" ? "ньЕ" : "нье"; })
+      .replace(/¤([оО])/g, function (_, v) { return v === "О" ? "ньО" : "ньо"; })
+      .replace(/¤([уУ])/g, function (_, v) { return v === "У" ? "ньЮ" : "нью"; })
+      .replace(/¤([иИ])/g, function (_, v) { return v === "И" ? "ньИ" : "ньи"; })
+      .replace(/¤/g, "нь")
+      .replace(/л(?=$|[бвгджзйклмнпрстфхцчшщ])/g, "ль");
+  }).join("").replace(/\s{2,}/g, " ").trim();
+}
+
+var EN_DICT = {
+  "i":"ай","you":"ю","he":"хи","she":"ши","we":"уи","they":"зэй","it":"ит","me":"ми","my":"май","your":"йор",
+  "the":"зэ","a":"э","an":"эн","to":"ту","for":"фор","of":"ов","in":"ин","on":"он","at":"эт","with":"уиз",
+  "is":"из","are":"ар","am":"эм","be":"би","can":"кэн","could":"куд","would":"ууд","should":"шуд","will":"уил",
+  "do":"ду","does":"даз","don't":"доунт","not":"нот","no":"ноу","yes":"йес","please":"плиз","thank":"сэнк","thanks":"сэнкс",
+  "where":"уэар","what":"уот","when":"уэн","how":"хау","much":"мач","many":"мэни","who":"ху","why":"уай",
+  "this":"зис","that":"зэт","here":"хиар","there":"зэар","have":"хэв","need":"нид","want":"уонт","like":"лайк",
+  "take":"тэйк","us":"ас","go":"гоу","get":"гет","give":"гив","show":"шоу","tell":"тел","help":"хэлп",
+  "water":"уотэр","coffee":"кофи","tea":"ти","bill":"бил","check":"чек","card":"кард","cash":"кэш","price":"прайс",
+  "taxi":"тэкси","airport":"эарпорт","port":"порт","ship":"шип","cruise":"круз","cabin":"кэбин","hotel":"хоутел",
+  "ticket":"тикит","flight":"флайт","bag":"бэг","luggage":"лагидж","suitcase":"суткейс","pharmacy":"фармаси","doctor":"доктэр",
+  "one":"уан","two":"ту","three":"сри","four":"фор","five":"файв","six":"сикс","seven":"сэвэн","eight":"эйт","nine":"найн","ten":"тэн",
+  "morning":"морнинг","evening":"ивнинг","today":"тудэй","tomorrow":"тумороу","time":"тайм","good":"гуд","very":"вэри",
+  "and":"энд","or":"ор","but":"бат","from":"фром","near":"ниар","open":"оупэн","closed":"клоузд","left":"лефт","right":"райт"
+};
+
+function pronounceEnglish(text) {
+  if (!text) return "";
+  var words = String(text).toLowerCase().split(/(\s+|[,.;:!?()]+)/);
+  return words.map(function (w) {
+    if (!/[a-z]/.test(w)) return w;
+    if (EN_DICT[w]) return EN_DICT[w];
+    var s = w
+      .replace(/tion\b/g, "шэн").replace(/sion\b/g, "жэн").replace(/ight/g, "айт")
+      .replace(/ough/g, "аф").replace(/ph/g, "ф").replace(/sh/g, "ш").replace(/ch/g, "ч")
+      .replace(/th/g, "з").replace(/wh/g, "у").replace(/qu/g, "ку").replace(/ck/g, "к")
+      .replace(/ng/g, "нг").replace(/ee/g, "и").replace(/oo/g, "у").replace(/ea/g, "и")
+      .replace(/ai|ay/g, "эй").replace(/oa/g, "оу").replace(/oi|oy/g, "ой")
+      .replace(/ou|ow/g, "ау").replace(/ar/g, "ар").replace(/er\b|or\b/g, "эр")
+      .replace(/ir|ur/g, "ёр").replace(/c(?=[eiy])/g, "с").replace(/c/g, "к")
+      .replace(/e\b/g, function (_, idx) { return w.length > 3 ? "" : "э"; });
+    var map = { a:"э",b:"б",d:"д",e:"е",f:"ф",g:"г",h:"х",i:"и",j:"дж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",r:"р",s:"с",t:"т",u:"а",v:"в",w:"у",x:"кс",y:"и",z:"з" };
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      out += map[s[i]] || s[i];
+    }
+    return out;
+  }).join("").replace(/\s{2,}/g, " ").trim();
+}
+
+function fetchWithTimeout(url, ms) {
+  var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+  return fetch(url, ctrl ? { signal: ctrl.signal } : {})
+    .then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .catch(function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+}
+
+function translateViaGoogle(text, targetLang) {
+  var url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl="
+    + encodeURIComponent(targetLang) + "&dt=t&q=" + encodeURIComponent(text);
+  return fetchWithTimeout(url, 6000).then(function (data) {
+    if (!Array.isArray(data) || !Array.isArray(data[0])) throw new Error("bad_gtx");
+    var result = data[0].map(function (seg) { return Array.isArray(seg) ? (seg[0] || "") : ""; }).join("").trim();
+    if (!result) throw new Error("empty_gtx");
+    return result;
+  });
+}
+
+function translateViaMyMemory(text, targetLang) {
+  var url = "https://api.mymemory.translated.net/get?q="
+    + encodeURIComponent(text) + "&langpair=ru|" + encodeURIComponent(targetLang);
+  return fetchWithTimeout(url, 7000).then(function (data) {
+    var result = data && data.responseData && typeof data.responseData.translatedText === "string"
+      ? data.responseData.translatedText.trim()
+      : "";
+    if (!result) throw new Error("empty_mm");
+    return result;
+  });
+}
+
+function translateOnline(text, targetLang) {
+  return translateViaGoogle(text, targetLang).catch(function () {
+    return translateViaMyMemory(text, targetLang);
+  });
+}
+
+function pronounceLatinGeneric(text, langCode) {
+  if (!text) return "";
+  var lc = (langCode || "").slice(0, 2).toLowerCase();
+  if (lc === "en") return pronounceEnglish(text);
+  if (lc === "es") return pronounceSpanish(text);
+  // Skip Cyrillic reading for non-Latin scripts
+  if (/[^\u0000-\u024f\s\d.,;:!?'"\u2018\u2019\u201c\u201d\u201e«»()\-–—…¡¿/€$£°+]/u.test(text)) return "";
+  var s = String(text).toLowerCase();
+  if (lc === "it") {
+    s = s.replace(/gli/g, "льи").replace(/gn/g, "нь").replace(/sch(?=[ei])/g, "ск")
+      .replace(/sc(?=[ei])/g, "ш").replace(/ch(?=[ei])/g, "к").replace(/gh(?=[ei])/g, "г")
+      .replace(/c(?=[ei])/g, "ч").replace(/g(?=[ei])/g, "дж").replace(/qu/g, "ку")
+      .replace(/c/g, "к").replace(/z/g, "ц").replace(/h/g, "");
+  } else if (lc === "fr") {
+    s = s.replace(/eau/g, "о").replace(/aux(?=$|[\s.,;:!?])/g, "о").replace(/au/g, "о")
+      .replace(/o[uùû]/g, "у").replace(/oi/g, "уа").replace(/a[iî]/g, "э")
+      .replace(/ch/g, "ш").replace(/gn/g, "нь").replace(/qu/g, "к").replace(/ph/g, "ф")
+      .replace(/on(?=$|[\s.,;:!?])|om(?=$|[\s.,;:!?])/g, "он")
+      .replace(/an(?=$|[\s.,;:!?])|en(?=$|[\s.,;:!?])/g, "ан")
+      .replace(/c(?=[eiéèê])/g, "с").replace(/ç/g, "с").replace(/c/g, "к")
+      .replace(/j/g, "ж").replace(/h/g, "")
+      .replace(/[stxdp](?=$|[\s.,;:!?])/g, "");
+  } else if (lc === "de") {
+    s = s.replace(/sch/g, "ш").replace(/tsch/g, "ч").replace(/ch/g, "х").replace(/ei/g, "ай")
+      .replace(/ie/g, "и").replace(/eu|äu/g, "ой").replace(/sp(?=[aeiouäöü])/g, "шп")
+      .replace(/st(?=[aeiouäöü])/g, "шт").replace(/ß/g, "с").replace(/w/g, "в")
+      .replace(/v/g, "ф").replace(/z/g, "ц").replace(/j/g, "й").replace(/ä/g, "э")
+      .replace(/ö/g, "ё").replace(/ü/g, "ю").replace(/c/g, "к");
+  } else if (lc === "pt") {
+    s = s.replace(/lh/g, "ль").replace(/nh/g, "нь").replace(/ch/g, "ш").replace(/qu(?=[ei])/g, "к")
+      .replace(/ç/g, "с").replace(/c(?=[ei])/g, "с").replace(/c/g, "к").replace(/j/g, "ж")
+      .replace(/g(?=[ei])/g, "ж").replace(/ão/g, "аун").replace(/h/g, "");
+  }
+  var map = {
+    a:"а", á:"а", à:"а", â:"а", ã:"а", ä:"э", æ:"э", b:"б", c:"к", ç:"с", d:"д",
+    e:"э", é:"э", è:"э", ê:"э", ë:"э", f:"ф", g:"г", ğ:"г", h:"", i:"и", í:"и", î:"и", ï:"и", ı:"ы",
+    j:"дж", k:"к", l:"л", m:"м", n:"н", ñ:"нь", o:"о", ó:"о", ò:"о", ô:"о", õ:"о", ö:"ё", œ:"э",
+    p:"п", q:"к", r:"р", s:"с", ş:"ш", š:"ш", t:"т", u:"у", ú:"у", ù:"у", û:"у", ü:"ю", v:"в", w:"в",
+    x:"кс", y:"и", z:"з", ž:"ж", č:"ч", ć:"ч"
+  };
+  var out = "";
+  for (var i = 0; i < s.length; i++) {
+    var ch = s[i];
+    out += map.hasOwnProperty(ch) ? map[ch] : ch;
+  }
+  return out.replace(/\s{2,}/g, " ").trim();
+}
+
+function pronounceByLang(text, langCode) {
+  return pronounceLatinGeneric(text, langCode);
+}
+
+function setTranslatingUI(busy) {
+  var btn = document.getElementById("btn-auto-translate");
+  btn.disabled = busy;
+  var oldIco = btn.querySelector("svg, .spinner");
+  var codes = getAllLangs().map(function (l) { return l.code.slice(0, 2).toUpperCase(); }).join(" + ");
+  if (busy) {
+    if (oldIco) {
+      var sp = document.createElement("span");
+      sp.className = "spinner";
+      oldIco.replaceWith(sp);
+    }
+    document.getElementById("auto-tr-label").textContent = "Переводим…";
+  } else {
+    if (oldIco) {
+      var tmp = document.createElement("div");
+      tmp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+      oldIco.replaceWith(tmp.firstChild);
+    }
+    document.getElementById("auto-tr-label").textContent = "Перевести из интернета (" + codes + ")";
+  }
+}
+
+function renderExtraPhraseFields(phraseToEdit) {
+  var wrap = document.getElementById("extra-lang-fields");
+  wrap.innerHTML = "";
+  state.customLangs.forEach(function (l) {
+    var existing = (phraseToEdit && state.extraTranslations[l.code] && state.extraTranslations[l.code][phraseToEdit.id]) || { t: "", p: "" };
+    var f1 = document.createElement("div");
+    f1.className = "field";
+    f1.innerHTML = '<label for="new-extra-t-' + esc(l.code) + '">' + esc(l.name) + ' (перевод)</label>'
+      + '<input id="new-extra-t-' + esc(l.code) + '" data-extra-t="' + esc(l.code) + '" type="text" value="' + esc(existing.t || "") + '" placeholder="Перевод на ' + esc(l.name) + '" />';
+    var f2 = document.createElement("div");
+    f2.className = "field";
+    f2.innerHTML = '<div class="field-label-row">'
+      + '<label for="new-extra-p-' + esc(l.code) + '">' + esc(l.name) + ' (как произносится)</label>'
+      + '<button class="mini-link" type="button" data-pron-lang="' + esc(l.code) + '">Подобрать</button></div>'
+      + '<input id="new-extra-p-' + esc(l.code) + '" data-extra-p="' + esc(l.code) + '" type="text" value="' + esc(existing.p || "") + '" placeholder="Необязательно" />';
+    wrap.appendChild(f1);
+    wrap.appendChild(f2);
+  });
+  wrap.querySelectorAll("[data-pron-lang]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var lc = btn.getAttribute("data-pron-lang");
+      var val = document.getElementById("new-extra-t-" + lc).value.trim();
+      if (!val) { setTrStatus("Сначала введите или подтяните перевод.", "warn"); return; }
+      var pr = pronounceByLang(val, lc);
+      document.getElementById("new-extra-p-" + lc).value = pr;
+      showToast(pr ? "Произношение подобрано" : "Для этого алфавита лучше пользоваться кнопкой «Слушать»");
+    });
+  });
+}
+
+document.getElementById("btn-auto-translate").addEventListener("click", function () {
+  var ru = document.getElementById("new-ru").value.trim();
+  if (!ru) {
+    setTrStatus("Сначала введите фразу по-русски.", "warn");
+    document.getElementById("new-ru").focus();
+    return;
+  }
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    setTrStatus("Нет подключения к интернету. Введите перевод вручную.", "warn");
+    return;
+  }
+  setTranslatingUI(true);
+  setTrStatus("", "");
+  var langs = getAllLangs();
+  Promise.all(langs.map(function (l) {
+    return translateOnline(ru, l.code).then(function (txt) {
+      return { code: l.code, text: txt };
+    }).catch(function () {
+      return { code: l.code, text: null };
+    });
+  })).then(function (results) {
+    setTranslatingUI(false);
+    var ok = 0;
+    var miss = [];
+    results.forEach(function (r) {
+      if (r.text) {
+        ok++;
+        if (r.code === "en") {
+          document.getElementById("new-en").value = r.text;
+          document.getElementById("new-et").value = pronounceEnglish(r.text);
+        } else if (r.code === "es") {
+          document.getElementById("new-es").value = r.text;
+          document.getElementById("new-st").value = pronounceSpanish(r.text);
+        } else {
+          var tIn = document.getElementById("new-extra-t-" + r.code);
+          var pIn = document.getElementById("new-extra-p-" + r.code);
+          if (tIn) tIn.value = r.text;
+          if (pIn) pIn.value = pronounceByLang(r.text, r.code);
+        }
+      } else {
+        miss.push(r.code.toUpperCase());
+      }
+    });
+    if (ok === results.length) {
+      setTrStatus("Перевод подтянут из интернета! Проверьте текст и произношение.", "ok");
+    } else if (ok > 0) {
+      setTrStatus("Не удалось перевести: " + miss.join(", ") + ". Остальное заполнено.", "warn");
+    } else {
+      setTrStatus("Не удалось получить перевод (проверьте интернет). Можно ввести вручную.", "err");
+    }
+  });
+});
+
+document.getElementById("btn-pron-en").addEventListener("click", function () {
+  var en = document.getElementById("new-en").value.trim();
+  if (!en) { setTrStatus("Сначала введите или подтяните английский перевод.", "warn"); return; }
+  document.getElementById("new-et").value = pronounceEnglish(en);
+  showToast("Произношение EN подобрано");
+});
+
+document.getElementById("btn-pron-es").addEventListener("click", function () {
+  var es = document.getElementById("new-es").value.trim();
+  if (!es) { setTrStatus("Сначала введите или подтяните испанский перевод.", "warn"); return; }
+  document.getElementById("new-st").value = pronounceSpanish(es);
+  showToast("Произношение ES подобрано");
+});
+
+function openPhraseModal(phraseToEdit) {
+  document.getElementById("add-form").reset();
+  setTrStatus("", "");
+  renderExtraPhraseFields(phraseToEdit);
+  setTranslatingUI(false);
+  if (phraseToEdit) {
+    document.getElementById("add-title").textContent = "Изменить фразу";
+    document.getElementById("btn-save-phrase").textContent = "Сохранить изменения";
+    document.getElementById("edit-phrase-id").value = phraseToEdit.id;
+    document.getElementById("new-cat").value = phraseToEdit.c || "basic";
+    document.getElementById("new-ru").value = phraseToEdit.r || "";
+    document.getElementById("new-en").value = phraseToEdit.e || "";
+    document.getElementById("new-et").value = phraseToEdit.et || "";
+    document.getElementById("new-es").value = phraseToEdit.s || "";
+    document.getElementById("new-st").value = phraseToEdit.st || "";
+  } else {
+    document.getElementById("add-title").textContent = "Добавить свою фразу";
+    document.getElementById("btn-save-phrase").textContent = "Сохранить фразу";
+    document.getElementById("edit-phrase-id").value = "";
+    if (cat !== "all" && cat !== "fav" && cat !== "custom") {
+      document.getElementById("new-cat").value = cat;
+    }
+  }
+  openModal("modal-add");
+  setTimeout(function () { document.getElementById("new-ru").focus(); }, 60);
+}
+
+document.getElementById("btn-add-phrase").addEventListener("click", function () {
+  openPhraseModal(null);
+});
+
+document.getElementById("add-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var editId = document.getElementById("edit-phrase-id").value;
+  var ru = document.getElementById("new-ru").value.trim();
+  if (!ru) return;
+  var en = document.getElementById("new-en").value.trim() || ru;
+  var et = document.getElementById("new-et").value.trim();
+  var es = document.getElementById("new-es").value.trim() || en;
+  var st = document.getElementById("new-st").value.trim();
+  var chosenCat = document.getElementById("new-cat").value;
+  var phraseId = editId || ("u_" + Date.now() + "_" + Math.floor(Math.random() * 1000));
+
+  if (editId) {
+    for (var i = 0; i < state.customPhrases.length; i++) {
+      if (state.customPhrases[i].id === editId) {
+        state.customPhrases[i] = { id: editId, c: chosenCat, r: ru, e: en, et: et, s: es, st: st };
+        break;
+      }
+    }
+    showToast("Фраза обновлена");
+  } else {
+    state.customPhrases.unshift({ id: phraseId, c: chosenCat, r: ru, e: en, et: et, s: es, st: st });
+    state.favorites.push(phraseId);
+    showToast("Своя фраза сохранена и добавлена в избранное");
+  }
+  state.customLangs.forEach(function (l) {
+    var tEl = document.getElementById("new-extra-t-" + l.code);
+    var pEl = document.getElementById("new-extra-p-" + l.code);
+    if (!tEl) return;
+    var tVal = tEl.value.trim();
+    var pVal = pEl ? pEl.value.trim() : "";
+    if (tVal) {
+      if (!state.extraTranslations[l.code]) state.extraTranslations[l.code] = {};
+      state.extraTranslations[l.code][phraseId] = { t: tVal, p: pVal };
+    }
+  });
+  saveState();
+  closeModal("modal-add");
+  buildChips();
+  render();
+});
+
+/* Quick single-phrase translation editor */
+function openQuickTrModal(p, langCode) {
+  var meta = getLangMeta(langCode);
+  document.getElementById("qtr-phrase-id").value = p.id;
+  document.getElementById("qtr-lang").value = langCode;
+  document.getElementById("qtr-ru").textContent = p.r;
+  document.getElementById("qtr-label").textContent = "Перевод на " + meta.name;
+  document.getElementById("qtr-text").value = tr(p, langCode);
+  document.getElementById("qtr-pron").value = pron(p, langCode);
+  openModal("modal-quick-tr");
+}
+
+document.getElementById("btn-qtr-pron").addEventListener("click", function () {
+  var lc = document.getElementById("qtr-lang").value;
+  var val = document.getElementById("qtr-text").value.trim();
+  if (!val) return;
+  var pr = pronounceByLang(val, lc);
+  document.getElementById("qtr-pron").value = pr;
+  showToast(pr ? "Произношение подобрано" : "Для этого алфавита лучше пользоваться кнопкой «Слушать»");
+});
+
+document.getElementById("quick-tr-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var pid = document.getElementById("qtr-phrase-id").value;
+  var lc = document.getElementById("qtr-lang").value;
+  var txt = document.getElementById("qtr-text").value.trim();
+  var pr = document.getElementById("qtr-pron").value.trim();
+  if (!txt) return;
+  if (!state.extraTranslations[lc]) state.extraTranslations[lc] = {};
+  state.extraTranslations[lc][pid] = { t: txt, p: pr };
+  saveState();
+  closeModal("modal-quick-tr");
+  render();
+  renderLangManageList();
+  showToast("Перевод сохранён");
+});
+
+/* Custom Language Manager, Bulk Translate & Guide */
+var bulkAbort = false;
+var bulkRunning = false;
+
+function setLangStatus(msg, kind) {
+  var el = document.getElementById("lang-status");
+  if (!msg) { el.className = "tr-status"; el.textContent = ""; return; }
+  el.className = "tr-status show " + (kind || "ok");
+  el.textContent = msg;
+}
+
+function setLangModalTab(tab) {
+  var isAdd = tab === "add";
+  document.getElementById("tab-lang-add").setAttribute("aria-selected", String(isAdd));
+  document.getElementById("tab-lang-guide").setAttribute("aria-selected", String(!isAdd));
+  document.getElementById("panel-lang-add").hidden = !isAdd;
+  document.getElementById("panel-lang-guide").hidden = isAdd;
+}
+
+document.getElementById("tab-lang-add").addEventListener("click", function () { setLangModalTab("add"); });
+document.getElementById("tab-lang-guide").addEventListener("click", function () { setLangModalTab("guide"); });
+document.getElementById("btn-guide-to-add").addEventListener("click", function () { setLangModalTab("add"); });
+
+function renderLangPresets() {
+  var wrap = document.getElementById("lang-presets");
+  wrap.innerHTML = "";
+  PRESET_LANGS.forEach(function (pl) {
+    var exists = state.customLangs.some(function (l) { return l.code === pl.code; });
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "preset-chip" + (exists ? " added" : "");
+    btn.innerHTML = esc(pl.name) + ' <span class="pcode">' + esc(pl.code) + (exists ? " ✓" : "") + '</span>';
+    btn.addEventListener("click", function () {
+      document.getElementById("lang-name").value = pl.name;
+      document.getElementById("lang-ru").value = pl.ru;
+      document.getElementById("lang-code").value = pl.code;
+      document.getElementById("lang-tts").value = pl.tts;
+      setLangStatus(exists ? "Этот язык уже добавлен — можно докачать недостающие переводы." : "", "ok");
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function openLangModal(tab) {
+  setLangStatus("", "");
+  renderLangPresets();
+  setLangModalTab(tab || "add");
+  if (!bulkRunning) {
+    document.getElementById("lang-progress-box").classList.remove("show");
+    document.getElementById("btn-submit-lang").disabled = false;
+  }
+  openModal("modal-lang");
+}
+
+document.getElementById("btn-open-add-lang").addEventListener("click", function () { openLangModal("add"); });
+document.getElementById("btn-open-lang-guide").addEventListener("click", function () { openLangModal("guide"); });
+document.getElementById("btn-sync-guide").addEventListener("click", function () { openLangModal("guide"); });
+document.getElementById("btn-settings-add-lang").addEventListener("click", function () { closeModal("modal-settings"); openLangModal("add"); });
+document.getElementById("btn-settings-lang-guide").addEventListener("click", function () { closeModal("modal-settings"); openLangModal("guide"); });
+
+function translateBatchOnline(items, targetLang) {
+  var joined = items.map(function (it) { return it.r.replace(/\n/g, " "); }).join("\n");
+  return translateViaGoogle(joined, targetLang).then(function (out) {
+    var lines = out.split(/\n/).map(function (s) { return s.trim(); });
+    if (lines.length === items.length && lines.every(Boolean)) {
+      return lines;
+    }
+    throw new Error("line_mismatch");
+  }).catch(function () {
+    return Promise.all(items.map(function (it) {
+      return translateOnline(it.r, targetLang).catch(function () { return null; });
+    }));
+  });
+}
+
+function runBulkTranslate(langCode, openProgressModal) {
+  if (bulkRunning) return;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    showToast("Нет интернета — подключитесь к сети для загрузки переводов");
+    return;
+  }
+  if (!state.extraTranslations[langCode]) state.extraTranslations[langCode] = {};
+  var map = state.extraTranslations[langCode];
+  var todo = allPhrases().filter(function (p) { return !(map[p.id] && map[p.id].t); });
+  if (!todo.length) {
+    showToast("Все фразы уже переведены!");
+    return;
+  }
+  if (openProgressModal) openLangModal("add");
+  var total = allPhrases().length;
+  var alreadyDone = total - todo.length;
+  var doneCount = alreadyDone;
+  var failCount = 0;
+
+  bulkAbort = false;
+  bulkRunning = true;
+  var pBox = document.getElementById("lang-progress-box");
+  var pFill = document.getElementById("lang-progress-fill");
+  var pCount = document.getElementById("lang-progress-count");
+  var pTitle = document.getElementById("lang-progress-title");
+  var pNote = document.getElementById("lang-progress-note");
+  var submitBtn = document.getElementById("btn-submit-lang");
+  pBox.classList.add("show");
+  submitBtn.disabled = true;
+  pTitle.textContent = "Переводим на " + getLangMeta(langCode).name + "…";
+  pCount.textContent = doneCount + " / " + total;
+  pFill.style.width = Math.round((doneCount / total) * 100) + "%";
+  pNote.textContent = "Не закрывайте окно, пока идёт загрузка. Готовые фразы сразу сохраняются на телефон.";
+
+  var BATCH = 12;
+  var cursor = 0;
+
+  function finish() {
+    bulkRunning = false;
+    submitBtn.disabled = false;
+    saveState();
+    renderLangGrid();
+    renderLangManageList();
+    renderLangPresets();
+    render();
+    if (bulkAbort) {
+      pTitle.textContent = "Остановлено — прогресс сохранён";
+      pNote.textContent = "Позже нажмите «Доперевести онлайн», чтобы загрузить оставшиеся фразы.";
+      showToast("Сохранено " + doneCount + " из " + total + " фраз");
+    } else if (failCount > 0) {
+      pTitle.textContent = "Готово с пропусками (" + doneCount + " / " + total + ")";
+      pNote.textContent = "Не удалось перевести " + failCount + " фраз — попробуйте позже кнопкой «Доперевести онлайн».";
+      showToast("Переведено " + doneCount + " из " + total + " фраз");
+    } else {
+      pTitle.textContent = "Все фразы переведены и сохранены!";
+      pNote.textContent = "Теперь язык " + getLangMeta(langCode).name + " работает полностью без интернета.";
+      showToast("Язык готов к офлайн-работе!");
+    }
+  }
+
+  function step() {
+    if (bulkAbort || cursor >= todo.length) {
+      finish();
+      return;
+    }
+    var chunk = todo.slice(cursor, cursor + BATCH);
+    cursor += BATCH;
+    translateBatchOnline(chunk, langCode).then(function (results) {
+      for (var i = 0; i < chunk.length; i++) {
+        var txt = results[i];
+        if (txt) {
+          map[chunk[i].id] = { t: txt, p: pronounceByLang(txt, langCode) };
+          doneCount++;
+        } else {
+          failCount++;
+        }
+      }
+      saveState();
+      pCount.textContent = doneCount + " / " + total;
+      pFill.style.width = Math.round((doneCount / total) * 100) + "%";
+      renderLangSyncBar();
+      setTimeout(step, 180);
+    }).catch(function () {
+      failCount += chunk.length;
+      setTimeout(step, 350);
+    });
+  }
+  step();
+}
+
+document.getElementById("btn-cancel-bulk").addEventListener("click", function () {
+  bulkAbort = true;
+});
+
+document.getElementById("btn-sync-active-lang").addEventListener("click", function () {
+  if (isCustomLang(state.lang)) runBulkTranslate(state.lang, true);
+});
+
+document.getElementById("add-lang-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (bulkRunning) return;
+  var name = document.getElementById("lang-name").value.trim();
+  var ru = document.getElementById("lang-ru").value.trim();
+  var code = normalizeLangCode(document.getElementById("lang-code").value);
+  var tts = document.getElementById("lang-tts").value.trim() || code;
+  var autoFetch = document.getElementById("lang-auto-fetch").checked;
+
+  if (!name || !code || code.length < 2) {
+    setLangStatus("Укажите название и корректный код языка (например: fr, it, de).", "warn");
+    return;
+  }
+  if (code === "en" || code === "es") {
+    setLangStatus("English и Español уже встроены в разговорник.", "warn");
+    return;
+  }
+  var exists = state.customLangs.some(function (l) { return l.code === code; });
+  if (!exists) {
+    state.customLangs.push({ code: code, name: name, ru: ru, tts: tts });
+  }
+  state.lang = code;
+  saveState();
+  renderLangGrid();
+  renderLangPresets();
+  renderLangManageList();
+  render();
+
+  if (autoFetch) {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      setLangStatus("Язык добавлен! Интернета сейчас нет — позже нажмите «Доперевести онлайн».", "warn");
+      showToast("Язык добавлен (офлайн)");
+    } else {
+      setLangStatus("", "");
+      runBulkTranslate(code, false);
+    }
+  } else {
+    setLangStatus("Язык добавлен! Вы можете переводить фразы по одной или нажать «Доперевести онлайн».", "ok");
+    showToast("Язык " + name + " добавлен");
+  }
+});
+
+function renderLangGrid() {
+  var grid = document.getElementById("lang-grid");
+  grid.innerHTML = "";
+  getAllLangs().forEach(function (l) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "btn-" + l.code;
+    b.setAttribute("aria-pressed", String(state.lang === l.code));
+    var subText = l.ru || (l.builtin ? "" : "добавленный язык");
+    b.innerHTML = '<span><span class="big">' + esc(l.name) + '</span>'
+      + '<span class="small">' + esc(subText) + '</span></span>'
+      + '<span class="code-badge">' + esc(l.code.slice(0, 2).toUpperCase()) + '</span>';
+    b.addEventListener("click", function () { setLang(l.code); });
+    grid.appendChild(b);
+  });
+  // Update subtitle dynamically
+  var names = getAllLangs().map(function (l) { return "<b>" + esc(l.ru ? l.ru.replace(/\s+язык$/, "") : l.name) + "</b>"; });
+  var joinedNames = names.length > 1 ? names.slice(0, -1).join(", ") + " и " + names[names.length - 1] : names[0];
+  document.getElementById("route-desc").innerHTML = "Фразы с русского на " + joinedNames + " — на корабле и на берегу: такси, аэропорт, магазины, еда и помощь.";
+}
+
+var pendingDeleteLang = null;
+
+function renderLangManageList() {
+  var wrap = document.getElementById("lang-manage-list");
+  if (!wrap) return;
+  if (!state.customLangs.length) {
+    wrap.innerHTML = '<p class="help-text" style="margin:0">Сейчас активны встроенные языки English и Español. Можно добавить любой язык для вашего маршрута.</p>';
+    return;
+  }
+  wrap.innerHTML = "";
+  state.customLangs.forEach(function (l) {
+    var st = countTranslatedForLang(l.code);
+    var item = document.createElement("div");
+    item.className = "lang-manage-item";
+    item.innerHTML = '<div class="lang-manage-top"><div><div class="lang-manage-name">' + esc(l.name) + ' (' + esc(l.code.toUpperCase()) + ')</div>'
+      + '<div class="lang-manage-meta">Переведено ' + st.done + ' из ' + st.total + ' фраз</div></div></div>';
+    var btns = document.createElement("div");
+    btns.className = "lang-manage-btns";
+    if (st.done < st.total) {
+      var bSync = document.createElement("button");
+      bSync.type = "button";
+      bSync.className = "primary-sm";
+      bSync.textContent = "Доперевести (" + (st.total - st.done) + ")";
+      bSync.addEventListener("click", function () {
+        closeModal("modal-settings");
+        runBulkTranslate(l.code, true);
+      });
+      btns.appendChild(bSync);
+    }
+    var bUse = document.createElement("button");
+    bUse.type = "button";
+    bUse.textContent = "Открыть";
+    bUse.addEventListener("click", function () {
+      setLang(l.code);
+      closeModal("modal-settings");
+    });
+    btns.appendChild(bUse);
+
+    if (pendingDeleteLang === l.code) {
+      var bConfirm = document.createElement("button");
+      bConfirm.type = "button";
+      bConfirm.className = "danger-solid";
+      bConfirm.textContent = "Да, удалить";
+      bConfirm.addEventListener("click", function () {
+        state.customLangs = state.customLangs.filter(function (x) { return x.code !== l.code; });
+        delete state.extraTranslations[l.code];
+        if (state.lang === l.code) state.lang = "en";
+        pendingDeleteLang = null;
+        saveState();
+        renderLangGrid();
+        renderLangManageList();
+        render();
+        showToast("Язык удалён");
+      });
+      var bCancel = document.createElement("button");
+      bCancel.type = "button";
+      bCancel.textContent = "Отмена";
+      bCancel.addEventListener("click", function () {
+        pendingDeleteLang = null;
+        renderLangManageList();
+      });
+      btns.appendChild(bConfirm);
+      btns.appendChild(bCancel);
+    } else {
+      var bDel = document.createElement("button");
+      bDel.type = "button";
+      bDel.className = "danger-sm";
+      bDel.textContent = "Удалить";
+      bDel.addEventListener("click", function () {
+        pendingDeleteLang = l.code;
+        renderLangManageList();
+      });
+      btns.appendChild(bDel);
+    }
+    item.appendChild(btns);
+    wrap.appendChild(item);
+  });
+}
+
+/* Settings, Rate & Backup Export/Import */
+function syncRateButtons() {
+  document.querySelectorAll("[data-rate]").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", String(parseFloat(btn.getAttribute("data-rate")) === state.rate));
+  });
+}
+
+document.querySelectorAll("[data-rate]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    state.rate = parseFloat(btn.getAttribute("data-rate"));
+    saveState();
+    syncRateButtons();
+    showToast("Скорость речи обновлена");
+  });
+});
+
+document.getElementById("btn-settings").addEventListener("click", function () {
+  pendingDeleteLang = null;
+  syncRateButtons();
+  updateVoiceInfo();
+  renderLangManageList();
+  openModal("modal-settings");
+});
+
+document.getElementById("btn-export").addEventListener("click", function () {
+  try {
+    var payload = {
+      app: "cruise-phrasebook",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data: state
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "razgovornik-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast("Резервная копия сохранена");
+  } catch (e) {
+    showToast("Не удалось сохранить файл");
+  }
+});
+
+document.getElementById("btn-import").addEventListener("click", function () {
+  document.getElementById("import-file").click();
+});
+
+document.getElementById("import-file").addEventListener("change", function (e) {
+  var file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    try {
+      var parsed = JSON.parse(String(reader.result));
+      var d = parsed && parsed.data ? parsed.data : parsed;
+      if (!d || typeof d !== "object") throw new Error("bad");
+      if (Array.isArray(d.customLangs)) {
+        state.customLangs = d.customLangs.filter(function (l) {
+          return l && typeof l.code === "string" && l.code !== "en" && l.code !== "es" && l.name;
+        });
+      }
+      if (d.extraTranslations && typeof d.extraTranslations === "object" && !Array.isArray(d.extraTranslations)) {
+        state.extraTranslations = d.extraTranslations;
+      }
+      var validCodes = getAllLangs().map(function (l) { return l.code; });
+      if (validCodes.indexOf(d.lang) !== -1) state.lang = d.lang;
+      if ([0.65, 0.85, 1.05].indexOf(d.rate) !== -1) state.rate = d.rate;
+      if (Array.isArray(d.favorites)) state.favorites = d.favorites;
+      if (Array.isArray(d.customPhrases)) state.customPhrases = d.customPhrases;
+      if (d.trip && typeof d.trip === "object") {
+        state.trip = {
+          ship: String(d.trip.ship || ""),
+          cabin: String(d.trip.cabin || ""),
+          phone: String(d.trip.phone || ""),
+          hotel: String(d.trip.hotel || "")
+        };
+      }
+      saveState();
+      renderLangGrid();
+      renderLangManageList();
+      setLang(state.lang);
+      syncRateButtons();
+      renderTripSummary();
+      buildChips();
+      render();
+      showToast("Данные успешно восстановлены");
+    } catch (err) {
+      showToast("Неверный формат файла JSON");
+    }
+  };
+  reader.readAsText(file);
+});
+
+/* Language & Search */
+function setLang(l) {
+  var valid = getAllLangs().some(function (x) { return x.code === l; });
+  state.lang = valid ? l : "en";
+  saveState();
+  renderLangGrid();
+  render();
+}
+
+searchEl.addEventListener("input", function (e) {
+  query = e.target.value.trim().toLowerCase();
+  searchClearEl.classList.toggle("show", query.length > 0);
+  render();
+});
+
+searchClearEl.addEventListener("click", function () {
+  searchEl.value = "";
+  query = "";
+  searchClearEl.classList.remove("show");
+  searchEl.focus();
+  render();
+});
+
+/* PWA Install Prompt (Android/Desktop + iOS Safari + standalone detection) */
+var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+var ua = (window.navigator.userAgent || "").toLowerCase();
+var isIOS = /iphone|ipad|ipod/.test(ua);
+var btnInstall = document.getElementById("btn-install");
+var btnInstallSettings = document.getElementById("btn-install-settings");
+var installStatusText = document.getElementById("install-status-text");
+
+function refreshInstallUI() {
+  if (isStandalone) {
+    btnInstall.hidden = true;
+    btnInstallSettings.hidden = true;
+    installStatusText.textContent = "Приложение уже установлено и работает в автономном режиме.";
+    return;
+  }
+  btnInstall.hidden = false;
+  btnInstallSettings.hidden = false;
+  if (deferredPrompt) {
+    btnInstallSettings.textContent = "Установить приложение";
+  } else if (isIOS) {
+    btnInstallSettings.textContent = "Установить на iPhone / iPad";
+  } else {
+    btnInstallSettings.textContent = "Как установить приложение";
+  }
+}
+
+function populateGenericInstallSteps() {
+  var ol = document.getElementById("install-steps-list");
+  if (isIOS) {
+    ol.innerHTML =
+      '<li><span class="step-num">1</span><span>Нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) на панели Safari.</span></li>' +
+      '<li><span class="step-num">2</span><span>Прокрутите вниз и выберите <b>«На экран «Домой»»</b>.</span></li>' +
+      '<li><span class="step-num">3</span><span>Нажмите <b>«Добавить»</b> — иконка «Разговорник» появится на главном экране.</span></li>';
+  } else {
+    ol.innerHTML =
+      '<li><span class="step-num">1</span><span>Откройте меню браузера (три точки в правом верхнем углу).</span></li>' +
+      '<li><span class="step-num">2</span><span>Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</span></li>' +
+      '<li><span class="step-num">3</span><span>Подтвердите — разговорник откроется как отдельное приложение и будет работать без интернета.</span></li>';
+  }
+}
+
+function triggerInstall() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function (choice) {
+      if (choice && choice.outcome === "accepted") {
+        isStandalone = true;
+        showToast("Приложение устанавливается");
+      }
+      deferredPrompt = null;
+      refreshInstallUI();
+    }).catch(function () {
+      deferredPrompt = null;
+      refreshInstallUI();
+    });
+  } else {
+    populateGenericInstallSteps();
+    openModal("modal-ios");
+  }
+}
+
+btnInstall.addEventListener("click", triggerInstall);
+btnInstallSettings.addEventListener("click", function () {
+  closeModal("modal-settings");
+  triggerInstall();
+});
+
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  refreshInstallUI();
+});
+
+window.addEventListener("appinstalled", function () {
+  isStandalone = true;
+  deferredPrompt = null;
+  refreshInstallUI();
+  showToast("Разговорник установлен на устройство");
+});
+
+/* Online / Offline indicator */
+function updateOnlineBanner() {
+  var online = typeof navigator !== "undefined" ? navigator.onLine : true;
+  document.getElementById("banner-offline").classList.toggle("show", !online);
+}
+window.addEventListener("online", updateOnlineBanner);
+window.addEventListener("offline", updateOnlineBanner);
+
+/* Service Worker Registration */
+function setSwStatus(text, isWarn) {
+  var el = document.getElementById("sw-status");
+  var txt = document.getElementById("sw-status-text");
+  txt.textContent = text;
+  el.classList.toggle("warn", !!isWarn);
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js", { scope: "/" })
+      .then(function (reg) {
+        if (reg.active) setSwStatus("Офлайн-кэш активен", false);
+        else setSwStatus("Подготовка офлайн-кэша…", false);
+
+        if (reg.waiting) {
+          waitingWorker = reg.waiting;
+          document.getElementById("banner-update").classList.add("show");
+        }
+
+        reg.addEventListener("updatefound", function () {
+          var newWorker = reg.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener("statechange", function () {
+            if (newWorker.state === "installed") {
+              if (navigator.serviceWorker.controller) {
+                waitingWorker = newWorker;
+                document.getElementById("banner-update").classList.add("show");
+              } else {
+                setSwStatus("Офлайн-кэш активен", false);
+              }
+            }
+          });
+        });
+      })
+      .catch(function () {
+        setSwStatus("Фразы встроены в страницу", false);
+      });
+
+    var refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+  });
+}
+
+document.getElementById("btn-apply-update").addEventListener("click", function () {
+  if (waitingWorker) {
+    waitingWorker.postMessage({ type: "SKIP_WAITING" });
+  } else {
+    window.location.reload();
+  }
+});
+
+/* Voices init */
+if ("speechSynthesis" in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = updateVoiceInfo;
+}
+
+/* URL Shortcut Params (from manifest shortcuts) */
+function applyUrlShortcuts() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var shortcutCat = params.get("cat");
+    if (shortcutCat) {
+      var valid = CATS.some(function (c) { return c[0] === shortcutCat; });
+      if (valid || shortcutCat === "fav" || shortcutCat === "custom") {
+        cat = shortcutCat;
+      }
+    }
+    if (params.get("sos") === "1") {
+      var p = findPhraseById("b1");
+      if (p) openOverlay(p, true);
+    }
+  } catch (e) {}
+}
+
+/* Boot */
+refreshInstallUI();
+updateOnlineBanner();
+renderTripSummary();
+renderLangGrid();
+applyUrlShortcuts();
+buildChips();
+render();
+</script>
+</body>
+</html>

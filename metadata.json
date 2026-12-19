@@ -1,0 +1,6 @@
+{
+  "name": "Разговорник — English и Español",
+  "description": "Офлайн-разговорник (PWA) с русского на английский и испанский для круиза и путешествий.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
