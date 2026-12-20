@@ -1,13 +1,19 @@
-const CACHE_NAME = 'cruise-phrasebook-v4';
+const CACHE_NAME = 'cruise-phrasebook-v5';
+const BASE_URL = new URL('./', self.location.href);
+const ROOT_PATH = BASE_URL.pathname;
+const INDEX_PATH = new URL('index.html', BASE_URL).pathname;
+const SW_PATH = new URL('sw.js', BASE_URL).pathname;
+const MANIFEST_PATH = new URL('manifest.webmanifest', BASE_URL).pathname;
+
 const PRECACHE_URLS = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest',
-  '/icon.svg',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/pwa-maskable-512x512.png',
-  '/apple-touch-icon.png'
+  ROOT_PATH,
+  INDEX_PATH,
+  MANIFEST_PATH,
+  new URL('icon.svg', BASE_URL).pathname,
+  new URL('pwa-192x192.png', BASE_URL).pathname,
+  new URL('pwa-512x512.png', BASE_URL).pathname,
+  new URL('pwa-maskable-512x512.png', BASE_URL).pathname,
+  new URL('apple-touch-icon.png', BASE_URL).pathname
 ];
 
 self.addEventListener('install', (event) => {
@@ -40,7 +46,7 @@ function networkFirst(request, cacheKey) {
       return res;
     })
     .catch(() => caches.match(cacheKey || request, { ignoreSearch: true })
-      .then((cached) => cached || caches.match('/index.html') || caches.match('/')));
+      .then((cached) => cached || caches.match(INDEX_PATH) || caches.match(ROOT_PATH)));
 }
 
 self.addEventListener('fetch', (event) => {
@@ -51,17 +57,17 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Never cache the service worker script itself
-  if (url.pathname === '/sw.js') return;
+  if (url.pathname === SW_PATH) return;
 
   // HTML navigations and direct index.html requests: strict NetworkFirst so deploys apply immediately
-  if (req.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html') {
-    event.respondWith(networkFirst(req, '/index.html'));
+  if (req.mode === 'navigate' || url.pathname === ROOT_PATH || url.pathname === INDEX_PATH) {
+    event.respondWith(networkFirst(req, INDEX_PATH));
     return;
   }
 
   // Web app manifest: NetworkFirst so metadata/icon updates propagate cleanly
-  if (url.pathname === '/manifest.webmanifest') {
-    event.respondWith(networkFirst(req, '/manifest.webmanifest'));
+  if (url.pathname === MANIFEST_PATH) {
+    event.respondWith(networkFirst(req, MANIFEST_PATH));
     return;
   }
 

@@ -1,12 +1,12 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Разговорник — English и Español",
   "short_name": "Разговорник",
   "description": "Офлайн-разговорник с русского на английский и испанский для круиза и путешествий: такси, аэропорт, еда, магазины и помощь.",
   "lang": "ru",
   "dir": "ltr",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "theme_color": "#0b4f6c",
@@ -14,19 +14,19 @@
   "categories": ["travel", "education", "utilities"],
   "icons": [
     {
-      "src": "/pwa-192x192.png",
+      "src": "./pwa-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa-512x512.png",
+      "src": "./pwa-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa-maskable-512x512.png",
+      "src": "./pwa-maskable-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -36,20 +36,20 @@
     {
       "name": "Срочно: мне нужна помощь",
       "short_name": "SOS",
-      "url": "/?sos=1",
-      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "./?sos=1",
+      "icons": [{ "src": "./pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Такси и транспорт",
       "short_name": "Такси",
-      "url": "/?cat=taxi",
-      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "./?cat=taxi",
+      "icons": [{ "src": "./pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Аэропорт",
       "short_name": "Аэропорт",
-      "url": "/?cat=airport",
-      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "./?cat=airport",
+      "icons": [{ "src": "./pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
