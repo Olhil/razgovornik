@@ -1398,7 +1398,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <img class="brand-icon" src="./pwa-192x192.png" alt="Разговорник" width="36" height="36" />
+      <img class="brand-icon" src="./pwa-192x192.png" alt="Разговорник" width="36" height="36" onerror="this.onerror=null;this.src='./icon.svg';" />
       <div class="brand-title">
         <h1>Разговорник</h1>
         <div class="brand-sub">English и Español · офлайн</div>
@@ -3712,7 +3712,7 @@ function setSwStatus(text, isWarn) {
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+    navigator.serviceWorker.register("./sw.js")
       .then(function (reg) {
         if (reg.active) setSwStatus("Офлайн-кэш активен", false);
         else setSwStatus("Подготовка офлайн-кэша…", false);

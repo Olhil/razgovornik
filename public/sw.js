@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cruise-phrasebook-v5';
+const CACHE_NAME = 'cruise-phrasebook-v6';
 const BASE_URL = new URL('./', self.location.href);
 const ROOT_PATH = BASE_URL.pathname;
 const INDEX_PATH = new URL('index.html', BASE_URL).pathname;
@@ -18,7 +18,15 @@ const PRECACHE_URLS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(
+        PRECACHE_URLS.map((url) =>
+          fetch(url, { cache: 'no-cache' })
+            .then((res) => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      ))
+      .then(() => self.skipWaiting())
   );
 });
 
