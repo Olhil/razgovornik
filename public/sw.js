@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cruise-phrasebook-v6';
+const CACHE_NAME = 'cruise-phrasebook-v7';
 const BASE_URL = new URL('./', self.location.href);
 const ROOT_PATH = BASE_URL.pathname;
 const INDEX_PATH = new URL('index.html', BASE_URL).pathname;

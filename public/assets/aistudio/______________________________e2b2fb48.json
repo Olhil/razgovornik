@@ -1,0 +1,3480 @@
+{
+  "app": "razgovornik-kruiz",
+  "version": 1,
+  "exportedAt": "2026-12-26T13:28:28.644Z",
+  "categories": [
+    {
+      "id": "help",
+      "name": "Срочно и помощь"
+    },
+    {
+      "id": "basic",
+      "name": "Приветствия"
+    },
+    {
+      "id": "ship",
+      "name": "На корабле"
+    },
+    {
+      "id": "decks",
+      "name": "Палубы и навигация"
+    },
+    {
+      "id": "cabin",
+      "name": "Каюта и уборка"
+    },
+    {
+      "id": "food",
+      "name": "Еда и ресторан"
+    },
+    {
+      "id": "party",
+      "name": "Праздники и конкурсы"
+    },
+    {
+      "id": "bday",
+      "name": "День рождения и скидки"
+    },
+    {
+      "id": "sport",
+      "name": "Аренда спортинвентаря"
+    },
+    {
+      "id": "taxi",
+      "name": "Такси и транспорт"
+    },
+    {
+      "id": "airport",
+      "name": "Аэропорт"
+    },
+    {
+      "id": "shop",
+      "name": "Магазины и деньги"
+    },
+    {
+      "id": "beach",
+      "name": "Пляж и экскурсии"
+    },
+    {
+      "id": "health",
+      "name": "Здоровье и аптека"
+    },
+    {
+      "id": "nums",
+      "name": "Числа и время"
+    }
+  ],
+  "phrases": [
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Помогите, пожалуйста!",
+      "en": "Help me, please!",
+      "enPronunciation": "хэлп ми, плиз",
+      "es": "¡Ayúdeme, por favor!",
+      "esPronunciation": "а-Ю-де-ме, пор фа-ВОР"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Мне нужна помощь.",
+      "en": "I need help.",
+      "enPronunciation": "ай нид хэлп",
+      "es": "Necesito ayuda.",
+      "esPronunciation": "не-се-СИ-то а-Ю-да"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Вызовите скорую помощь.",
+      "en": "Call an ambulance, please.",
+      "enPronunciation": "кол эн ЭМ-бью-ланс, плиз",
+      "es": "Llame a una ambulancia, por favor.",
+      "esPronunciation": "ЛЬЯ-ме а У-на ам-бу-ЛАН-сья, пор фа-ВОР"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Вызовите полицию.",
+      "en": "Call the police, please.",
+      "enPronunciation": "кол зэ по-ЛИС, плиз",
+      "es": "Llame a la policía, por favor.",
+      "esPronunciation": "ЛЬЯ-ме а ла по-ли-СИ-а, пор фа-ВОР"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Я потерялась.",
+      "en": "I'm lost.",
+      "enPronunciation": "айм лост",
+      "es": "Estoy perdida.",
+      "esPronunciation": "эс-ТОЙ пер-ДИ-да"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Моя дочь потерялась.",
+      "en": "My daughter is lost.",
+      "enPronunciation": "май ДО-тэр из лост",
+      "es": "Mi hija se ha perdido.",
+      "esPronunciation": "ми И-ха се а пер-ДИ-до"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "У меня украли телефон.",
+      "en": "My phone was stolen.",
+      "enPronunciation": "май фоун уоз СТОУ-лен",
+      "es": "Me robaron el teléfono.",
+      "esPronunciation": "ме ро-БА-рон эль те-ЛЕ-фо-но"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "У меня украли сумку.",
+      "en": "My bag was stolen.",
+      "enPronunciation": "май бэг уоз СТОУ-лен",
+      "es": "Me robaron la bolsa.",
+      "esPronunciation": "ме ро-БА-рон ла БОЛЬ-са"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Мне плохо.",
+      "en": "I feel unwell.",
+      "enPronunciation": "ай фил ан-УЭЛ",
+      "es": "Me siento mal.",
+      "esPronunciation": "ме СЬЕН-то маль"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Это срочно.",
+      "en": "It's urgent.",
+      "enPronunciation": "итс ЁР-джент",
+      "es": "Es urgente.",
+      "esPronunciation": "эс ур-ХЕН-те"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Где ближайшая больница?",
+      "en": "Where is the nearest hospital?",
+      "enPronunciation": "уЭар из зэ НИ-рист ХОС-пи-тэл",
+      "es": "¿Dónde está el hospital más cercano?",
+      "esPronunciation": "ДОН-де эс-ТА эль ос-пи-ТАЛЬ мас сер-КА-но"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Я плохо говорю по-английски.",
+      "en": "I don't speak English well.",
+      "enPronunciation": "ай доунт спик ИН-глиш уэл",
+      "es": "No hablo bien español.",
+      "esPronunciation": "но А-бло бьен эс-па-НЬОЛЬ"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Говорите медленнее, пожалуйста.",
+      "en": "Please speak more slowly.",
+      "enPronunciation": "плиз спик мор СЛОУ-ли",
+      "es": "Hable más despacio, por favor.",
+      "esPronunciation": "А-бле мас дес-ПА-сьо, пор фа-ВОР"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Повторите, пожалуйста.",
+      "en": "Please repeat that.",
+      "enPronunciation": "плиз ри-ПИТ зэт",
+      "es": "Repita, por favor.",
+      "esPronunciation": "ре-ПИ-та, пор фа-ВОР"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Напишите это, пожалуйста.",
+      "en": "Please write it down.",
+      "enPronunciation": "плиз райт ит даун",
+      "es": "Escríbalo, por favor.",
+      "esPronunciation": "эс-КРИ-ба-ло, пор фа-ВОР"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Покажите на карте, пожалуйста.",
+      "en": "Please show me on the map.",
+      "enPronunciation": "плиз шоу ми он зэ мэп",
+      "es": "Muéstremelo en el mapa, por favor.",
+      "esPronunciation": "МУЭС-тре-ме-ло эн эль МА-па, пор фа-ВОР"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Я не понимаю.",
+      "en": "I don't understand.",
+      "enPronunciation": "ай доунт ан-дэр-СТЭНД",
+      "es": "No entiendo.",
+      "esPronunciation": "но эн-ТЬЕН-до"
+    },
+    {
+      "category": "help",
+      "categoryName": "Срочно и помощь",
+      "ru": "Позвоните, пожалуйста, по этому номеру.",
+      "en": "Please call this number.",
+      "enPronunciation": "плиз кол зис НАМ-бэр",
+      "es": "Llame a este número, por favor.",
+      "esPronunciation": "ЛЬЯ-ме а ЭС-те НУ-ме-ро, пор фа-ВОР"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Здравствуйте!",
+      "en": "Hello!",
+      "enPronunciation": "хэ-ЛОУ",
+      "es": "¡Hola!",
+      "esPronunciation": "О-ла"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Доброе утро!",
+      "en": "Good morning!",
+      "enPronunciation": "гуд МОР-нинг",
+      "es": "¡Buenos días!",
+      "esPronunciation": "БУЭ-нос ДИ-ас"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Добрый вечер!",
+      "en": "Good evening!",
+      "enPronunciation": "гуд ИВ-нинг",
+      "es": "¡Buenas tardes!",
+      "esPronunciation": "БУЭ-нас ТАР-дес"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "До свидания!",
+      "en": "Goodbye!",
+      "enPronunciation": "гуд-БАЙ",
+      "es": "¡Adiós!",
+      "esPronunciation": "а-ДЬОС"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Спасибо большое!",
+      "en": "Thank you very much!",
+      "enPronunciation": "сэнк ю ВЭ-ри мач",
+      "es": "¡Muchas gracias!",
+      "esPronunciation": "МУ-час ГРА-сьяс"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Пожалуйста (в ответ на спасибо).",
+      "en": "You're welcome.",
+      "enPronunciation": "йор УЭЛ-кам",
+      "es": "De nada.",
+      "esPronunciation": "де НА-да"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Извините.",
+      "en": "Excuse me.",
+      "enPronunciation": "икс-КЬЮЗ ми",
+      "es": "Perdón.",
+      "esPronunciation": "пер-ДОН"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Да / Нет.",
+      "en": "Yes / No.",
+      "enPronunciation": "йес / ноу",
+      "es": "Sí / No.",
+      "esPronunciation": "си / но"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Хорошо, договорились.",
+      "en": "Okay, agreed.",
+      "enPronunciation": "оу-КЕЙ, э-ГРИД",
+      "es": "De acuerdo.",
+      "esPronunciation": "де а-КУЭР-до"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Меня зовут Ольга. Я из Финляндии.",
+      "en": "My name is Olga. I'm from Finland.",
+      "enPronunciation": "май нэйм из ОЛЬ-га. айм фром ФИН-лэнд",
+      "es": "Me llamo Olga. Soy de Finlandia.",
+      "esPronunciation": "ме ЛЬЯ-мо ОЛЬ-га. сой де фин-ЛАН-дья"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Очень приятно!",
+      "en": "Nice to meet you!",
+      "enPronunciation": "найс ту мит ю",
+      "es": "¡Mucho gusto!",
+      "esPronunciation": "МУ-чо ГУС-то"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Подождите минуту, пожалуйста.",
+      "en": "Wait a minute, please.",
+      "enPronunciation": "уэйт э МИ-нит, плиз",
+      "es": "Espere un minuto, por favor.",
+      "esPronunciation": "эс-ПЕ-ре ун ми-НУ-то, пор фа-ВОР"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Я сейчас вернусь.",
+      "en": "I'll be right back.",
+      "enPronunciation": "айл би райт бэк",
+      "es": "Vuelvo enseguida.",
+      "esPronunciation": "БУЭЛЬ-во эн-се-ГИ-да"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Где туалет?",
+      "en": "Where is the toilet?",
+      "enPronunciation": "уЭар из зэ ТОЙ-лет",
+      "es": "¿Dónde está el baño?",
+      "esPronunciation": "ДОН-де эс-ТА эль БА-ньо"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Где выход?",
+      "en": "Where is the exit?",
+      "enPronunciation": "уЭар из зэ ЭГ-зит",
+      "es": "¿Dónde está la salida?",
+      "esPronunciation": "ДОН-де эс-ТА ла са-ЛИ-да"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Сфотографируйте нас, пожалуйста.",
+      "en": "Please take a photo of us.",
+      "enPronunciation": "плиз тэйк э ФОУ-тоу ов ас",
+      "es": "Sáquenos una foto, por favor.",
+      "esPronunciation": "СА-ке-нос У-на ФО-то, пор фа-ВОР"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Можно?",
+      "en": "May I?",
+      "enPronunciation": "мэй ай",
+      "es": "¿Puedo?",
+      "esPronunciation": "ПУЭ-до"
+    },
+    {
+      "category": "basic",
+      "categoryName": "Приветствия",
+      "ru": "Сколько это стоит?",
+      "en": "How much does it cost?",
+      "enPronunciation": "хау мач даз ит кост",
+      "es": "¿Cuánto cuesta?",
+      "esPronunciation": "КУАН-то КУЭС-та"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Где моя каюта? Вот номер.",
+      "en": "Where is my cabin? Here is the number.",
+      "enPronunciation": "уЭар из май КЭ-бин? хиар из зэ НАМ-бэр",
+      "es": "¿Dónde está mi camarote? Aquí está el número.",
+      "esPronunciation": "ДОН-де эс-ТА ми ка-ма-РО-те? а-КИ эс-ТА эль НУ-ме-ро"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Где стойка информации?",
+      "en": "Where is Guest Services?",
+      "enPronunciation": "уЭар из гест СЁР-ви-сиз",
+      "es": "¿Dónde está la recepción?",
+      "esPronunciation": "ДОН-де эс-ТА ла ре-сеп-СЬОН"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "У меня не работает ключ-карта.",
+      "en": "My key card doesn't work.",
+      "enPronunciation": "май ки кард ДАЗ-нт уорк",
+      "es": "Mi tarjeta llave no funciona.",
+      "esPronunciation": "ми тар-ХЕ-та ЛЬЯ-ве но фун-СЬО-на"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "В каюте не работает кондиционер.",
+      "en": "The air conditioning in my cabin doesn't work.",
+      "enPronunciation": "зи эар кэн-ДИ-шэ-нинг ин май КЭ-бин ДАЗ-нт уорк",
+      "es": "El aire acondicionado de mi camarote no funciona.",
+      "esPronunciation": "эль АЙ-ре а-кон-ди-сьо-НА-до де ми ка-ма-РО-те но фун-СЬО-на"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "В каюте не работает душ / туалет.",
+      "en": "The shower / toilet in my cabin doesn't work.",
+      "enPronunciation": "зэ ШАУ-эр / ТОЙ-лет ин май КЭ-бин ДАЗ-нт уорк",
+      "es": "La ducha / el baño de mi camarote no funciona.",
+      "esPronunciation": "ла ДУ-ча / эль БА-ньо де ми ка-ма-РО-те но фун-СЬО-на"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Принесите, пожалуйста, полотенца.",
+      "en": "Please bring some towels.",
+      "enPronunciation": "плиз бринг сам ТАУ-элз",
+      "es": "Traiga toallas, por favor.",
+      "esPronunciation": "ТРАЙ-га то-А-льяс, пор фа-ВОР"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Уберите каюту, пожалуйста.",
+      "en": "Please clean my cabin.",
+      "enPronunciation": "плиз клин май КЭ-бин",
+      "es": "Limpie mi camarote, por favor.",
+      "esPronunciation": "ЛИМ-пье ми ка-ма-РО-те, пор фа-ВОР"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Не беспокоить.",
+      "en": "Do not disturb.",
+      "enPronunciation": "ду нот дис-ТЁРБ",
+      "es": "No molestar.",
+      "esPronunciation": "но мо-лес-ТАР"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Где ресторан / буфет?",
+      "en": "Where is the restaurant / buffet?",
+      "enPronunciation": "уЭар из зэ РЭС-тэ-рант / бу-ФЕЙ",
+      "es": "¿Dónde está el restaurante / el bufé?",
+      "esPronunciation": "ДОН-де эс-ТА эль рес-тау-РАН-те / эль бу-ФЕ"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Во сколько ужин?",
+      "en": "What time is dinner?",
+      "enPronunciation": "уот тайм из ДИ-нэр",
+      "es": "¿A qué hora es la cena?",
+      "esPronunciation": "а ке О-ра эс ла СЕ-на"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Где театр?",
+      "en": "Where is the theatre?",
+      "enPronunciation": "уЭар из зэ СИ-э-тэр",
+      "es": "¿Dónde está el teatro?",
+      "esPronunciation": "ДОН-де эс-ТА эль те-А-тро"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Где бассейн?",
+      "en": "Where is the pool?",
+      "enPronunciation": "уЭар из зэ пул",
+      "es": "¿Dónde está la piscina?",
+      "esPronunciation": "ДОН-де эс-ТА ла пис-СИ-на"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Где лифт?",
+      "en": "Where is the elevator?",
+      "enPronunciation": "уЭар из зи Э-ле-вэй-тэр",
+      "es": "¿Dónde está el ascensor?",
+      "esPronunciation": "ДОН-де эс-ТА эль ас-сен-СОР"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Во сколько мы отплываем?",
+      "en": "What time do we sail?",
+      "enPronunciation": "уот тайм ду уи сэйл",
+      "es": "¿A qué hora zarpamos?",
+      "esPronunciation": "а ке О-ра сар-ПА-мос"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Во сколько нужно вернуться на корабль?",
+      "en": "What time must we be back on board?",
+      "enPronunciation": "уот тайм маст уи би бэк он борд",
+      "es": "¿A qué hora debemos volver al barco?",
+      "esPronunciation": "а ке О-ра де-БЕ-мос воль-ВЕР аль БАР-ко"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Где выход на берег?",
+      "en": "Where is the gangway?",
+      "enPronunciation": "уЭар из зэ ГЭНГ-уэй",
+      "es": "¿Dónde está la salida del barco?",
+      "esPronunciation": "ДОН-де эс-ТА ла са-ЛИ-да дель БАР-ко"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Я опаздываю на корабль!",
+      "en": "I'm late for the ship!",
+      "enPronunciation": "айм лэйт фор зэ шип",
+      "es": "¡Llego tarde al barco!",
+      "esPronunciation": "ЛЬЕ-го ТАР-де аль БАР-ко"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Где медицинский пункт?",
+      "en": "Where is the medical center?",
+      "enPronunciation": "уЭар из зэ МЭ-ди-кэл СЭН-тэр",
+      "es": "¿Dónde está el centro médico?",
+      "esPronunciation": "ДОН-де эс-ТА эль СЕН-тро МЕ-ди-ко"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Как подключиться к Wi-Fi?",
+      "en": "How do I connect to the Wi-Fi?",
+      "enPronunciation": "хау ду ай кэ-НЭКТ ту зэ УАЙ-фай",
+      "es": "¿Cómo me conecto al wifi?",
+      "esPronunciation": "КО-мо ме ко-НЕК-то аль УИ-фи"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Покажите мой счёт, пожалуйста.",
+      "en": "Please show me my bill.",
+      "enPronunciation": "плиз шоу ми май бил",
+      "es": "Muéstreme mi cuenta, por favor.",
+      "esPronunciation": "МУЭС-тре-ме ми КУЭН-та, пор фа-ВОР"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Я хочу забронировать экскурсию.",
+      "en": "I would like to book an excursion.",
+      "enPronunciation": "ай ууд лайк ту бук эн икс-КЁР-жэн",
+      "es": "Quiero reservar una excursión.",
+      "esPronunciation": "КЬЕ-ро ре-сер-ВАР У-на экс-кур-СЬОН"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Где собираются на экскурсию?",
+      "en": "Where do we meet for the excursion?",
+      "enPronunciation": "уЭар ду уи мит фор зи икс-КЁР-жэн",
+      "es": "¿Dónde nos reunimos para la excursión?",
+      "esPronunciation": "ДОН-де нос ре-у-НИ-мос ПА-ра ла экс-кур-СЬОН"
+    },
+    {
+      "category": "ship",
+      "categoryName": "На корабле",
+      "ru": "Где спасательные шлюпки?",
+      "en": "Where are the lifeboats?",
+      "enPronunciation": "уЭар ар зэ ЛАЙФ-боутс",
+      "es": "¿Dónde están los botes salvavidas?",
+      "esPronunciation": "ДОН-де эс-ТАН лос БО-тес саль-ва-ВИ-дас"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Какая это палуба?",
+      "en": "What deck is this?",
+      "enPronunciation": "уот дек из зис",
+      "es": "¿Qué cubierta es esta?",
+      "esPronunciation": "ке ку-БЬЕР-та эс ЭС-та"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Как пройти на эту палубу? Вот номер.",
+      "en": "How do I get to this deck? Here is the number.",
+      "enPronunciation": "хау ду ай гет ту зис дек? хиар из зэ НАМ-бэр",
+      "es": "¿Cómo llego a esta cubierta? Aquí está el número.",
+      "esPronunciation": "КО-мо ЛЬЕ-го а ЭС-та ку-БЬЕР-та? а-КИ эс-ТА эль НУ-ме-ро"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Мне наверх или вниз?",
+      "en": "Do I go up or down?",
+      "enPronunciation": "ду ай гоу ап ор даун",
+      "es": "¿Subo o bajo?",
+      "esPronunciation": "СУ-бо о БА-хо"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Это выше или ниже?",
+      "en": "Is it higher or lower?",
+      "enPronunciation": "из ит ХАЙ-эр ор ЛОУ-эр",
+      "es": "¿Está más arriba o más abajo?",
+      "esPronunciation": "эс-ТА мас а-РРИ-ба о мас а-БА-хо"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "На сколько палуб выше / ниже?",
+      "en": "How many decks up / down?",
+      "enPronunciation": "хау МЭ-ни декс ап / даун",
+      "es": "¿Cuántas cubiertas más arriba / más abajo?",
+      "esPronunciation": "КУАН-тас ку-БЬЕР-тас мас а-РРИ-ба / мас а-БА-хо"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Где лестница?",
+      "en": "Where are the stairs?",
+      "enPronunciation": "уЭар ар зэ стэарз",
+      "es": "¿Dónde están las escaleras?",
+      "esPronunciation": "ДОН-де эс-ТАН лас эс-ка-ЛЕ-рас"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Где ближайший лифт?",
+      "en": "Where is the nearest elevator?",
+      "enPronunciation": "уЭар из зэ НИ-рист Э-ле-вэй-тэр",
+      "es": "¿Dónde está el ascensor más cercano?",
+      "esPronunciation": "ДОН-де эс-ТА эль ас-сен-СОР мас сер-КА-но"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Лифт не работает. Где другой лифт?",
+      "en": "The elevator doesn't work. Where is another elevator?",
+      "enPronunciation": "зи Э-ле-вэй-тэр ДАЗ-нт уорк. уЭар из э-НА-зэр Э-ле-вэй-тэр",
+      "es": "El ascensor no funciona. ¿Dónde hay otro ascensor?",
+      "esPronunciation": "эль ас-сен-СОР но фун-СЬО-на. ДОН-де ай О-тро ас-сен-СОР"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Мне нужен лифт, я не могу идти по лестнице.",
+      "en": "I need the elevator, I can't use the stairs.",
+      "enPronunciation": "ай нид зи Э-ле-вэй-тэр, ай кант юз зэ стэарз",
+      "es": "Necesito el ascensor, no puedo usar las escaleras.",
+      "esPronunciation": "не-се-СИ-то эль ас-сен-СОР, но ПУЭ-до у-САР лас эс-ка-ЛЕ-рас"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Где нос корабля?",
+      "en": "Where is the front of the ship?",
+      "enPronunciation": "уЭар из зэ франт ов зэ шип",
+      "es": "¿Dónde está la proa del barco?",
+      "esPronunciation": "ДОН-де эс-ТА ла ПРО-а дель БАР-ко"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Где корма корабля?",
+      "en": "Where is the back of the ship?",
+      "enPronunciation": "уЭар из зэ бэк ов зэ шип",
+      "es": "¿Dónde está la popa del barco?",
+      "esPronunciation": "ДОН-де эс-ТА ла ПО-па дель БАР-ко"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Это левый борт или правый борт?",
+      "en": "Is this the left side or the right side of the ship?",
+      "enPronunciation": "из зис зэ лефт сайд ор зэ райт сайд ов зэ шип",
+      "es": "¿Este es el lado izquierdo o el derecho del barco?",
+      "esPronunciation": "ЭС-те эс эль ЛА-до ис-КЬЕР-до о эль де-РЕ-чо дель БАР-ко"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Моя каюта на левом борту.",
+      "en": "My cabin is on the left side.",
+      "enPronunciation": "май КЭ-бин из он зэ лефт сайд",
+      "es": "Mi camarote está en el lado izquierdo.",
+      "esPronunciation": "ми ка-ма-РО-те эс-ТА эн эль ЛА-до ис-КЬЕР-до"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Моя каюта на правом борту.",
+      "en": "My cabin is on the right side.",
+      "enPronunciation": "май КЭ-бин из он зэ райт сайд",
+      "es": "Mi camarote está en el lado derecho.",
+      "esPronunciation": "ми ка-ма-РО-те эс-ТА эн эль ЛА-до де-РЕ-чо"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Где открытая палуба?",
+      "en": "Where is the open deck?",
+      "enPronunciation": "уЭар из зи ОУ-пэн дек",
+      "es": "¿Dónde está la cubierta exterior?",
+      "esPronunciation": "ДОН-де эс-ТА ла ку-БЬЕР-та экс-те-РЬОР"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Как выйти на открытую палубу?",
+      "en": "How do I get to the open deck?",
+      "enPronunciation": "хау ду ай гет ту зи ОУ-пэн дек",
+      "es": "¿Cómo salgo a la cubierta exterior?",
+      "esPronunciation": "КО-мо САЛЬ-го а ла ку-БЬЕР-та экс-те-РЬОР"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Где прогулочная палуба?",
+      "en": "Where is the promenade deck?",
+      "enPronunciation": "уЭар из зэ про-мэ-НАД дек",
+      "es": "¿Dónde está la cubierta de paseo?",
+      "esPronunciation": "ДОН-де эс-ТА ла ку-БЬЕР-та де па-СЕ-о"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Где шезлонги на солнце?",
+      "en": "Where are the sun loungers?",
+      "enPronunciation": "уЭар ар зэ сан ЛАУН-джэрз",
+      "es": "¿Dónde están las hamacas al sol?",
+      "esPronunciation": "ДОН-де эс-ТАН лас а-МА-кас аль соль"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "На какой палубе бассейн?",
+      "en": "What deck is the pool on?",
+      "enPronunciation": "уот дек из зэ пул он",
+      "es": "¿En qué cubierta está la piscina?",
+      "esPronunciation": "эн ке ку-БЬЕР-та эс-ТА ла пис-СИ-на"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "На какой палубе театр?",
+      "en": "What deck is the theatre on?",
+      "enPronunciation": "уот дек из зэ СИ-э-тэр он",
+      "es": "¿En qué cubierta está el teatro?",
+      "esPronunciation": "эн ке ку-БЬЕР-та эс-ТА эль те-А-тро"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "На какой палубе ресторан / буфет?",
+      "en": "What deck is the restaurant / buffet on?",
+      "enPronunciation": "уот дек из зэ РЭС-тэ-рант / бу-ФЕЙ он",
+      "es": "¿En qué cubierta está el restaurante / el bufé?",
+      "esPronunciation": "эн ке ку-БЬЕР-та эс-ТА эль рес-тау-РАН-те / эль бу-ФЕ"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "На какой палубе медицинский пункт?",
+      "en": "What deck is the medical center on?",
+      "enPronunciation": "уот дек из зэ МЭ-ди-кэл СЭН-тэр он",
+      "es": "¿En qué cubierta está el centro médico?",
+      "esPronunciation": "эн ке ку-БЬЕР-та эс-ТА эль СЕН-тро МЕ-ди-ко"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Где туалет на этой палубе?",
+      "en": "Where is the toilet on this deck?",
+      "enPronunciation": "уЭар из зэ ТОЙ-лет он зис дек",
+      "es": "¿Dónde está el baño en esta cubierta?",
+      "esPronunciation": "ДОН-де эс-ТА эль БА-ньо эн ЭС-та ку-БЬЕР-та"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Я заблудилась на корабле. Помогите найти мою каюту, вот номер.",
+      "en": "I'm lost on the ship. Please help me find my cabin, here is the number.",
+      "enPronunciation": "айм лост он зэ шип. плиз хэлп ми файнд май КЭ-бин, хиар из зэ НАМ-бэр",
+      "es": "Estoy perdida en el barco. Ayúdeme a encontrar mi camarote, aquí está el número.",
+      "esPronunciation": "эс-ТОЙ пер-ДИ-да эн эль БАР-ко. а-Ю-де-ме а эн-кон-ТРАР ми ка-ма-РО-те, а-КИ эс-ТА эль НУ-ме-ро"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Покажите, пожалуйста, на плане корабля.",
+      "en": "Please show me on the ship plan.",
+      "enPronunciation": "плиз шоу ми он зэ шип плэн",
+      "es": "Muéstremelo en el plano del barco.",
+      "esPronunciation": "МУЭС-тре-ме-ло эн эль ПЛА-но дель БАР-ко"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Это далеко отсюда?",
+      "en": "Is it far from here?",
+      "enPronunciation": "из ит фар фром хиар",
+      "es": "¿Está lejos de aquí?",
+      "esPronunciation": "эс-ТА ЛЕ-хос де а-КИ"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Сколько минут туда идти?",
+      "en": "How many minutes' walk is it?",
+      "enPronunciation": "хау МЭ-ни МИ-нитс уок из ит",
+      "es": "¿Cuántos minutos andando?",
+      "esPronunciation": "КУАН-тос ми-НУ-тос ан-ДАН-до"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "С какой палубы выход на берег сегодня?",
+      "en": "Which deck is the gangway on today?",
+      "enPronunciation": "уич дек из зэ ГЭНГ-уэй он ту-ДЭЙ",
+      "es": "¿Desde qué cubierta se sale hoy a tierra?",
+      "esPronunciation": "ДЕС-де ке ку-БЬЕР-та се СА-ле ой а ТЬЕ-рра"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Трап на берег уже открыт?",
+      "en": "Is the gangway open yet?",
+      "enPronunciation": "из зэ ГЭНГ-уэй ОУ-пэн йет",
+      "es": "¿Ya está abierta la salida a tierra?",
+      "esPronunciation": "ья эс-ТА а-БЬЕР-та ла са-ЛИ-да а ТЬЕ-рра"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Где моя точка сбора при тревоге? Вот буква и номер.",
+      "en": "Where is my muster station? Here is the letter and number.",
+      "enPronunciation": "уЭар из май МАС-тэр СТЕЙ-шэн? хиар из зэ ЛЭ-тэр энд НАМ-бэр",
+      "es": "¿Dónde está mi punto de reunión en caso de emergencia? Aquí están la letra y el número.",
+      "esPronunciation": "ДОН-де эс-ТА ми ПУН-то де ре-у-НЬОН эн КА-со де э-мер-ХЕН-сья? а-КИ эс-ТАН ла ЛЕ-тра и эль НУ-ме-ро"
+    },
+    {
+      "category": "decks",
+      "categoryName": "Палубы и навигация",
+      "ru": "Где спасательный жилет?",
+      "en": "Where is the life jacket?",
+      "enPronunciation": "уЭар из зэ лайф ДЖЭ-кит",
+      "es": "¿Dónde está el chaleco salvavidas?",
+      "esPronunciation": "ДОН-де эс-ТА эль ча-ЛЕ-ко саль-ва-ВИ-дас"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Сдвиньте кровати вместе, пожалуйста.",
+      "en": "Please push the beds together.",
+      "enPronunciation": "плиз пуш зэ бедз ту-ГЭ-зэр",
+      "es": "Junte las camas, por favor.",
+      "esPronunciation": "ХУН-те лас КА-мас, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Раздвиньте кровати, пожалуйста: нам нужны две отдельные кровати.",
+      "en": "Please separate the beds: we need two single beds.",
+      "enPronunciation": "плиз СЭ-пэ-рэйт зэ бедз: уи нид ту СИН-гэл бедз",
+      "es": "Separe las camas, por favor: necesitamos dos camas individuales.",
+      "esPronunciation": "се-ПА-ре лас КА-мас, пор фа-ВОР: не-се-си-ТА-мос дос КА-мас ин-ди-ви-ду-А-лес"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Приготовьте, пожалуйста, дополнительную кровать.",
+      "en": "Please make up an extra bed.",
+      "enPronunciation": "плиз мэйк ап эн ЭКС-тра бед",
+      "es": "Prepare una cama extra, por favor.",
+      "esPronunciation": "пре-ПА-ре У-на КА-ма ЭКС-тра, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Принесите, пожалуйста, шампунь.",
+      "en": "Please bring some shampoo.",
+      "enPronunciation": "плиз бринг сам шэм-ПУ",
+      "es": "Traiga champú, por favor.",
+      "esPronunciation": "ТРАЙ-га чам-ПУ, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Принесите, пожалуйста, гель для душа и мыло.",
+      "en": "Please bring shower gel and soap.",
+      "enPronunciation": "плиз бринг ШАУ-эр джел энд соуп",
+      "es": "Traiga gel de ducha y jabón, por favor.",
+      "esPronunciation": "ТРАЙ-га хель де ДУ-ча и ха-БОН, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Закончилась туалетная бумага, принесите, пожалуйста.",
+      "en": "We are out of toilet paper, please bring some.",
+      "enPronunciation": "уи ар аут ов ТОЙ-лет ПЭЙ-пэр, плиз бринг сам",
+      "es": "Se acabó el papel higiénico, traiga más, por favor.",
+      "esPronunciation": "се а-ка-БО эль па-ПЕЛЬ и-ХЬЕ-ни-ко, ТРАЙ-га мас, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Смените, пожалуйста, постельное бельё.",
+      "en": "Please change the bed linen.",
+      "enPronunciation": "плиз чейндж зэ бед ЛИ-нин",
+      "es": "Cambie las sábanas, por favor.",
+      "esPronunciation": "КАМ-бье лас СА-ба-нас, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Принесите, пожалуйста, дополнительную подушку.",
+      "en": "Please bring an extra pillow.",
+      "enPronunciation": "плиз бринг эн ЭКС-тра ПИ-лоу",
+      "es": "Traiga una almohada extra, por favor.",
+      "esPronunciation": "ТРАЙ-га У-на аль-мо-А-да ЭКС-тра, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Можно подушку пожёстче?",
+      "en": "Could I have a firmer pillow, please?",
+      "enPronunciation": "куд ай хэв э ФЁР-мэр ПИ-лоу, плиз",
+      "es": "¿Podría darme una almohada más firme, por favor?",
+      "esPronunciation": "по-ДРИ-а ДАР-ме У-на аль-мо-А-да мас ФИР-ме, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Принесите, пожалуйста, дополнительное одеяло.",
+      "en": "Please bring an extra blanket.",
+      "enPronunciation": "плиз бринг эн ЭКС-тра БЛЭН-кит",
+      "es": "Traiga una manta extra, por favor.",
+      "esPronunciation": "ТРАЙ-га У-на МАН-та ЭКС-тра, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Принесите, пожалуйста, вешалки.",
+      "en": "Please bring some hangers.",
+      "enPronunciation": "плиз бринг сам ХЭН-гэрз",
+      "es": "Traiga perchas, por favor.",
+      "esPronunciation": "ТРАЙ-га ПЕР-час, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Принесите, пожалуйста, питьевую воду в каюту.",
+      "en": "Please bring drinking water to the cabin.",
+      "enPronunciation": "плиз бринг ДРИН-кинг УО-тэр ту зэ КЭ-бин",
+      "es": "Traiga agua potable al camarote, por favor.",
+      "esPronunciation": "ТРАЙ-га А-гуа по-ТА-бле аль ка-ма-РО-те, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Принесите, пожалуйста, лёд.",
+      "en": "Please bring some ice.",
+      "enPronunciation": "плиз бринг сам айс",
+      "es": "Traiga hielo, por favor.",
+      "esPronunciation": "ТРАЙ-га ЙЕ-ло, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Принесите, пожалуйста, стаканы.",
+      "en": "Please bring some glasses.",
+      "enPronunciation": "плиз бринг сам ГЛА-сиз",
+      "es": "Traiga vasos, por favor.",
+      "esPronunciation": "ТРАЙ-га ВА-сос, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Уберите, пожалуйста, грязную посуду из каюты.",
+      "en": "Please take the dirty dishes from the cabin.",
+      "enPronunciation": "плиз тэйк зэ ДЁР-ти ДИ-шиз фром зэ КЭ-бин",
+      "es": "Retire los platos sucios del camarote, por favor.",
+      "esPronunciation": "ре-ТИ-ре лос ПЛА-тос СУ-сьос дель ка-ма-РО-те, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Вынесите, пожалуйста, мусор.",
+      "en": "Please take out the trash.",
+      "enPronunciation": "плиз тэйк аут зэ трэш",
+      "es": "Saque la basura, por favor.",
+      "esPronunciation": "СА-ке ла ба-СУ-ра, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "В ванной вода не уходит.",
+      "en": "The water doesn't drain in the bathroom.",
+      "enPronunciation": "зэ УО-тэр ДАЗ-нт дрейн ин зэ БАС-рум",
+      "es": "El agua no se va en el baño.",
+      "esPronunciation": "эль А-гуа но се ва эн эль БА-ньо"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Протекает кран / душ.",
+      "en": "The tap / shower is leaking.",
+      "enPronunciation": "зэ тэп / ШАУ-эр из ЛИ-кинг",
+      "es": "El grifo / la ducha tiene una fuga.",
+      "esPronunciation": "эль ГРИ-фо / ла ДУ-ча ТЬЕ-не У-на ФУ-га"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Не работает свет в каюте.",
+      "en": "The light in the cabin doesn't work.",
+      "enPronunciation": "зэ лайт ин зэ КЭ-бин ДАЗ-нт уорк",
+      "es": "La luz del camarote no funciona.",
+      "esPronunciation": "ла лус дель ка-ма-РО-те но фун-СЬО-на"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Не работает розетка.",
+      "en": "The power outlet doesn't work.",
+      "enPronunciation": "зэ ПАУ-эр АУТ-лет ДАЗ-нт уорк",
+      "es": "El enchufe no funciona.",
+      "esPronunciation": "эль эн-ЧУ-фе но фун-СЬО-на"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Не работает сейф, помогите, пожалуйста.",
+      "en": "The safe doesn't work, please help me.",
+      "enPronunciation": "зэ сэйф ДАЗ-нт уорк, плиз хэлп ми",
+      "es": "La caja fuerte no funciona, ayúdeme, por favor.",
+      "esPronunciation": "ла КА-ха ФУЭР-те но фун-СЬО-на, а-Ю-де-ме, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Я забыла ключ-карту в каюте.",
+      "en": "I left my key card in the cabin.",
+      "enPronunciation": "ай лефт май ки кард ин зэ КЭ-бин",
+      "es": "Olvidé mi tarjeta llave en el camarote.",
+      "esPronunciation": "оль-ви-ДЕ ми тар-ХЕ-та ЛЬЯ-ве эн эль ка-ма-РО-те"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Дверь каюты не закрывается.",
+      "en": "The cabin door doesn't close.",
+      "enPronunciation": "зэ КЭ-бин дор ДАЗ-нт клоуз",
+      "es": "La puerta del camarote no cierra.",
+      "esPronunciation": "ла ПУЭР-та дель ка-ма-РО-те но СЬЕ-рра"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "В каюте мне холодно, сделайте, пожалуйста, теплее.",
+      "en": "I'm cold in the cabin, please make it warmer.",
+      "enPronunciation": "айм коулд ин зэ КЭ-бин, плиз мэйк ит УОР-мэр",
+      "es": "Tengo frío en el camarote, ponga más calor, por favor.",
+      "esPronunciation": "ТЕН-го ФРИ-о эн эль ка-ма-РО-те, ПОН-га мас ка-ЛОР, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "В каюте мне жарко, сделайте, пожалуйста, прохладнее.",
+      "en": "I'm hot in the cabin, please make it cooler.",
+      "enPronunciation": "айм хот ин зэ КЭ-бин, плиз мэйк ит КУ-лэр",
+      "es": "Tengo calor en el camarote, ponga más frío, por favor.",
+      "esPronunciation": "ТЕН-го ка-ЛОР эн эль ка-ма-РО-те, ПОН-га мас ФРИ-о, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "В каюте очень шумно, мы не можем спать.",
+      "en": "It's very noisy in the cabin, we can't sleep.",
+      "enPronunciation": "итс ВЭ-ри НОЙ-зи ин зэ КЭ-бин, уи кант слип",
+      "es": "Hay mucho ruido en el camarote, no podemos dormir.",
+      "esPronunciation": "ай МУ-чо РУИ-до эн эль ка-ма-РО-те, но по-ДЕ-мос дор-МИР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Когда будут убирать каюту?",
+      "en": "When will the cabin be cleaned?",
+      "enPronunciation": "уэн уил зэ КЭ-бин би клинд",
+      "es": "¿Cuándo limpiarán el camarote?",
+      "esPronunciation": "КУАН-до лим-пья-РАН эль ка-ма-РО-те"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Уберите каюту позже, пожалуйста, мы сейчас отдыхаем.",
+      "en": "Please clean the cabin later, we are resting now.",
+      "enPronunciation": "плиз клин зэ КЭ-бин ЛЭЙ-тэр, уи ар РЭС-тинг нау",
+      "es": "Limpie el camarote más tarde, por favor, ahora estamos descansando.",
+      "esPronunciation": "ЛИМ-пье эль ка-ма-РО-те мас ТАР-де, пор фа-ВОР, а-О-ра эс-ТА-мос дес-кан-САН-до"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Сегодня каюту убирать не надо, спасибо.",
+      "en": "No need to clean the cabin today, thank you.",
+      "enPronunciation": "ноу нид ту клин зэ КЭ-бин ту-ДЭЙ, сэнк ю",
+      "es": "Hoy no hace falta limpiar el camarote, gracias.",
+      "esPronunciation": "ой но А-се ФАЛЬ-та лим-ПЬЯР эль ка-ма-РО-те, ГРА-сьяс"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Принесите, пожалуйста, фен.",
+      "en": "Please bring a hair dryer.",
+      "enPronunciation": "плиз бринг э хэар ДРАЙ-эр",
+      "es": "Traiga un secador de pelo, por favor.",
+      "esPronunciation": "ТРАЙ-га ун се-ка-ДОР де ПЕ-ло, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Мне нужно постирать вещи. Сколько это стоит?",
+      "en": "I need laundry service. How much does it cost?",
+      "enPronunciation": "ай нид ЛОН-дри СЁР-вис. хау мач даз ит кост",
+      "es": "Necesito servicio de lavandería. ¿Cuánto cuesta?",
+      "esPronunciation": "не-се-СИ-то сер-ВИ-сьо де ла-ван-де-РИ-а. КУАН-то КУЭС-та"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Можно погладить эту одежду? Сколько это стоит?",
+      "en": "Can you iron these clothes? How much does it cost?",
+      "enPronunciation": "кэн ю АЙ-эрн зиз клоуз? хау мач даз ит кост",
+      "es": "¿Puede planchar esta ropa? ¿Cuánto cuesta?",
+      "esPronunciation": "ПУЭ-де план-ЧАР ЭС-та РО-па? КУАН-то КУЭС-та"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Я хочу заказать завтрак в каюту.",
+      "en": "I would like to order breakfast in the cabin.",
+      "enPronunciation": "ай ууд лайк ту ОР-дэр БРЭК-фэст ин зэ КЭ-бин",
+      "es": "Quiero pedir el desayuno en el camarote.",
+      "esPronunciation": "КЬЕ-ро пе-ДИР эль де-са-Ю-но эн эль ка-ма-РО-те"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Разбудите меня, пожалуйста, в семь утра.",
+      "en": "Please wake me up at seven in the morning.",
+      "enPronunciation": "плиз уэйк ми ап эт СЭ-вэн ин зэ МОР-нинг",
+      "es": "Despiérteme a las siete de la mañana, por favor.",
+      "esPronunciation": "дес-ПЬЕР-те-ме а лас СЬЕ-те де ла ма-НЬЯ-на, пор фа-ВОР"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Где получить багажные бирки перед высадкой?",
+      "en": "Where do I get luggage tags before disembarkation?",
+      "enPronunciation": "уЭар ду ай гет ЛА-гидж тэгз би-ФОР дис-эм-бар-КЭЙ-шэн",
+      "es": "¿Dónde consigo las etiquetas de equipaje antes del desembarque?",
+      "esPronunciation": "ДОН-де кон-СИ-го лас э-ти-КЕ-тас де э-ки-ПА-хе АН-тес дель де-сем-БАР-ке"
+    },
+    {
+      "category": "cabin",
+      "categoryName": "Каюта и уборка",
+      "ru": "Во сколько высадка с корабля в последний день?",
+      "en": "What time is disembarkation on the last day?",
+      "enPronunciation": "уот тайм из дис-эм-бар-КЭЙ-шэн он зэ ласт дэй",
+      "es": "¿A qué hora es el desembarque el último día?",
+      "esPronunciation": "а ке О-ра эс эль де-сем-БАР-ке эль УЛЬ-ти-мо ДИ-а"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Столик на двоих, пожалуйста.",
+      "en": "A table for two, please.",
+      "enPronunciation": "э ТЭЙ-бэл фор ту, плиз",
+      "es": "Una mesa para dos, por favor.",
+      "esPronunciation": "У-на МЕ-са ПА-ра дос, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Можно столик у окна?",
+      "en": "Can we have a table by the window?",
+      "enPronunciation": "кэн уи хэв э ТЭЙ-бэл бай зэ УИН-доу",
+      "es": "¿Podemos sentarnos junto a la ventana?",
+      "esPronunciation": "по-ДЕ-мос сен-ТАР-нос ХУН-то а ла вен-ТА-на"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Меню, пожалуйста.",
+      "en": "The menu, please.",
+      "enPronunciation": "зэ МЭН-ю, плиз",
+      "es": "El menú, por favor.",
+      "esPronunciation": "эль ме-НУ, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Что вы рекомендуете?",
+      "en": "What do you recommend?",
+      "enPronunciation": "уот ду ю рэ-кэ-МЭНД",
+      "es": "¿Qué recomienda?",
+      "esPronunciation": "ке ре-ко-МЬЕН-да"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Без острого, пожалуйста.",
+      "en": "Not spicy, please.",
+      "enPronunciation": "нот СПАЙ-си, плиз",
+      "es": "Sin picante, por favor.",
+      "esPronunciation": "син пи-КАН-те, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "У меня аллергия на орехи.",
+      "en": "I'm allergic to nuts.",
+      "enPronunciation": "айм э-ЛЁР-джик ту натс",
+      "es": "Soy alérgica a los frutos secos.",
+      "esPronunciation": "сой а-ЛЕР-хи-ка а лос ФРУ-тос СЕ-кос"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Воду без газа, пожалуйста.",
+      "en": "Still water, please.",
+      "enPronunciation": "стил УО-тэр, плиз",
+      "es": "Agua sin gas, por favor.",
+      "esPronunciation": "А-гуа син гас, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Воду с газом, пожалуйста.",
+      "en": "Sparkling water, please.",
+      "enPronunciation": "СПАР-клинг УО-тэр, плиз",
+      "es": "Agua con gas, por favor.",
+      "esPronunciation": "А-гуа кон гас, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Без льда, пожалуйста.",
+      "en": "No ice, please.",
+      "enPronunciation": "ноу айс, плиз",
+      "es": "Sin hielo, por favor.",
+      "esPronunciation": "син ЙЕ-ло, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Кофе с молоком, пожалуйста.",
+      "en": "Coffee with milk, please.",
+      "enPronunciation": "КО-фи уиз милк, плиз",
+      "es": "Café con leche, por favor.",
+      "esPronunciation": "ка-ФЕ кон ЛЕ-че, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Чай, пожалуйста.",
+      "en": "Tea, please.",
+      "enPronunciation": "ти, плиз",
+      "es": "Té, por favor.",
+      "esPronunciation": "те, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Очень вкусно!",
+      "en": "It's delicious!",
+      "enPronunciation": "итс ди-ЛИ-шэс",
+      "es": "¡Está delicioso!",
+      "esPronunciation": "эс-ТА де-ли-СЬО-со"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Ещё, пожалуйста.",
+      "en": "More, please.",
+      "enPronunciation": "мор, плиз",
+      "es": "Más, por favor.",
+      "esPronunciation": "мас, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Больше не надо, спасибо.",
+      "en": "No more, thank you.",
+      "enPronunciation": "ноу мор, сэнк ю",
+      "es": "Nada más, gracias.",
+      "esPronunciation": "НА-да мас, ГРА-сьяс"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "С собой, пожалуйста.",
+      "en": "To take away, please.",
+      "enPronunciation": "ту тэйк э-УЭЙ, плиз",
+      "es": "Para llevar, por favor.",
+      "esPronunciation": "ПА-ра лье-ВАР, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Счёт, пожалуйста.",
+      "en": "The bill, please.",
+      "enPronunciation": "зэ бил, плиз",
+      "es": "La cuenta, por favor.",
+      "esPronunciation": "ла КУЭН-та, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Чаевые включены?",
+      "en": "Is the tip included?",
+      "enPronunciation": "из зэ тип ин-КЛУ-дид",
+      "es": "¿La propina está incluida?",
+      "esPronunciation": "ла про-ПИ-на эс-ТА ин-клу-И-да"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Во сколько завтрак?",
+      "en": "What time is breakfast?",
+      "enPronunciation": "уот тайм из БРЭК-фэст",
+      "es": "¿A qué hora es el desayuno?",
+      "esPronunciation": "а ке О-ра эс эль де-са-Ю-но"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Мы ждём уже давно.",
+      "en": "We have been waiting a long time.",
+      "enPronunciation": "уи хэв бин УЭЙ-тинг э лонг тайм",
+      "es": "Llevamos mucho tiempo esperando.",
+      "esPronunciation": "лье-ВА-мос МУ-чо ТЬЕМ-по эс-пе-РАН-до"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Можно добавку? Ещё одну порцию, пожалуйста.",
+      "en": "Can I have seconds? One more portion, please.",
+      "enPronunciation": "кэн ай хэв СЭ-кэндз? уан мор ПОР-шэн, плиз",
+      "es": "¿Puedo repetir? Una ración más, por favor.",
+      "esPronunciation": "ПУЭ-до ре-пе-ТИР? У-на ра-СЬОН мас, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Повторите то же самое, пожалуйста.",
+      "en": "The same again, please.",
+      "enPronunciation": "зэ сэйм э-ГЕЙН, плиз",
+      "es": "Lo mismo otra vez, por favor.",
+      "esPronunciation": "ло МИС-мо О-тра вес, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Ещё того же самого для моей дочери, пожалуйста.",
+      "en": "The same again for my daughter, please.",
+      "enPronunciation": "зэ сэйм э-ГЕЙН фор май ДО-тэр, плиз",
+      "es": "Lo mismo otra vez para mi hija, por favor.",
+      "esPronunciation": "ло МИС-мо О-тра вес ПА-ра ми И-ха, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Мне невкусно, извините.",
+      "en": "I don't like the taste, sorry.",
+      "enPronunciation": "ай доунт лайк зэ тэйст, СО-ри",
+      "es": "No me gusta el sabor, perdón.",
+      "esPronunciation": "но ме ГУС-та эль са-БОР, пер-ДОН"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Это невкусно, замените блюдо, пожалуйста.",
+      "en": "This doesn't taste good, please replace the dish.",
+      "enPronunciation": "зис ДАЗ-нт тэйст гуд, плиз ри-ПЛЭЙС зэ диш",
+      "es": "Esto no sabe bien, cambie el plato, por favor.",
+      "esPronunciation": "ЭС-то но СА-бе бьен, КАМ-бье эль ПЛА-то, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Еда испорчена, она плохо пахнет.",
+      "en": "The food is spoiled, it smells bad.",
+      "enPronunciation": "зэ фуд из спойлд, ит смэлз бэд",
+      "es": "La comida está estropeada, huele mal.",
+      "esPronunciation": "ла ко-МИ-да эс-ТА эс-тро-пе-А-да, УЭ-ле маль"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Я отравилась едой.",
+      "en": "I have food poisoning.",
+      "enPronunciation": "ай хэв фуд ПОЙ-зэ-нинг",
+      "es": "Tengo una intoxicación alimentaria.",
+      "esPronunciation": "ТЕН-го У-на ин-ток-си-ка-СЬОН а-ли-мен-ТА-рья"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Мне плохо после еды, меня тошнит.",
+      "en": "I feel sick after eating, I feel nauseous.",
+      "enPronunciation": "ай фил сик АФ-тэр И-тинг, ай фил НО-ши-эс",
+      "es": "Me siento mal después de comer, tengo náuseas.",
+      "esPronunciation": "ме СЬЕН-то маль дес-ПУЭС де ко-МЕР, ТЕН-го НАУ-се-ас"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "У меня рвота и понос.",
+      "en": "I have vomiting and diarrhea.",
+      "enPronunciation": "ай хэв ВО-ми-тинг энд дай-э-РИ-а",
+      "es": "Tengo vómitos y diarrea.",
+      "esPronunciation": "ТЕН-го ВО-ми-тос и дья-РРЕ-а"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Мне нужен врач, я отравилась.",
+      "en": "I need a doctor, I have food poisoning.",
+      "enPronunciation": "ай нид э ДОК-тэр, ай хэв фуд ПОЙ-зэ-нинг",
+      "es": "Necesito un médico, tengo una intoxicación alimentaria.",
+      "esPronunciation": "не-се-СИ-то ун МЕ-ди-ко, ТЕН-го У-на ин-ток-си-ка-СЬОН а-ли-мен-ТА-рья"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Еда холодная, подогрейте, пожалуйста.",
+      "en": "The food is cold, please heat it up.",
+      "enPronunciation": "зэ фуд из коулд, плиз хит ит ап",
+      "es": "La comida está fría, caliéntela, por favor.",
+      "esPronunciation": "ла ко-МИ-да эс-ТА ФРИ-а, ка-ЛЬЕН-те-ла, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Это сырое / недоварено.",
+      "en": "This is raw / undercooked.",
+      "enPronunciation": "зис из ро / ан-дэр-КУКТ",
+      "es": "Esto está crudo / poco hecho.",
+      "esPronunciation": "ЭС-то эс-ТА КРУ-до / ПО-ко Э-чо"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Слишком солёно.",
+      "en": "Too salty.",
+      "enPronunciation": "ту СОЛ-ти",
+      "es": "Demasiado salado.",
+      "esPronunciation": "де-ма-СЬЯ-до са-ЛА-до"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Слишком остро, я не могу это есть.",
+      "en": "Too spicy, I can't eat this.",
+      "enPronunciation": "ту СПАЙ-си, ай кант ит зис",
+      "es": "Demasiado picante, no puedo comer esto.",
+      "esPronunciation": "де-ма-СЬЯ-до пи-КАН-те, но ПУЭ-до ко-МЕР ЭС-то"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "В еде волос.",
+      "en": "There is a hair in the food.",
+      "enPronunciation": "зэар из э хэар ин зэ фуд",
+      "es": "Hay un pelo en la comida.",
+      "esPronunciation": "ай ун ПЕ-ло эн ла ко-МИ-да"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Это блюдо не моё, я заказывала другое.",
+      "en": "This is not my dish, I ordered something else.",
+      "enPronunciation": "зис из нот май диш, ай ОР-дэрд САМ-синг элс",
+      "es": "Este plato no es mío, pedí otra cosa.",
+      "esPronunciation": "ЭС-те ПЛА-то но эс МИ-о, пе-ДИ О-тра КО-са"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "У меня аллергия на молоко.",
+      "en": "I'm allergic to milk.",
+      "enPronunciation": "айм э-ЛЁР-джик ту милк",
+      "es": "Soy alérgica a la leche.",
+      "esPronunciation": "сой а-ЛЕР-хи-ка а ла ЛЕ-че"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "У меня аллергия на морепродукты.",
+      "en": "I'm allergic to seafood.",
+      "enPronunciation": "айм э-ЛЁР-джик ту СИ-фуд",
+      "es": "Soy alérgica a los mariscos.",
+      "esPronunciation": "сой а-ЛЕР-хи-ка а лос ма-РИС-кос"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "У меня аллергия на яйца.",
+      "en": "I'm allergic to eggs.",
+      "enPronunciation": "айм э-ЛЁР-джик ту эгз",
+      "es": "Soy alérgica a los huevos.",
+      "esPronunciation": "сой а-ЛЕР-хи-ка а лос УЭ-вос"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Без глютена, пожалуйста.",
+      "en": "Gluten-free, please.",
+      "enPronunciation": "ГЛУ-тэн-фри, плиз",
+      "es": "Sin gluten, por favor.",
+      "esPronunciation": "син ГЛУ-тен, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Без сахара, пожалуйста.",
+      "en": "No sugar, please.",
+      "enPronunciation": "ноу ШУ-гэр, плиз",
+      "es": "Sin azúcar, por favor.",
+      "esPronunciation": "син а-СУ-кар, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Без мяса, пожалуйста. Я не ем мясо.",
+      "en": "No meat, please. I don't eat meat.",
+      "enPronunciation": "ноу мит, плиз. ай доунт ит мит",
+      "es": "Sin carne, por favor. No como carne.",
+      "esPronunciation": "син КАР-не, пор фа-ВОР. но КО-мо КАР-не"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Стакан воды, пожалуйста.",
+      "en": "A glass of water, please.",
+      "enPronunciation": "э глас ов УО-тэр, плиз",
+      "es": "Un vaso de agua, por favor.",
+      "esPronunciation": "ун ВА-со де А-гуа, пор фа-ВОР"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Вода бесплатная или платная?",
+      "en": "Is the water free or paid?",
+      "enPronunciation": "из зэ УО-тэр фри ор пэйд",
+      "es": "¿El agua es gratis o de pago?",
+      "esPronunciation": "эль А-гуа эс ГРА-тис о де ПА-го"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "В счёте ошибка, я это не заказывала.",
+      "en": "There is a mistake in the bill, I didn't order this.",
+      "enPronunciation": "зэар из э мис-ТЭЙК ин зэ бил, ай ДИД-нт ОР-дэр зис",
+      "es": "Hay un error en la cuenta, yo no pedí esto.",
+      "esPronunciation": "ай ун э-РРОР эн ла КУЭН-та, йо но пе-ДИ ЭС-то"
+    },
+    {
+      "category": "food",
+      "categoryName": "Еда и ресторан",
+      "ru": "Разделите счёт, пожалуйста.",
+      "en": "Please split the bill.",
+      "enPronunciation": "плиз сплит зэ бил",
+      "es": "Divida la cuenta, por favor.",
+      "esPronunciation": "ди-ВИ-да ла КУЭН-та, пор фа-ВОР"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Во сколько начинается праздник / мероприятие?",
+      "en": "What time does the party / event start?",
+      "enPronunciation": "уот тайм даз зэ ПАР-ти / и-ВЭНТ старт",
+      "es": "¿A qué hora empieza la fiesta / el evento?",
+      "esPronunciation": "а ке О-ра эм-ПЬЕ-са ла ФЬЕС-та / эль э-ВЕН-то"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Где будет праздник?",
+      "en": "Where is the party?",
+      "enPronunciation": "уЭар из зэ ПАР-ти",
+      "es": "¿Dónde es la fiesta?",
+      "esPronunciation": "ДОН-де эс ла ФЬЕС-та"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Нужен ли билет?",
+      "en": "Do I need a ticket?",
+      "enPronunciation": "ду ай нид э ТИ-кит",
+      "es": "¿Necesito entrada?",
+      "esPronunciation": "не-се-СИ-то эн-ТРА-да"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Нужно ли записываться заранее?",
+      "en": "Do I need to sign up in advance?",
+      "enPronunciation": "ду ай нид ту сайн ап ин эд-ВАНС",
+      "es": "¿Hay que apuntarse antes?",
+      "esPronunciation": "ай ке а-пун-ТАР-се АН-тес"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Запишите нас, пожалуйста, мы вдвоём.",
+      "en": "Please sign us up, there are two of us.",
+      "enPronunciation": "плиз сайн ас ап, зэар ар ту ов ас",
+      "es": "Apúntenos, por favor, somos dos.",
+      "esPronunciation": "а-ПУН-те-нос, пор фа-ВОР, СО-мос дос"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Это бесплатно или платно?",
+      "en": "Is it free or paid?",
+      "enPronunciation": "из ит фри ор пэйд",
+      "es": "¿Es gratis o de pago?",
+      "esPronunciation": "эс ГРА-тис о де ПА-го"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Какой дресс-код?",
+      "en": "What is the dress code?",
+      "enPronunciation": "уот из зэ дрес коуд",
+      "es": "¿Cuál es el código de vestimenta?",
+      "esPronunciation": "куаль эс эль КО-ди-го де вес-ти-МЕН-та"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Можно в обычной одежде?",
+      "en": "Can I wear casual clothes?",
+      "enPronunciation": "кэн ай уэар КЭ-жу-эл клоуз",
+      "es": "¿Puedo ir con ropa informal?",
+      "esPronunciation": "ПУЭ-до ир кон РО-па ин-фор-МАЛЬ"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Сегодня вечером вечеринка?",
+      "en": "Is there a party tonight?",
+      "enPronunciation": "из зэар э ПАР-ти ту-НАЙТ",
+      "es": "¿Hay fiesta esta noche?",
+      "esPronunciation": "ай ФЬЕС-та ЭС-та НО-че"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Где вечеринка у бассейна?",
+      "en": "Where is the pool party?",
+      "enPronunciation": "уЭар из зэ пул ПАР-ти",
+      "es": "¿Dónde es la fiesta en la piscina?",
+      "esPronunciation": "ДОН-де эс ла ФЬЕС-та эн ла пис-СИ-на"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Во сколько шоу в театре сегодня?",
+      "en": "What time is the theatre show today?",
+      "enPronunciation": "уот тайм из зэ СИ-э-тэр шоу ту-ДЭЙ",
+      "es": "¿A qué hora es el espectáculo del teatro hoy?",
+      "esPronunciation": "а ке О-ра эс эль эс-пек-ТА-ку-ло дель те-А-тро ой"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Места свободные или по билетам?",
+      "en": "Is seating free or by ticket?",
+      "enPronunciation": "из СИ-тинг фри ор бай ТИ-кит",
+      "es": "¿Los asientos son libres o con entrada?",
+      "esPronunciation": "лос а-СЬЕН-тос сон ЛИ-брес о кон эн-ТРА-да"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Можно занять места для двоих?",
+      "en": "Can I save seats for two?",
+      "enPronunciation": "кэн ай сэйв ситс фор ту",
+      "es": "¿Puedo guardar asientos para dos?",
+      "esPronunciation": "ПУЭ-до гуар-ДАР а-СЬЕН-тос ПА-ра дос"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Как участвовать в конкурсе?",
+      "en": "How can I take part in the contest?",
+      "enPronunciation": "хау кэн ай тэйк парт ин зэ КОН-тэст",
+      "es": "¿Cómo puedo participar en el concurso?",
+      "esPronunciation": "КО-мо ПУЭ-до пар-ти-си-ПАР эн эль кон-КУР-со"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Запишите меня на конкурс, пожалуйста.",
+      "en": "Please sign me up for the contest.",
+      "enPronunciation": "плиз сайн ми ап фор зэ КОН-тэст",
+      "es": "Apúnteme al concurso, por favor.",
+      "esPronunciation": "а-ПУН-те-ме аль кон-КУР-со, пор фа-ВОР"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Запишите мою дочь на конкурс, пожалуйста.",
+      "en": "Please sign my daughter up for the contest.",
+      "enPronunciation": "плиз сайн май ДО-тэр ап фор зэ КОН-тэст",
+      "es": "Apunte a mi hija al concurso, por favor.",
+      "esPronunciation": "а-ПУН-те а ми И-ха аль кон-КУР-со, пор фа-ВОР"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Какие правила конкурса?",
+      "en": "What are the contest rules?",
+      "enPronunciation": "уот ар зэ КОН-тэст рулз",
+      "es": "¿Cuáles son las reglas del concurso?",
+      "esPronunciation": "КУА-лес сон лас РЕ-глась дель кон-КУР-со"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Какой приз?",
+      "en": "What is the prize?",
+      "enPronunciation": "уот из зэ прайз",
+      "es": "¿Cuál es el premio?",
+      "esPronunciation": "куаль эс эль ПРЕ-мьо"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Я выиграла!",
+      "en": "I won!",
+      "enPronunciation": "ай уан",
+      "es": "¡He ganado!",
+      "esPronunciation": "э га-НА-до"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Мы выиграли!",
+      "en": "We won!",
+      "enPronunciation": "уи уан",
+      "es": "¡Hemos ganado!",
+      "esPronunciation": "Э-мос га-НА-до"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Где получить приз?",
+      "en": "Where do I collect the prize?",
+      "enPronunciation": "уЭар ду ай кэ-ЛЭКТ зэ прайз",
+      "es": "¿Dónde recojo el premio?",
+      "esPronunciation": "ДОН-де ре-КО-хо эль ПРЕ-мьо"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Мне нужна команда.",
+      "en": "I need a team.",
+      "enPronunciation": "ай нид э тим",
+      "es": "Necesito un equipo.",
+      "esPronunciation": "не-се-СИ-то ун э-КИ-по"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Можно в вашу команду?",
+      "en": "Can I join your team?",
+      "enPronunciation": "кэн ай джойн йор тим",
+      "es": "¿Puedo unirme a su equipo?",
+      "esPronunciation": "ПУЭ-до у-НИР-ме а су э-КИ-по"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Нас двое, мы одна команда.",
+      "en": "There are two of us, we are one team.",
+      "enPronunciation": "зэар ар ту ов ас, уи ар уан тим",
+      "es": "Somos dos, somos un equipo.",
+      "esPronunciation": "СО-мос дос, СО-мос ун э-КИ-по"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Во сколько начинается конкурс?",
+      "en": "What time does the contest start?",
+      "enPronunciation": "уот тайм даз зэ КОН-тэст старт",
+      "es": "¿A qué hora empieza el concurso?",
+      "esPronunciation": "а ке О-ра эм-ПЬЕ-са эль кон-КУР-со"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Где проходит конкурс?",
+      "en": "Where is the contest held?",
+      "enPronunciation": "уЭар из зэ КОН-тэст хэлд",
+      "es": "¿Dónde se hace el concurso?",
+      "esPronunciation": "ДОН-де се А-се эль кон-КУР-со"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Это конкурс для детей или для взрослых?",
+      "en": "Is this contest for children or adults?",
+      "enPronunciation": "из зис КОН-тэст фор ЧИЛ-дрэн ор э-ДАЛТС",
+      "es": "¿Este concurso es para niños o para adultos?",
+      "esPronunciation": "ЭС-те кон-КУР-со эс ПА-ра НИ-ньос о ПА-ра а-ДУЛЬ-тос"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Удачи!",
+      "en": "Good luck!",
+      "enPronunciation": "гуд лак",
+      "es": "¡Buena suerte!",
+      "esPronunciation": "БУЭ-на СУЭР-те"
+    },
+    {
+      "category": "party",
+      "categoryName": "Праздники и конкурсы",
+      "ru": "Поздравляю!",
+      "en": "Congratulations!",
+      "enPronunciation": "кэн-грэ-чу-ЛЭЙ-шэнз",
+      "es": "¡Felicidades!",
+      "esPronunciation": "фе-ли-си-ДА-дес"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "У меня день рождения 6 января.",
+      "en": "My birthday is on January 6.",
+      "enPronunciation": "май БЁРС-дэй из он ДЖЭН-ю-э-ри сикс",
+      "es": "Mi cumpleaños es el 6 de enero.",
+      "esPronunciation": "ми кум-пле-А-ньос эс эль сейс де э-НЕ-ро"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "У меня день рождения 6 января. Можно ли бесплатный торт со свечой к ужину в этот день? Пожалуйста, без платного пакета.",
+      "en": "My birthday is on January 6. Could I have a complimentary birthday cake with a candle at dinner that evening, please? No paid package, thank you.",
+      "enPronunciation": "май БЁРС-дэй из он ДЖЭН-ю-э-ри сикс. куд ай хэв э ком-пли-МЭН-тэ-ри БЁРС-дэй кейк уиз э КЭН-дэл эт ДИ-нэр зэт ИВ-нинг, плиз? ноу пэйд ПЭ-кидж, сэнк ю",
+      "es": "Mi cumpleaños es el 6 de enero. ¿Podría tener una tarta de cumpleaños gratuita con una vela en la cena de esa noche, por favor? Sin paquete de pago, gracias.",
+      "esPronunciation": "ми кум-пле-А-ньос эс эль сейс де э-НЕ-ро. по-ДРИ-а те-НЕР У-на ТАР-та де кум-пле-А-ньос гра-ТУИ-та кон У-на ВЕ-ла эн ла СЕ-на де Э-са НО-че, пор фа-ВОР? син па-КЕ-те де ПА-го, ГРА-сьяс"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Напоминаю про торт на день рождения сегодня вечером.",
+      "en": "Just a reminder about the birthday cake this evening, please.",
+      "enPronunciation": "джаст э ри-МАЙН-дэр э-БАУТ зэ БЁРС-дэй кейк зис ИВ-нинг, плиз",
+      "es": "Solo un recordatorio sobre la tarta de cumpleaños de esta noche, por favor.",
+      "esPronunciation": "СО-ло ун ре-кор-да-ТО-рьо СО-бре ла ТАР-та де кум-пле-А-ньос де ЭС-та НО-че, пор фа-ВОР"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Я хочу отметить день рождения на корабле.",
+      "en": "I would like to celebrate my birthday on the ship.",
+      "enPronunciation": "ай ууд лайк ту СЭ-ле-брэйт май БЁРС-дэй он зэ шип",
+      "es": "Quiero celebrar mi cumpleaños en el barco.",
+      "esPronunciation": "КЬЕ-ро се-ле-БРАР ми кум-пле-А-ньос эн эль БАР-ко"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Можно заказать торт на день рождения?",
+      "en": "Can I order a birthday cake?",
+      "enPronunciation": "кэн ай ОР-дэр э БЁРС-дэй кейк",
+      "es": "¿Puedo encargar una tarta de cumpleaños?",
+      "esPronunciation": "ПУЭ-до эн-кар-ГАР У-на ТАР-та де кум-пле-А-ньос"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Торт со свечами, пожалуйста.",
+      "en": "A cake with candles, please.",
+      "enPronunciation": "э кейк уиз КЭН-дэлз, плиз",
+      "es": "Una tarta con velas, por favor.",
+      "esPronunciation": "У-на ТАР-та кон ВЕ-лас, пор фа-ВОР"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Сколько стоит торт?",
+      "en": "How much does the cake cost?",
+      "enPronunciation": "хау мач даз зэ кейк кост",
+      "es": "¿Cuánto cuesta la tarta?",
+      "esPronunciation": "КУАН-то КУЭС-та ла ТАР-та"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Можно украсить каюту к дню рождения?",
+      "en": "Can you decorate the cabin for my birthday?",
+      "enPronunciation": "кэн ю ДЭ-кэ-рэйт зэ КЭ-бин фор май БЁРС-дэй",
+      "es": "¿Pueden decorar el camarote para mi cumpleaños?",
+      "esPronunciation": "ПУЭ-ден де-ко-РАР эль ка-ма-РО-те ПА-ра ми кум-пле-А-ньос"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Можно поздравление в ресторане в мой день рождения?",
+      "en": "Can I have a birthday congratulation in the restaurant?",
+      "enPronunciation": "кэн ай хэв э БЁРС-дэй кэн-грэ-чу-ЛЭЙ-шэн ин зэ РЭС-тэ-рант",
+      "es": "¿Pueden felicitarme en el restaurante por mi cumpleaños?",
+      "esPronunciation": "ПУЭ-ден фе-ли-си-ТАР-ме эн эль рес-тау-РАН-те пор ми кум-пле-А-ньос"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Можно спеть «С днём рождения»?",
+      "en": "Can you sing \"Happy Birthday\"?",
+      "enPronunciation": "кэн ю синг ХЭ-пи БЁРС-дэй",
+      "es": "¿Pueden cantar \"Feliz cumpleaños\"?",
+      "esPronunciation": "ПУЭ-ден кан-ТАР фе-ЛИС кум-пле-А-ньос"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Столик на двоих на день рождения, пожалуйста, 6 января вечером.",
+      "en": "A table for two for my birthday, please, on January 6 in the evening.",
+      "enPronunciation": "э ТЭЙ-бэл фор ту фор май БЁРС-дэй, плиз, он ДЖЭН-ю-э-ри сикс ин зи ИВ-нинг",
+      "es": "Una mesa para dos para mi cumpleaños, por favor, el 6 de enero por la noche.",
+      "esPronunciation": "У-на МЕ-са ПА-ра дос ПА-ра ми кум-пле-А-ньос, пор фа-ВОР, эль сейс де э-НЕ-ро пор ла НО-че"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Это сюрприз для моей дочери, не говорите ей, пожалуйста.",
+      "en": "It's a surprise for my daughter, please don't tell her.",
+      "enPronunciation": "итс э сэр-ПРАЙЗ фор май ДО-тэр, плиз доунт тэл хёр",
+      "es": "Es una sorpresa para mi hija, no se lo diga, por favor.",
+      "esPronunciation": "эс У-на сор-ПРЕ-са ПА-ра ми И-ха, но се ло ДИ-га, пор фа-ВОР"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "У моей дочери день рождения, хочу сделать ей сюрприз.",
+      "en": "It's my daughter's birthday, I want to surprise her.",
+      "enPronunciation": "итс май ДО-тэрз БЁРС-дэй, ай уонт ту сэр-ПРАЙЗ хёр",
+      "es": "Es el cumpleaños de mi hija, quiero darle una sorpresa.",
+      "esPronunciation": "эс эль кум-пле-А-ньос де ми И-ха, КЬЕ-ро ДАР-ле У-на сор-ПРЕ-са"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Можно цветы в каюту?",
+      "en": "Can I have flowers in the cabin?",
+      "enPronunciation": "кэн ай хэв ФЛАУ-эрз ин зэ КЭ-бин",
+      "es": "¿Pueden poner flores en el camarote?",
+      "esPronunciation": "ПУЭ-ден по-НЕР ФЛО-рес эн эль ка-ма-РО-те"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "С днём рождения!",
+      "en": "Happy birthday!",
+      "enPronunciation": "ХЭ-пи БЁРС-дэй",
+      "es": "¡Feliz cumpleaños!",
+      "esPronunciation": "фе-ЛИС кум-пле-А-ньос"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Спасибо за поздравление!",
+      "en": "Thank you for the birthday wishes!",
+      "enPronunciation": "сэнк ю фор зэ БЁРС-дэй УИ-шиз",
+      "es": "¡Gracias por la felicitación!",
+      "esPronunciation": "ГРА-сьяс пор ла фе-ли-си-та-СЬОН"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Где купить подарок на день рождения?",
+      "en": "Where can I buy a birthday gift?",
+      "enPronunciation": "уЭар кэн ай бай э БЁРС-дэй гифт",
+      "es": "¿Dónde puedo comprar un regalo de cumpleaños?",
+      "esPronunciation": "ДОН-де ПУЭ-до ком-ПРАР ун ре-ГА-ло де кум-пле-А-ньос"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Есть ли скидка в день рождения?",
+      "en": "Is there a birthday discount?",
+      "enPronunciation": "из зэар э БЁРС-дэй ДИС-каунт",
+      "es": "¿Hay descuento de cumpleaños?",
+      "esPronunciation": "ай дес-КУЭН-то де кум-пле-А-ньос"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "У меня сегодня день рождения, есть скидка или подарок?",
+      "en": "It's my birthday today, is there a discount or a gift?",
+      "enPronunciation": "итс май БЁРС-дэй ту-ДЭЙ, из зэар э ДИС-каунт ор э гифт",
+      "es": "Hoy es mi cumpleaños, ¿hay descuento o regalo?",
+      "esPronunciation": "ой эс ми кум-пле-А-ньос, ай дес-КУЭН-то о ре-ГА-ло"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "У меня есть промокод.",
+      "en": "I have a promo code.",
+      "enPronunciation": "ай хэв э ПРОУ-моу коуд",
+      "es": "Tengo un código promocional.",
+      "esPronunciation": "ТЕН-го ун КО-ди-го про-мо-сьо-НАЛЬ"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Промокод не работает, помогите, пожалуйста.",
+      "en": "The promo code doesn't work, please help me.",
+      "enPronunciation": "зэ ПРОУ-моу коуд ДАЗ-нт уорк, плиз хэлп ми",
+      "es": "El código promocional no funciona, ayúdeme, por favor.",
+      "esPronunciation": "эль КО-ди-го про-мо-сьо-НАЛЬ но фун-СЬО-на, а-Ю-де-ме, пор фа-ВОР"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Сделайте, пожалуйста, лучшую цену.",
+      "en": "Please give me your best price.",
+      "enPronunciation": "плиз гив ми йор бест прайс",
+      "es": "Déme su mejor precio, por favor.",
+      "esPronunciation": "ДЕ-ме су ме-ХОР ПРЕ-сьо, пор фа-ВОР"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Это лучшая цена?",
+      "en": "Is that your best price?",
+      "enPronunciation": "из зэт йор бест прайс",
+      "es": "¿Es su mejor precio?",
+      "esPronunciation": "эс су ме-ХОР ПРЕ-сьо"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Что включено в цену?",
+      "en": "What is included in the price?",
+      "enPronunciation": "уот из ин-КЛУ-дид ин зэ прайс",
+      "es": "¿Qué está incluido en el precio?",
+      "esPronunciation": "ке эс-ТА ин-клу-И-до эн эль ПРЕ-сьо"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Если купить два, будет скидка?",
+      "en": "If I buy two, is there a discount?",
+      "enPronunciation": "иф ай бай ту, из зэар э ДИС-каунт",
+      "es": "Si compro dos, ¿hay descuento?",
+      "esPronunciation": "си КОМ-про дос, ай дес-КУЭН-то"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Есть скидка на экскурсии / в спа?",
+      "en": "Is there a discount on excursions / at the spa?",
+      "enPronunciation": "из зэар э ДИС-каунт он икс-КЁР-жэнз / эт зэ спа",
+      "es": "¿Hay descuento en excursiones / en el spa?",
+      "esPronunciation": "ай дес-КУЭН-то эн экс-кур-СЬО-нес / эн эль спа"
+    },
+    {
+      "category": "bday",
+      "categoryName": "День рождения и скидки",
+      "ru": "Цена за двоих или за одного человека?",
+      "en": "Is the price for two people or per person?",
+      "enPronunciation": "из зэ прайс фор ту ПИ-пэл ор пёр ПЁР-сэн",
+      "es": "¿El precio es para dos personas o por persona?",
+      "esPronunciation": "эль ПРЕ-сьо эс ПА-ра дос пер-СО-нас о пор пер-СО-на"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Где аренда спортинвентаря?",
+      "en": "Where can I rent sports equipment?",
+      "enPronunciation": "уЭар кэн ай рэнт спортс и-КУИП-мент",
+      "es": "¿Dónde puedo alquilar equipo deportivo?",
+      "esPronunciation": "ДОН-де ПУЭ-до аль-ки-ЛАР э-КИ-по де-пор-ТИ-во"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Можно взять это напрокат?",
+      "en": "Can I rent this?",
+      "enPronunciation": "кэн ай рэнт зис",
+      "es": "¿Puedo alquilar esto?",
+      "esPronunciation": "ПУЭ-до аль-ки-ЛАР ЭС-то"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Велосипед напрокат есть?",
+      "en": "Can I rent a bicycle?",
+      "enPronunciation": "кэн ай рэнт э БАЙ-си-кэл",
+      "es": "¿Puedo alquilar una bicicleta?",
+      "esPronunciation": "ПУЭ-до аль-ки-ЛАР У-на би-си-КЛЕ-та"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Маска и трубка напрокат есть?",
+      "en": "Can I rent a mask and snorkel?",
+      "enPronunciation": "кэн ай рэнт э маск энд СНОР-кэл",
+      "es": "¿Puedo alquilar una máscara y un tubo de esnórquel?",
+      "esPronunciation": "ПУЭ-до аль-ки-ЛАР У-на МАС-ка-ра и ун ТУ-бо де эс-НОР-кель"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Ласты напрокат есть?",
+      "en": "Can I rent fins?",
+      "enPronunciation": "кэн ай рэнт финз",
+      "es": "¿Puedo alquilar aletas?",
+      "esPronunciation": "ПУЭ-до аль-ки-ЛАР а-ЛЕ-тас"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Каяк напрокат есть?",
+      "en": "Can I rent a kayak?",
+      "enPronunciation": "кэн ай рэнт э КАЙ-ак",
+      "es": "¿Puedo alquilar un kayak?",
+      "esPronunciation": "ПУЭ-до аль-ки-ЛАР ун ка-ЙАК"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Сапборд (paddleboard) напрокат есть?",
+      "en": "Can I rent a paddleboard?",
+      "enPronunciation": "кэн ай рэнт э ПЭ-дэл-борд",
+      "es": "¿Puedo alquilar una tabla de paddle surf?",
+      "esPronunciation": "ПУЭ-до аль-ки-ЛАР У-на ТА-бла де ПА-дэл сурф"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Ракетки и мяч напрокат есть?",
+      "en": "Can I rent rackets and a ball?",
+      "enPronunciation": "кэн ай рэнт РЭ-китс энд э бол",
+      "es": "¿Puedo alquilar raquetas y una pelota?",
+      "esPronunciation": "ПУЭ-до аль-ки-ЛАР ра-КЕ-тас и У-на пе-ЛО-та"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Сколько стоит аренда на час?",
+      "en": "How much is the rental per hour?",
+      "enPronunciation": "хау мач из зэ РЭН-тэл пёр АУ-эр",
+      "es": "¿Cuánto cuesta el alquiler por hora?",
+      "esPronunciation": "КУАН-то КУЭС-та эль аль-ки-ЛЕР пор О-ра"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "На сколько часов можно взять?",
+      "en": "For how many hours can I rent it?",
+      "enPronunciation": "фор хау МЭ-ни АУ-эрз кэн ай рэнт ит",
+      "es": "¿Por cuántas horas puedo alquilarlo?",
+      "esPronunciation": "пор КУАН-тас О-рас ПУЭ-до аль-ки-ЛАР-ло"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Я хочу взять на два часа.",
+      "en": "I would like to rent it for two hours.",
+      "enPronunciation": "ай ууд лайк ту рэнт ит фор ту АУ-эрз",
+      "es": "Quiero alquilarlo por dos horas.",
+      "esPronunciation": "КЬЕ-ро аль-ки-ЛАР-ло пор дос О-рас"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Нужен ли залог?",
+      "en": "Is a deposit required?",
+      "enPronunciation": "из э ди-ПО-зит ри-КУАЙ-эрд",
+      "es": "¿Se necesita un depósito?",
+      "esPronunciation": "се не-се-СИ-та ун де-ПО-си-то"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Сколько залог?",
+      "en": "How much is the deposit?",
+      "enPronunciation": "хау мач из зэ ди-ПО-зит",
+      "es": "¿Cuánto es el depósito?",
+      "esPronunciation": "КУАН-то эс эль де-ПО-си-то"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Залог вернут наличными или на карту?",
+      "en": "Will the deposit be returned in cash or to my card?",
+      "enPronunciation": "уил зэ ди-ПО-зит би ри-ТЁРНД ин кэш ор ту май кард",
+      "es": "¿El depósito se devuelve en efectivo o a la tarjeta?",
+      "esPronunciation": "эль де-ПО-си-то се де-БУЭЛЬ-ве эн э-фек-ТИ-во о а ла тар-ХЕ-та"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Во сколько нужно вернуть?",
+      "en": "What time must I return it?",
+      "enPronunciation": "уот тайм маст ай ри-ТЁРН ит",
+      "es": "¿A qué hora hay que devolverlo?",
+      "esPronunciation": "а ке О-ра ай ке де-воль-ВЕР-ло"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Я возвращаю, вот инвентарь.",
+      "en": "I'm returning it, here is the equipment.",
+      "enPronunciation": "айм ри-ТЁР-нинг ит, хиар из зи и-КУИП-мент",
+      "es": "Lo devuelvo, aquí está el equipo.",
+      "esPronunciation": "ло де-БУЭЛЬ-во, а-КИ эс-ТА эль э-КИ-по"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Верните залог, пожалуйста.",
+      "en": "Please return my deposit.",
+      "enPronunciation": "плиз ри-ТЁРН май ди-ПО-зит",
+      "es": "Devuélvame el depósito, por favor.",
+      "esPronunciation": "де-БУЭЛЬ-ва-ме эль де-ПО-си-то, пор фа-ВОР"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Это сломано, дайте другой, пожалуйста.",
+      "en": "This is broken, please give me another one.",
+      "enPronunciation": "зис из БРОУ-кэн, плиз гив ми э-НА-зэр уан",
+      "es": "Esto está roto, déme otro, por favor.",
+      "esPronunciation": "ЭС-то эс-ТА РО-то, ДЕ-ме О-тро, пор фа-ВОР"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Ласты жмут, есть размер больше?",
+      "en": "The fins are tight, do you have a bigger size?",
+      "enPronunciation": "зэ финз ар тайт, ду ю хэв э БИ-гэр сайз",
+      "es": "Las aletas me aprietan, ¿tiene una talla más grande?",
+      "esPronunciation": "лас а-ЛЕ-тас ме а-ПРЬЕ-тан, ТЬЕ-не У-на ТА-лья мас ГРАН-де"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Нужен ли спасательный жилет?",
+      "en": "Do I need a life jacket?",
+      "enPronunciation": "ду ай нид э лайф ДЖЭ-кит",
+      "es": "¿Necesito chaleco salvavidas?",
+      "esPronunciation": "не-се-СИ-то ча-ЛЕ-ко саль-ва-ВИ-дас"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Это безопасно для моей дочери?",
+      "en": "Is it safe for my daughter?",
+      "enPronunciation": "из ит сэйф фор май ДО-тэр",
+      "es": "¿Es seguro para mi hija?",
+      "esPronunciation": "эс се-ГУ-ро ПА-ра ми И-ха"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Можно с инструктором?",
+      "en": "Can I go with an instructor?",
+      "enPronunciation": "кэн ай гоу уиз эн ин-СТРАК-тэр",
+      "es": "¿Puedo ir con un instructor?",
+      "esPronunciation": "ПУЭ-до ир кон ун инс-труК-ТОР"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Где кататься на велосипеде?",
+      "en": "Where can I ride a bicycle?",
+      "enPronunciation": "уЭар кэн ай райд э БАЙ-си-кэл",
+      "es": "¿Dónde puedo andar en bicicleta?",
+      "esPronunciation": "ДОН-де ПУЭ-до ан-ДАР эн би-си-КЛЕ-та"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Шлем включён?",
+      "en": "Is a helmet included?",
+      "enPronunciation": "из э ХЭЛ-мит ин-КЛУ-дид",
+      "es": "¿El casco está incluido?",
+      "esPronunciation": "эль КАС-ко эс-ТА ин-клу-И-до"
+    },
+    {
+      "category": "sport",
+      "categoryName": "Аренда спортинвентаря",
+      "ru": "Я никогда не пробовала, научите, пожалуйста.",
+      "en": "I've never tried it, please teach me.",
+      "enPronunciation": "айв НЭ-вэр трайд ит, плиз тич ми",
+      "es": "Nunca lo he probado, enséñeme, por favor.",
+      "esPronunciation": "НУН-ка ло э про-БА-до, эн-СЕ-нье-ме, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Отвезите меня по этому адресу, пожалуйста.",
+      "en": "Take me to this address, please.",
+      "enPronunciation": "тэйк ми ту зис э-ДРЭС, плиз",
+      "es": "Lléveme a esta dirección, por favor.",
+      "esPronunciation": "ЛЬЕ-ве-ме а ЭС-та ди-рек-СЬОН, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Сколько стоит поездка до порта?",
+      "en": "How much is the ride to the port?",
+      "enPronunciation": "хау мач из зэ райд ту зэ порт",
+      "es": "¿Cuánto cuesta el viaje al puerto?",
+      "esPronunciation": "КУАН-то КУЭС-та эль БЬЯ-хе аль ПУЭР-то"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Сколько стоит поездка до аэропорта?",
+      "en": "How much is the ride to the airport?",
+      "enPronunciation": "хау мач из зэ райд ту зи ЭАР-порт",
+      "es": "¿Cuánto cuesta el viaje al aeropuerto?",
+      "esPronunciation": "КУАН-то КУЭС-та эль БЬЯ-хе аль а-э-ро-ПУЭР-то"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Сколько стоит поездка до центра города?",
+      "en": "How much is the ride to the city center?",
+      "enPronunciation": "хау мач из зэ райд ту зэ СИ-ти СЭН-тэр",
+      "es": "¿Cuánto cuesta el viaje al centro?",
+      "esPronunciation": "КУАН-то КУЭС-та эль БЬЯ-хе аль СЕН-тро"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Давайте договоримся о цене до поездки.",
+      "en": "Let's agree on the price before we go.",
+      "enPronunciation": "летс э-ГРИ он зэ прайс би-ФОР уи гоу",
+      "es": "Acordemos el precio antes de salir.",
+      "esPronunciation": "а-кор-ДЕ-мос эль ПРЕ-сьо АН-тес де са-ЛИР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Это слишком дорого.",
+      "en": "That's too expensive.",
+      "enPronunciation": "зэтс ту икс-ПЭН-сив",
+      "es": "Es demasiado caro.",
+      "esPronunciation": "эс де-ма-СЬЯ-до КА-ро"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Можете дешевле?",
+      "en": "Can you do it cheaper?",
+      "enPronunciation": "кэн ю ду ит ЧИ-пэр",
+      "es": "¿Puede hacerlo más barato?",
+      "esPronunciation": "ПУЭ-де а-СЕР-ло мас ба-РА-то"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Включите счётчик, пожалуйста.",
+      "en": "Please turn on the meter.",
+      "enPronunciation": "плиз тёрн он зэ МИ-тэр",
+      "es": "Ponga el taxímetro, por favor.",
+      "esPronunciation": "ПОН-га эль так-СИ-ме-тро, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Почему счётчик не включён?",
+      "en": "Why is the meter not on?",
+      "enPronunciation": "уай из зэ МИ-тэр нот он",
+      "es": "¿Por qué no está puesto el taxímetro?",
+      "esPronunciation": "пор ке но эс-ТА ПУЭС-то эль так-СИ-ме-тро"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Я плачу только по счётчику.",
+      "en": "I will only pay by the meter.",
+      "enPronunciation": "ай уил ОУН-ли пэй бай зэ МИ-тэр",
+      "es": "Solo pago según el taxímetro.",
+      "esPronunciation": "СО-ло ПА-го се-ГУН эль так-СИ-ме-тро"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Можно оплатить картой?",
+      "en": "Can I pay by card?",
+      "enPronunciation": "кэн ай пэй бай кард",
+      "es": "¿Puedo pagar con tarjeta?",
+      "esPronunciation": "ПУЭ-до па-ГАР кон тар-ХЕ-та"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Вы принимаете наличные доллары?",
+      "en": "Do you accept cash in dollars?",
+      "enPronunciation": "ду ю эк-СЭПТ кэш ин ДО-лэрз",
+      "es": "¿Acepta efectivo en dólares?",
+      "esPronunciation": "а-СЕП-та э-фек-ТИ-во эн ДО-ла-рес"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "У меня только крупные купюры.",
+      "en": "I only have large bills.",
+      "enPronunciation": "ай ОУН-ли хэв лардж билз",
+      "es": "Solo tengo billetes grandes.",
+      "esPronunciation": "СО-ло ТЕН-го би-ЛЬЕ-тес ГРАН-дес"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Дайте сдачу, пожалуйста.",
+      "en": "Please give me the change.",
+      "enPronunciation": "плиз гив ми зэ чейндж",
+      "es": "Déme el cambio, por favor.",
+      "esPronunciation": "ДЕ-ме эль КАМ-бьо, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Оставьте сдачу себе.",
+      "en": "Keep the change.",
+      "enPronunciation": "кип зэ чейндж",
+      "es": "Quédese con el cambio.",
+      "esPronunciation": "КЕ-де-се кон эль КАМ-бьо"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Чек, пожалуйста.",
+      "en": "A receipt, please.",
+      "enPronunciation": "э ри-СИТ, плиз",
+      "es": "Un recibo, por favor.",
+      "esPronunciation": "ун ре-СИ-бо, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Помогите с багажом, пожалуйста.",
+      "en": "Please help me with the luggage.",
+      "enPronunciation": "плиз хэлп ми уиз зэ ЛА-гидж",
+      "es": "Ayúdeme con el equipaje, por favor.",
+      "esPronunciation": "а-Ю-де-ме кон эль э-ки-ПА-хе, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Положите чемодан в багажник, пожалуйста.",
+      "en": "Please put the suitcase in the trunk.",
+      "enPronunciation": "плиз пут зэ СУТ-кейс ин зэ транк",
+      "es": "Ponga la maleta en el maletero, por favor.",
+      "esPronunciation": "ПОН-га ла ма-ЛЕ-та эн эль ма-ле-ТЕ-ро, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Осторожно, там хрупкие вещи.",
+      "en": "Careful, there are fragile things inside.",
+      "enPronunciation": "КЭАР-фул, зэар ар ФРЭ-джайл сингз ин-САЙД",
+      "es": "Cuidado, hay cosas frágiles dentro.",
+      "esPronunciation": "куй-ДА-до, ай КО-сас ФРА-хи-лес ДЕН-тро"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Остановитесь здесь, пожалуйста.",
+      "en": "Stop here, please.",
+      "enPronunciation": "стоп хиар, плиз",
+      "es": "Pare aquí, por favor.",
+      "esPronunciation": "ПА-ре а-КИ, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Подождите меня здесь, я вернусь через десять минут.",
+      "en": "Wait for me here, I'll be back in ten minutes.",
+      "enPronunciation": "уэйт фор ми хиар, айл би бэк ин тен МИ-нитс",
+      "es": "Espéreme aquí, vuelvo en diez minutos.",
+      "esPronunciation": "эс-ПЕ-ре-ме а-КИ, БУЭЛЬ-во эн дьес ми-НУ-тос"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Не ждите, спасибо.",
+      "en": "Don't wait, thank you.",
+      "enPronunciation": "доунт уэйт, сэнк ю",
+      "es": "No espere, gracias.",
+      "esPronunciation": "но эс-ПЕ-ре, ГРА-сьяс"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Поезжайте медленнее, пожалуйста.",
+      "en": "Please drive more slowly.",
+      "enPronunciation": "плиз драйв мор СЛОУ-ли",
+      "es": "Conduzca más despacio, por favor.",
+      "esPronunciation": "кон-ДУС-ка мас дес-ПА-сьо, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Я спешу, пожалуйста, побыстрее.",
+      "en": "I'm in a hurry, please go faster.",
+      "enPronunciation": "айм ин э ХЁ-ри, плиз гоу ФАС-тэр",
+      "es": "Tengo prisa, vaya más rápido, por favor.",
+      "esPronunciation": "ТЕН-го ПРИ-са, ВА-ья мас РА-пи-до, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Мы едем правильно?",
+      "en": "Are we going the right way?",
+      "enPronunciation": "ар уи ГОУ-инг зэ райт уэй",
+      "es": "¿Vamos por el camino correcto?",
+      "esPronunciation": "ВА-мос пор эль ка-МИ-но ко-РЕК-то"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Сколько ещё ехать?",
+      "en": "How much longer is the ride?",
+      "enPronunciation": "хау мач ЛОН-гэр из зэ райд",
+      "es": "¿Cuánto falta para llegar?",
+      "esPronunciation": "КУАН-то ФАЛЬ-та ПА-ра лье-ГАР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Отвезите меня в порт, к круизному кораблю.",
+      "en": "Take me to the port, to the cruise ship.",
+      "enPronunciation": "тэйк ми ту зэ порт, ту зэ круз шип",
+      "es": "Lléveme al puerto, al barco de crucero.",
+      "esPronunciation": "ЛЬЕ-ве-ме аль ПУЭР-то, аль БАР-ко де кру-СЕ-ро"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Где стоянка такси?",
+      "en": "Where is the taxi stand?",
+      "enPronunciation": "уЭар из зэ ТЭ-кси стэнд",
+      "es": "¿Dónde está la parada de taxis?",
+      "esPronunciation": "ДОН-де эс-ТА ла па-РА-да де ТАК-сис"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Мне нужно такси для двоих с багажом.",
+      "en": "I need a taxi for two people with luggage.",
+      "enPronunciation": "ай нид э ТЭ-кси фор ту ПИ-пэл уиз ЛА-гидж",
+      "es": "Necesito un taxi para dos personas con equipaje.",
+      "esPronunciation": "не-се-СИ-то ун ТАК-си ПА-ра дос пер-СО-нас кон э-ки-ПА-хе"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Включите кондиционер, пожалуйста.",
+      "en": "Please turn on the air conditioning.",
+      "enPronunciation": "плиз тёрн он зи эар кэн-ДИ-шэ-нинг",
+      "es": "Ponga el aire acondicionado, por favor.",
+      "esPronunciation": "ПОН-га эль АЙ-ре а-кон-ди-сьо-НА-до, пор фа-ВОР"
+    },
+    {
+      "category": "taxi",
+      "categoryName": "Такси и транспорт",
+      "ru": "Я забыла вещи в такси.",
+      "en": "I left my things in the taxi.",
+      "enPronunciation": "ай лефт май сингз ин зэ ТЭ-кси",
+      "es": "Olvidé mis cosas en el taxi.",
+      "esPronunciation": "оль-ви-ДЕ мис КО-сас эн эль ТАК-си"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Где регистрация на мой рейс?",
+      "en": "Where is check-in for my flight?",
+      "enPronunciation": "уЭар из чек-ин фор май флайт",
+      "es": "¿Dónde está el registro de mi vuelo?",
+      "esPronunciation": "ДОН-де эс-ТА эль ре-ГИС-тро де ми БУЭ-ло"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Вот мой паспорт и билет.",
+      "en": "Here is my passport and ticket.",
+      "enPronunciation": "хиар из май ПАС-порт энд ТИ-кит",
+      "es": "Aquí están mi pasaporte y mi billete.",
+      "esPronunciation": "а-КИ эс-ТАН ми па-са-ПОР-те и ми би-ЛЬЕ-те"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "У меня один чемодан и ручная кладь.",
+      "en": "I have one suitcase and hand luggage.",
+      "enPronunciation": "ай хэв уан СУТ-кейс энд хэнд ЛА-гидж",
+      "es": "Tengo una maleta y equipaje de mano.",
+      "esPronunciation": "ТЕН-го У-на ма-ЛЕ-та и э-ки-ПА-хе де МА-но"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Место у окна, пожалуйста.",
+      "en": "A window seat, please.",
+      "enPronunciation": "э УИН-доу сит, плиз",
+      "es": "Un asiento junto a la ventana, por favor.",
+      "esPronunciation": "ун а-СЬЕН-то ХУН-то а ла вен-ТА-на, пор фа-ВОР"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Место у прохода, пожалуйста.",
+      "en": "An aisle seat, please.",
+      "enPronunciation": "эн айл сит, плиз",
+      "es": "Un asiento de pasillo, por favor.",
+      "esPronunciation": "ун а-СЬЕН-то де па-СИ-льо, пор фа-ВОР"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Мы летим вместе, дайте места рядом.",
+      "en": "We are travelling together, seats together please.",
+      "enPronunciation": "уи ар ТРЭ-вэ-линг ту-ГЭ-зэр, ситс ту-ГЭ-зэр плиз",
+      "es": "Viajamos juntas, asientos juntos, por favor.",
+      "esPronunciation": "бья-ХА-мос ХУН-тас, а-СЬЕН-тос ХУН-тос, пор фа-ВОР"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Сколько весит мой чемодан?",
+      "en": "How much does my suitcase weigh?",
+      "enPronunciation": "хау мач даз май СУТ-кейс уэй",
+      "es": "¿Cuánto pesa mi maleta?",
+      "esPronunciation": "КУАН-то ПЕ-са ми ма-ЛЕ-та"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Сколько доплатить за багаж?",
+      "en": "How much extra for the luggage?",
+      "enPronunciation": "хау мач ЭКС-тра фор зэ ЛА-гидж",
+      "es": "¿Cuánto cuesta el equipaje extra?",
+      "esPronunciation": "КУАН-то КУЭС-та эль э-ки-ПА-хе ЭКС-тра"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Где контроль безопасности?",
+      "en": "Where is security control?",
+      "enPronunciation": "уЭар из си-КЬЮ-ри-ти кэн-ТРОУЛ",
+      "es": "¿Dónde está el control de seguridad?",
+      "esPronunciation": "ДОН-де эс-ТА эль кон-ТРОЛЬ де се-гу-ри-ДАД"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Где паспортный контроль?",
+      "en": "Where is passport control?",
+      "enPronunciation": "уЭар из ПАС-порт кэн-ТРОУЛ",
+      "es": "¿Dónde está el control de pasaportes?",
+      "esPronunciation": "ДОН-де эс-ТА эль кон-ТРОЛЬ де па-са-ПОР-тес"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Я турист, еду в круиз.",
+      "en": "I'm a tourist, I'm going on a cruise.",
+      "enPronunciation": "айм э ТУ-рист, айм ГОУ-инг он э круз",
+      "es": "Soy turista, voy de crucero.",
+      "esPronunciation": "сой ту-РИС-та, вой де кру-СЕ-ро"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "У меня есть обратный билет.",
+      "en": "I have a return ticket.",
+      "enPronunciation": "ай хэв э ри-ТЁРН ТИ-кит",
+      "es": "Tengo billete de vuelta.",
+      "esPronunciation": "ТЕН-го би-ЛЬЕ-те де БУЭЛЬ-та"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Мы пробудем здесь несколько дней.",
+      "en": "We will stay here for a few days.",
+      "enPronunciation": "уи уил стэй хиар фор э фью дэйз",
+      "es": "Nos quedaremos aquí unos días.",
+      "esPronunciation": "нос ке-да-РЕ-мос а-КИ У-нос ДИ-ас"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Где выход на посадку? Вот номер.",
+      "en": "Where is the boarding gate? Here is the number.",
+      "enPronunciation": "уЭар из зэ БОР-динг гейт? хиар из зэ НАМ-бэр",
+      "es": "¿Dónde está la puerta de embarque? Aquí está el número.",
+      "esPronunciation": "ДОН-де эс-ТА ла ПУЭР-та де эм-БАР-ке? а-КИ эс-ТА эль НУ-ме-ро"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Посадка уже началась?",
+      "en": "Has boarding started?",
+      "enPronunciation": "хэз БОР-динг СТАР-тид",
+      "es": "¿Ya ha empezado el embarque?",
+      "esPronunciation": "ья а эм-пе-СА-до эль эм-БАР-ке"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Вот мой посадочный талон.",
+      "en": "Here is my boarding pass.",
+      "enPronunciation": "хиар из май БОР-динг пас",
+      "es": "Aquí está mi tarjeta de embarque.",
+      "esPronunciation": "а-КИ эс-ТА ми тар-ХЕ-та де эм-БАР-ке"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Рейс задерживается? На сколько?",
+      "en": "Is the flight delayed? For how long?",
+      "enPronunciation": "из зэ флайт ди-ЛЭЙД? фор хау лонг",
+      "es": "¿El vuelo está retrasado? ¿Cuánto tiempo?",
+      "esPronunciation": "эль БУЭ-ло эс-ТА ре-тра-СА-до? КУАН-то ТЬЕМ-по"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Рейс отменён. Что мне делать?",
+      "en": "The flight is cancelled. What should I do?",
+      "enPronunciation": "зэ флайт из КЭН-сэлд. уот шуд ай ду",
+      "es": "El vuelo está cancelado. ¿Qué debo hacer?",
+      "esPronunciation": "эль БУЭ-ло эс-ТА кан-се-ЛА-до. ке ДЕ-бо а-СЕР"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "У меня пересадка. Я успею?",
+      "en": "I have a connecting flight. Will I make it?",
+      "enPronunciation": "ай хэв э кэ-НЭК-тинг флайт. уил ай мэйк ит",
+      "es": "Tengo un vuelo de conexión. ¿Llegaré a tiempo?",
+      "esPronunciation": "ТЕН-го ун БУЭ-ло де ко-нек-СЬОН. лье-га-РЕ а ТЬЕМ-по"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Где пересадка на рейс до Хельсинки?",
+      "en": "Where do I transfer for the flight to Helsinki?",
+      "enPronunciation": "уЭар ду ай трэнс-ФЁР фор зэ флайт ту ХЭЛ-син-ки",
+      "es": "¿Dónde hago la conexión para el vuelo a Helsinki?",
+      "esPronunciation": "ДОН-де А-го ла ко-нек-СЬОН ПА-ра эль БУЭ-ло а ХЭЛЬ-син-ки"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Я опаздываю на пересадку, помогите, пожалуйста.",
+      "en": "I'm late for my connection, please help me.",
+      "enPronunciation": "айм лэйт фор май кэ-НЭК-шэн, плиз хэлп ми",
+      "es": "Llego tarde a mi conexión, ayúdeme, por favor.",
+      "esPronunciation": "ЛЬЕ-го ТАР-де а ми ко-нек-СЬОН, а-Ю-де-ме, пор фа-ВОР"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Можно пройти без очереди? У меня пересадка.",
+      "en": "Can I go first? I have a connection.",
+      "enPronunciation": "кэн ай гоу фёрст? ай хэв э кэ-НЭК-шэн",
+      "es": "¿Puedo pasar primero? Tengo una conexión.",
+      "esPronunciation": "ПУЭ-до па-САР при-МЕ-ро? ТЕН-го У-на ко-нек-СЬОН"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Мой багаж не прилетел.",
+      "en": "My luggage didn't arrive.",
+      "enPronunciation": "май ЛА-гидж ДИД-нт э-РАЙВ",
+      "es": "Mi equipaje no ha llegado.",
+      "esPronunciation": "ми э-ки-ПА-хе но а лье-ГА-до"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Где стойка потерянного багажа?",
+      "en": "Where is the lost luggage desk?",
+      "enPronunciation": "уЭар из зэ лост ЛА-гидж дэск",
+      "es": "¿Dónde está el mostrador de equipaje perdido?",
+      "esPronunciation": "ДОН-де эс-ТА эль мос-тра-ДОР де э-ки-ПА-хе пер-ДИ-до"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Мой чемодан повреждён.",
+      "en": "My suitcase is damaged.",
+      "enPronunciation": "май СУТ-кейс из ДЭ-миджд",
+      "es": "Mi maleta está dañada.",
+      "esPronunciation": "ми ма-ЛЕ-та эс-ТА да-НЬЯ-да"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Где получить багаж?",
+      "en": "Where do I collect my luggage?",
+      "enPronunciation": "уЭар ду ай кэ-ЛЭКТ май ЛА-гидж",
+      "es": "¿Dónde recojo mi equipaje?",
+      "esPronunciation": "ДОН-де ре-КО-хо ми э-ки-ПА-хе"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Где тележки для багажа?",
+      "en": "Where are the luggage carts?",
+      "enPronunciation": "уЭар ар зэ ЛА-гидж картс",
+      "es": "¿Dónde están los carros de equipaje?",
+      "esPronunciation": "ДОН-де эс-ТАН лос КА-ррос де э-ки-ПА-хе"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Где банкомат?",
+      "en": "Where is an ATM?",
+      "enPronunciation": "уЭар из эн эй-ти-ЭМ",
+      "es": "¿Dónde hay un cajero automático?",
+      "esPronunciation": "ДОН-де ай ун ка-ХЕ-ро ау-то-МА-ти-ко"
+    },
+    {
+      "category": "airport",
+      "categoryName": "Аэропорт",
+      "ru": "Где можно поесть и подождать?",
+      "en": "Where can I eat and wait?",
+      "enPronunciation": "уЭар кэн ай ит энд уэйт",
+      "es": "¿Dónde puedo comer y esperar?",
+      "esPronunciation": "ДОН-де ПУЭ-до ко-МЕР и эс-пе-РАР"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Сколько это стоит?",
+      "en": "How much is this?",
+      "enPronunciation": "хау мач из зис",
+      "es": "¿Cuánto cuesta esto?",
+      "esPronunciation": "КУАН-то КУЭС-та ЭС-то"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Это слишком дорого.",
+      "en": "That's too expensive.",
+      "enPronunciation": "зэтс ту икс-ПЭН-сив",
+      "es": "Es demasiado caro.",
+      "esPronunciation": "эс де-ма-СЬЯ-до КА-ро"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Есть скидка?",
+      "en": "Is there a discount?",
+      "enPronunciation": "из зэар э ДИС-каунт",
+      "es": "¿Hay descuento?",
+      "esPronunciation": "ай дес-КУЭН-то"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Сделайте скидку, пожалуйста.",
+      "en": "Please give me a discount.",
+      "enPronunciation": "плиз гив ми э ДИС-каунт",
+      "es": "Hágame un descuento, por favor.",
+      "esPronunciation": "А-га-ме ун дес-КУЭН-то, пор фа-ВОР"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Это окончательная цена?",
+      "en": "Is that your final price?",
+      "enPronunciation": "из зэт йор ФАЙ-нэл прайс",
+      "es": "¿Es el precio final?",
+      "esPronunciation": "эс эль ПРЕ-сьо фи-НАЛЬ"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Налог включён в цену?",
+      "en": "Is tax included in the price?",
+      "enPronunciation": "из тэкс ин-КЛУ-дид ин зэ прайс",
+      "es": "¿El impuesto está incluido en el precio?",
+      "esPronunciation": "эль им-ПУЭС-то эс-ТА ин-клу-И-до эн эль ПРЕ-сьо"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Есть размер больше?",
+      "en": "Do you have a bigger size?",
+      "enPronunciation": "ду ю хэв э БИ-гэр сайз",
+      "es": "¿Tiene una talla más grande?",
+      "esPronunciation": "ТЬЕ-не У-на ТА-лья мас ГРАН-де"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Есть размер меньше?",
+      "en": "Do you have a smaller size?",
+      "enPronunciation": "ду ю хэв э СМО-лэр сайз",
+      "es": "¿Tiene una talla más pequeña?",
+      "esPronunciation": "ТЬЕ-не У-на ТА-лья мас пе-КЕ-нья"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Какой это размер?",
+      "en": "What size is this?",
+      "enPronunciation": "уот сайз из зис",
+      "es": "¿Qué talla es esta?",
+      "esPronunciation": "ке ТА-лья эс ЭС-та"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Можно примерить?",
+      "en": "Can I try it on?",
+      "enPronunciation": "кэн ай трай ит он",
+      "es": "¿Puedo probármelo?",
+      "esPronunciation": "ПУЭ-до про-БАР-ме-ло"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Где примерочная?",
+      "en": "Where is the fitting room?",
+      "enPronunciation": "уЭар из зэ ФИ-тинг рум",
+      "es": "¿Dónde está el probador?",
+      "esPronunciation": "ДОН-де эс-ТА эль про-ба-ДОР"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Мне велико.",
+      "en": "It's too big for me.",
+      "enPronunciation": "итс ту биг фор ми",
+      "es": "Me queda grande.",
+      "esPronunciation": "ме КЕ-да ГРАН-де"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Мне мало.",
+      "en": "It's too small for me.",
+      "enPronunciation": "итс ту смол фор ми",
+      "es": "Me queda pequeño.",
+      "esPronunciation": "ме КЕ-да пе-КЕ-ньо"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Подходит идеально.",
+      "en": "It fits perfectly.",
+      "enPronunciation": "ит фитс ПЁР-фект-ли",
+      "es": "Me queda perfecto.",
+      "esPronunciation": "ме КЕ-да пер-ФЕК-то"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Есть другой цвет?",
+      "en": "Do you have another color?",
+      "enPronunciation": "ду ю хэв э-НА-зэр КА-лэр",
+      "es": "¿Tiene otro color?",
+      "esPronunciation": "ТЬЕ-не О-тро ко-ЛОР"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Я просто смотрю, спасибо.",
+      "en": "I'm just looking, thank you.",
+      "enPronunciation": "айм джаст ЛУ-кинг, сэнк ю",
+      "es": "Solo estoy mirando, gracias.",
+      "esPronunciation": "СО-ло эс-ТОЙ ми-РАН-до, ГРА-сьяс"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Я возьму это.",
+      "en": "I'll take this.",
+      "enPronunciation": "айл тэйк зис",
+      "es": "Me llevo esto.",
+      "esPronunciation": "ме ЛЬЕ-во ЭС-то"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Можно оплатить картой?",
+      "en": "Can I pay by card?",
+      "enPronunciation": "кэн ай пэй бай кард",
+      "es": "¿Puedo pagar con tarjeta?",
+      "esPronunciation": "ПУЭ-до па-ГАР кон тар-ХЕ-та"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Я плачу наличными.",
+      "en": "I'll pay in cash.",
+      "enPronunciation": "айл пэй ин кэш",
+      "es": "Pago en efectivo.",
+      "esPronunciation": "ПА-го эн э-фек-ТИ-во"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Карта не проходит. Попробуйте ещё раз, пожалуйста.",
+      "en": "The card doesn't work. Please try again.",
+      "enPronunciation": "зэ кард ДАЗ-нт уорк. плиз трай э-ГЕЙН",
+      "es": "La tarjeta no funciona. Inténtelo otra vez, por favor.",
+      "esPronunciation": "ла тар-ХЕ-та но фун-СЬО-на. ин-ТЕН-те-ло О-тра вес, пор фа-ВОР"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Чек, пожалуйста.",
+      "en": "A receipt, please.",
+      "enPronunciation": "э ри-СИТ, плиз",
+      "es": "Un recibo, por favor.",
+      "esPronunciation": "ун ре-СИ-бо, пор фа-ВОР"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Пакет нужен, пожалуйста.",
+      "en": "I need a bag, please.",
+      "enPronunciation": "ай нид э бэг, плиз",
+      "es": "Necesito una bolsa, por favor.",
+      "esPronunciation": "не-се-СИ-то У-на БОЛЬ-са, пор фа-ВОР"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Пакет не нужен, спасибо.",
+      "en": "No bag, thank you.",
+      "enPronunciation": "ноу бэг, сэнк ю",
+      "es": "Sin bolsa, gracias.",
+      "esPronunciation": "син БОЛЬ-са, ГРА-сьяс"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Можно вернуть товар?",
+      "en": "Can I return this item?",
+      "enPronunciation": "кэн ай ри-ТЁРН зис АЙ-тэм",
+      "es": "¿Puedo devolver este artículo?",
+      "esPronunciation": "ПУЭ-до де-воль-ВЕР ЭС-те ар-ТИ-ку-ло"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Я хочу вернуть это, вот чек.",
+      "en": "I want to return this, here is the receipt.",
+      "enPronunciation": "ай уонт ту ри-ТЁРН зис, хиар из зэ ри-СИТ",
+      "es": "Quiero devolver esto, aquí está el recibo.",
+      "esPronunciation": "КЬЕ-ро де-воль-ВЕР ЭС-то, а-КИ эс-ТА эль ре-СИ-бо"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Можно обменять на другой размер?",
+      "en": "Can I exchange it for another size?",
+      "enPronunciation": "кэн ай икс-ЧЕЙНДЖ ит фор э-НА-зэр сайз",
+      "es": "¿Puedo cambiarlo por otra talla?",
+      "esPronunciation": "ПУЭ-до кам-БЬЯР-ло пор О-тра ТА-лья"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Это подарок, заверните, пожалуйста.",
+      "en": "It's a gift, please wrap it.",
+      "enPronunciation": "итс э гифт, плиз рэп ит",
+      "es": "Es un regalo, envuélvalo, por favor.",
+      "esPronunciation": "эс ун ре-ГА-ло, эн-БУЭЛЬ-ва-ло, пор фа-ВОР"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Покажите местные сувениры, пожалуйста.",
+      "en": "Please show me local souvenirs.",
+      "enPronunciation": "плиз шоу ми ЛОУ-кэл су-вэ-НИАРЗ",
+      "es": "Muéstreme recuerdos locales, por favor.",
+      "esPronunciation": "МУЭС-тре-ме ре-КУЭР-дос ло-КА-лес, пор фа-ВОР"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Где касса?",
+      "en": "Where is the checkout?",
+      "enPronunciation": "уЭар из зэ ЧЕК-аут",
+      "es": "¿Dónde está la caja?",
+      "esPronunciation": "ДОН-де эс-ТА ла КА-ха"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "До скольки вы открыты?",
+      "en": "Until what time are you open?",
+      "enPronunciation": "ан-ТИЛ уот тайм ар ю ОУ-пэн",
+      "es": "¿Hasta qué hora están abiertos?",
+      "esPronunciation": "АС-та ке О-ра эс-ТАН а-БЬЕР-тос"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Разменяйте сто долларов, пожалуйста.",
+      "en": "Please change a hundred dollars.",
+      "enPronunciation": "плиз чейндж э ХАН-дрэд ДО-лэрз",
+      "es": "Cámbieme cien dólares, por favor.",
+      "esPronunciation": "КАМ-бье-ме сьен ДО-ла-рес, пор фа-ВОР"
+    },
+    {
+      "category": "shop",
+      "categoryName": "Магазины и деньги",
+      "ru": "Дайте сдачу мелкими купюрами, пожалуйста.",
+      "en": "Please give the change in small bills.",
+      "enPronunciation": "плиз гив зэ чейндж ин смол билз",
+      "es": "Déme el cambio en billetes pequeños, por favor.",
+      "esPronunciation": "ДЕ-ме эль КАМ-бьо эн би-ЛЬЕ-тес пе-КЕ-ньос, пор фа-ВОР"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Где пляж?",
+      "en": "Where is the beach?",
+      "enPronunciation": "уЭар из зэ бич",
+      "es": "¿Dónde está la playa?",
+      "esPronunciation": "ДОН-де эс-ТА ла ПЛА-ья"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Здесь можно купаться? Это безопасно?",
+      "en": "Can we swim here? Is it safe?",
+      "enPronunciation": "кэн уи суим хиар? из ит сэйф",
+      "es": "¿Se puede nadar aquí? ¿Es seguro?",
+      "esPronunciation": "се ПУЭ-де на-ДАР а-КИ? эс се-ГУ-ро"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Есть спасатель на пляже?",
+      "en": "Is there a lifeguard on the beach?",
+      "enPronunciation": "из зэар э ЛАЙФ-гард он зэ бич",
+      "es": "¿Hay socorrista en la playa?",
+      "esPronunciation": "ай со-ко-РРИС-та эн ла ПЛА-ья"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Сколько стоит лежак и зонтик?",
+      "en": "How much is a sun lounger and umbrella?",
+      "enPronunciation": "хау мач из э сан ЛАУН-джэр энд ам-БРЭ-ла",
+      "es": "¿Cuánto cuesta una hamaca y una sombrilla?",
+      "esPronunciation": "КУАН-то КУЭС-та У-на а-МА-ка и У-на сом-БРИ-лья"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Где можно переодеться?",
+      "en": "Where can I change clothes?",
+      "enPronunciation": "уЭар кэн ай чейндж клоуз",
+      "es": "¿Dónde puedo cambiarme?",
+      "esPronunciation": "ДОН-де ПУЭ-до кам-БЬЯР-ме"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Я не умею плавать.",
+      "en": "I can't swim.",
+      "enPronunciation": "ай кант суим",
+      "es": "No sé nadar.",
+      "esPronunciation": "но се на-ДАР"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Во сколько начинается экскурсия?",
+      "en": "What time does the excursion start?",
+      "enPronunciation": "уот тайм даз зи икс-КЁР-жэн старт",
+      "es": "¿A qué hora empieza la excursión?",
+      "esPronunciation": "а ке О-ра эм-ПЬЕ-са ла экс-кур-СЬОН"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Во сколько мы вернёмся?",
+      "en": "What time will we be back?",
+      "enPronunciation": "уот тайм уил уи би бэк",
+      "es": "¿A qué hora volvemos?",
+      "esPronunciation": "а ке О-ра воль-ВЕ-мос"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Мы вернёмся к кораблю вовремя?",
+      "en": "Will we be back to the ship on time?",
+      "enPronunciation": "уил уи би бэк ту зэ шип он тайм",
+      "es": "¿Volveremos al barco a tiempo?",
+      "esPronunciation": "воль-ве-РЕ-мос аль БАР-ко а ТЬЕМ-по"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Обед включён в экскурсию?",
+      "en": "Is lunch included in the excursion?",
+      "enPronunciation": "из ланч ин-КЛУ-дид ин зи икс-КЁР-жэн",
+      "es": "¿La comida está incluida en la excursión?",
+      "esPronunciation": "ла ко-МИ-да эс-ТА ин-клу-И-да эн ла экс-кур-СЬОН"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Где лодка обратно на корабль?",
+      "en": "Where is the boat back to the ship?",
+      "enPronunciation": "уЭар из зэ боут бэк ту зэ шип",
+      "es": "¿Dónde está el bote de vuelta al barco?",
+      "esPronunciation": "ДОН-де эс-ТА эль БО-те де БУЭЛЬ-та аль БАР-ко"
+    },
+    {
+      "category": "beach",
+      "categoryName": "Пляж и экскурсии",
+      "ru": "Маска для снорклинга напрокат есть?",
+      "en": "Can I rent a snorkel mask?",
+      "enPronunciation": "кэн ай рэнт э СНОР-кэл маск",
+      "es": "¿Puedo alquilar una máscara de esnórquel?",
+      "esPronunciation": "ПУЭ-до аль-ки-ЛАР У-на МАС-ка-ра де эс-НОР-кель"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "У меня болит голова.",
+      "en": "I have a headache.",
+      "enPronunciation": "ай хэв э ХЭД-эйк",
+      "es": "Me duele la cabeza.",
+      "esPronunciation": "ме ДУЭ-ле ла ка-БЕ-са"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "У меня болит живот.",
+      "en": "I have a stomach ache.",
+      "enPronunciation": "ай хэв э СТА-мак эйк",
+      "es": "Me duele el estómago.",
+      "esPronunciation": "ме ДУЭ-ле эль эс-ТО-ма-го"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "У меня болит зуб.",
+      "en": "I have a toothache.",
+      "enPronunciation": "ай хэв э ТУС-эйк",
+      "es": "Me duele una muela.",
+      "esPronunciation": "ме ДУЭ-ле У-на МУЭ-ла"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "Меня укачивает.",
+      "en": "I feel seasick.",
+      "enPronunciation": "ай фил СИ-сик",
+      "es": "Estoy mareada.",
+      "esPronunciation": "эс-ТОЙ ма-ре-А-да"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "Мне нужно лекарство от укачивания.",
+      "en": "I need medicine for seasickness.",
+      "enPronunciation": "ай нид МЭ-ди-син фор СИ-сик-нэс",
+      "es": "Necesito medicina para el mareo.",
+      "esPronunciation": "не-се-СИ-то ме-ди-СИ-на ПА-ра эль ма-РЕ-о"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "У меня температура.",
+      "en": "I have a fever.",
+      "enPronunciation": "ай хэв э ФИ-вэр",
+      "es": "Tengo fiebre.",
+      "esPronunciation": "ТЕН-го ФЬЕ-бре"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "Где аптека?",
+      "en": "Where is a pharmacy?",
+      "enPronunciation": "уЭар из э ФАР-ма-си",
+      "es": "¿Dónde hay una farmacia?",
+      "esPronunciation": "ДОН-де ай У-на фар-МА-сья"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "Дайте обезболивающее, пожалуйста.",
+      "en": "Painkillers, please.",
+      "enPronunciation": "ПЭЙН-ки-лэрз, плиз",
+      "es": "Analgésicos, por favor.",
+      "esPronunciation": "а-наль-ХЕ-си-кос, пор фа-ВОР"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "Дайте пластырь, пожалуйста.",
+      "en": "A band-aid, please.",
+      "enPronunciation": "э БЭНД-эйд, плиз",
+      "es": "Una tirita, por favor.",
+      "esPronunciation": "У-на ти-РИ-та, пор фа-ВОР"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "Крем от солнечных ожогов, пожалуйста.",
+      "en": "Sunburn cream, please.",
+      "enPronunciation": "САН-бёрн крим, плиз",
+      "es": "Crema para quemaduras de sol, por favor.",
+      "esPronunciation": "КРЕ-ма ПА-ра ке-ма-ДУ-рас де соль, пор фа-ВОР"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "Мне нужен врач.",
+      "en": "I need a doctor.",
+      "enPronunciation": "ай нид э ДОК-тэр",
+      "es": "Necesito un médico.",
+      "esPronunciation": "не-се-СИ-то ун МЕ-ди-ко"
+    },
+    {
+      "category": "health",
+      "categoryName": "Здоровье и аптека",
+      "ru": "У меня есть страховка.",
+      "en": "I have insurance.",
+      "enPronunciation": "ай хэв ин-ШУ-ранс",
+      "es": "Tengo seguro.",
+      "esPronunciation": "ТЕН-го се-ГУ-ро"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Один, два, три, четыре, пять.",
+      "en": "One, two, three, four, five.",
+      "enPronunciation": "уан, ту, сри, фор, файв",
+      "es": "Uno, dos, tres, cuatro, cinco.",
+      "esPronunciation": "У-но, дос, трес, КУА-тро, СИН-ко"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Шесть, семь, восемь, девять, десять.",
+      "en": "Six, seven, eight, nine, ten.",
+      "enPronunciation": "сикс, СЭ-вэн, эйт, найн, тен",
+      "es": "Seis, siete, ocho, nueve, diez.",
+      "esPronunciation": "сейс, СЬЕ-те, О-чо, НУЭ-ве, дьес"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Двадцать, тридцать, пятьдесят, сто.",
+      "en": "Twenty, thirty, fifty, one hundred.",
+      "enPronunciation": "ТУЭН-ти, СЁР-ти, ФИФ-ти, уан ХАН-дрэд",
+      "es": "Veinte, treinta, cincuenta, cien.",
+      "esPronunciation": "ВЕЙН-те, ТРЕЙН-та, син-КУЭН-та, сьен"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Сегодня / завтра / вчера.",
+      "en": "Today / tomorrow / yesterday.",
+      "enPronunciation": "ту-ДЭЙ / ту-МО-роу / ЙЕС-тэр-дэй",
+      "es": "Hoy / mañana / ayer.",
+      "esPronunciation": "ой / ма-НЬЯ-на / а-ЙЕР"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Сейчас / позже.",
+      "en": "Now / later.",
+      "enPronunciation": "нау / ЛЭЙ-тэр",
+      "es": "Ahora / más tarde.",
+      "esPronunciation": "а-О-ра / мас ТАР-де"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Утром / днём / вечером.",
+      "en": "In the morning / in the afternoon / in the evening.",
+      "enPronunciation": "ин зэ МОР-нинг / ин зи АФ-тэр-нун / ин зи ИВ-нинг",
+      "es": "Por la mañana / por la tarde / por la noche.",
+      "esPronunciation": "пор ла ма-НЬЯ-на / пор ла ТАР-де / пор ла НО-че"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Который час?",
+      "en": "What time is it?",
+      "enPronunciation": "уот тайм из ит",
+      "es": "¿Qué hora es?",
+      "esPronunciation": "ке О-ра эс"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Во сколько?",
+      "en": "At what time?",
+      "enPronunciation": "эт уот тайм",
+      "es": "¿A qué hora?",
+      "esPronunciation": "а ке О-ра"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Минута / час / день.",
+      "en": "Minute / hour / day.",
+      "enPronunciation": "МИ-нит / АУ-эр / дэй",
+      "es": "Minuto / hora / día.",
+      "esPronunciation": "ми-НУ-то / О-ра / ДИ-а"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Левый / правый / прямо.",
+      "en": "Left / right / straight ahead.",
+      "enPronunciation": "лефт / райт / стрэйт э-ХЭД",
+      "es": "Izquierda / derecha / todo recto.",
+      "esPronunciation": "ис-КЬЕР-да / де-РЕ-ча / ТО-до РЕК-то"
+    },
+    {
+      "category": "nums",
+      "categoryName": "Числа и время",
+      "ru": "Близко / далеко.",
+      "en": "Near / far.",
+      "enPronunciation": "ниар / фар",
+      "es": "Cerca / lejos.",
+      "esPronunciation": "СЕР-ка / ЛЕ-хос"
+    }
+  ]
+}

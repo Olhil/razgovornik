@@ -1802,8 +1802,8 @@
     <hr class="section-divider" />
 
     <div class="field">
-      <label>Резервная копия (JSON)</label>
-      <p class="help-text" style="margin-bottom:8px">Сохраните избранное, свои фразы и памятку в файл или восстановите их на другом телефоне — всё работает без интернета.</p>
+      <label>Резервная копия и импорт фраз (JSON)</label>
+      <p class="help-text" style="margin-bottom:8px">Сохраните копию в файл, восстановите её или загрузите файл со списком фраз и разделов (например, <code>razgovornik-kruiz</code>) — дубли пропустятся автоматически.</p>
       <div class="btn-row">
         <button class="btn-secondary" id="btn-export" type="button">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -2124,6 +2124,7 @@ var defaultState = {
   rate: 0.85,
   favorites: [],
   customPhrases: [],
+  customCats: [],
   customLangs: [],
   extraTranslations: {},
   trip: { ship: "", cabin: "", phone: "", hotel: "" }
@@ -2131,6 +2132,40 @@ var defaultState = {
 
 function normalizeLangCode(code) {
   return String(code || "").trim().toLowerCase().replace(/[^a-z-]/g, "").slice(0, 8);
+}
+
+function normalizeCatId(id) {
+  return String(id || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
+}
+
+function normalizePhraseText(text) {
+  return String(text || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?…]+$/, "");
+}
+
+function sanitizeCustomCats(arr) {
+  if (!Array.isArray(arr)) return [];
+  var seen = {};
+  CATS.forEach(function (c) { seen[c[0]] = true; });
+  var out = [];
+  for (var i = 0; i < arr.length; i++) {
+    var item = arr[i];
+    if (!item) continue;
+    var cid = Array.isArray(item) ? normalizeCatId(item[0]) : normalizeCatId(item.id);
+    var cname = Array.isArray(item) ? String(item[1] || "").trim() : String(item.name || "").trim();
+    if (!cid || !cname || seen[cid]) continue;
+    seen[cid] = true;
+    out.push({ id: cid, name: cname });
+  }
+  return out;
+}
+
+function getAllCats() {
+  var list = CATS.slice();
+  var extra = state && Array.isArray(state.customCats) ? state.customCats : [];
+  for (var i = 0; i < extra.length; i++) {
+    list.push([extra[i].id, extra[i].name]);
+  }
+  return list;
 }
 
 function loadState() {
@@ -2160,6 +2195,7 @@ function loadState() {
       rate: [0.65, 0.85, 1.05].indexOf(parsed.rate) !== -1 ? parsed.rate : 0.85,
       favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
       customPhrases: Array.isArray(parsed.customPhrases) ? parsed.customPhrases : [],
+      customCats: sanitizeCustomCats(parsed.customCats),
       customLangs: customLangs,
       extraTranslations: extraTranslations,
       trip: {
@@ -2290,7 +2326,8 @@ function hasTranslation(p, langCode) {
 function catName(id) {
   if (id === "fav") return "Избранное";
   if (id === "custom") return "Свои фразы";
-  for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === id) return CATS[i][1];
+  var allCats = getAllCats();
+  for (var i = 0; i < allCats.length; i++) if (allCats[i][0] === id) return allCats[i][1];
   return id;
 }
 
@@ -2394,9 +2431,9 @@ function buildChips() {
   if (customCount > 0) {
     html += '<button type="button" data-cat="custom" aria-pressed="' + (cat === "custom") + '">Свои <span class="cnt">' + customCount + '</span></button>';
   }
-  CATS.forEach(function (c) {
+  getAllCats().forEach(function (c) {
     var n = list.filter(function (p) { return p.c === c[0]; }).length;
-    html += '<button type="button" data-cat="' + c[0] + '" aria-pressed="' + (cat === c[0]) + '">' + esc(c[1]) + ' <span class="cnt">' + n + '</span></button>';
+    html += '<button type="button" data-cat="' + esc(c[0]) + '" aria-pressed="' + (cat === c[0]) + '">' + esc(c[1]) + ' <span class="cnt">' + n + '</span></button>';
   });
   chipsEl.innerHTML = html;
   chipsEl.querySelectorAll("button").forEach(function (b) {
@@ -2451,6 +2488,17 @@ function render() {
       listEl.innerHTML = '<div class="empty">Ничего не нашлось по запросу «' + esc(query) + '».<br>Попробуйте другое слово: такси, чек, размер, багаж.</div>';
     }
     return;
+  }
+
+  if (cat === "all") {
+    var order = {};
+    getAllCats().forEach(function (c, i) { order[c[0]] = i; });
+    shown = shown.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) {
+      var oa = Object.prototype.hasOwnProperty.call(order, a.p.c) ? order[a.p.c] : 9999;
+      var ob = Object.prototype.hasOwnProperty.call(order, b.p.c) ? order[b.p.c] : 9999;
+      if (oa !== ob) return oa - ob;
+      return a.i - b.i;
+    }).map(function (x) { return x.p; });
   }
 
   var html = "";
@@ -2734,15 +2782,20 @@ document.getElementById("trip-form").addEventListener("submit", function (e) {
 });
 
 /* Add / Edit Custom Phrase + Online Translation */
-(function initCatSelect() {
+function refreshCatSelect() {
   var sel = document.getElementById("new-cat");
-  CATS.forEach(function (c) {
+  if (!sel) return;
+  var prev = sel.value;
+  sel.innerHTML = "";
+  getAllCats().forEach(function (c) {
     var opt = document.createElement("option");
     opt.value = c[0];
     opt.textContent = c[1];
     sel.appendChild(opt);
   });
-})();
+  if (prev) sel.value = prev;
+}
+refreshCatSelect();
 
 function setTrStatus(msg, kind) {
   var el = document.getElementById("tr-status");
@@ -3544,6 +3597,90 @@ document.getElementById("btn-import").addEventListener("click", function () {
   document.getElementById("import-file").click();
 });
 
+function importExternalPhrasePack(phrasesArr, categoriesArr) {
+  var existingCats = {};
+  getAllCats().forEach(function (c) { existingCats[c[0]] = true; });
+  var addedCats = 0;
+
+  function ensureCat(rawId, rawName) {
+    var cid = normalizeCatId(rawId);
+    var cname = String(rawName || "").trim();
+    if (!cid) return "basic";
+    if (!existingCats[cid]) {
+      existingCats[cid] = true;
+      state.customCats.push({ id: cid, name: cname || cid });
+      addedCats++;
+    }
+    return cid;
+  }
+
+  if (Array.isArray(categoriesArr)) {
+    for (var ci = 0; ci < categoriesArr.length; ci++) {
+      var catObj = categoriesArr[ci];
+      if (!catObj) continue;
+      if (Array.isArray(catObj)) ensureCat(catObj[0], catObj[1]);
+      else ensureCat(catObj.id, catObj.name);
+    }
+  }
+
+  var existingKeys = {};
+  allPhrases().forEach(function (p) {
+    existingKeys[p.c + "|" + normalizePhraseText(p.r)] = true;
+  });
+
+  var addedPhrases = 0;
+  var skippedDups = 0;
+  var nowTs = Date.now();
+
+  for (var i = 0; i < phrasesArr.length; i++) {
+    var item = phrasesArr[i];
+    if (!item || typeof item !== "object") continue;
+    var ru = String(item.ru != null ? item.ru : (item.r != null ? item.r : "")).trim();
+    var en = String(item.en != null ? item.en : (item.e != null ? item.e : "")).trim();
+    var et = String(item.enPronunciation != null ? item.enPronunciation : (item.et != null ? item.et : "")).trim();
+    var es = String(item.es != null ? item.es : (item.s != null ? item.s : "")).trim();
+    var st = String(item.esPronunciation != null ? item.esPronunciation : (item.st != null ? item.st : "")).trim();
+    if (!ru) continue;
+
+    var rawCat = item.category != null ? item.category : (item.c != null ? item.c : "basic");
+    var cid = ensureCat(rawCat, item.categoryName || "");
+    var key = cid + "|" + normalizePhraseText(ru);
+    if (existingKeys[key]) {
+      skippedDups++;
+      continue;
+    }
+    existingKeys[key] = true;
+
+    var newId = "c" + nowTs + "_" + i + "_" + Math.random().toString(36).slice(2, 6);
+    state.customPhrases.push({
+      id: newId,
+      c: cid,
+      r: ru,
+      e: en || ru,
+      et: et,
+      s: es || en || ru,
+      st: st
+    });
+
+    if (item.translations && typeof item.translations === "object" && !Array.isArray(item.translations)) {
+      Object.keys(item.translations).forEach(function (lc) {
+        var code = normalizeLangCode(lc);
+        var val = item.translations[lc];
+        if (!code || code === "en" || code === "es" || !val) return;
+        var tText = typeof val === "string" ? val.trim() : String(val.t || val.text || "").trim();
+        var tPron = typeof val === "object" ? String(val.tr || val.pron || val.pronunciation || "").trim() : "";
+        if (!tText) return;
+        if (!state.extraTranslations[code]) state.extraTranslations[code] = {};
+        state.extraTranslations[code][newId] = { t: tText, tr: tPron };
+      });
+    }
+
+    addedPhrases++;
+  }
+
+  return { addedPhrases: addedPhrases, addedCats: addedCats, skippedDups: skippedDups };
+}
+
 document.getElementById("import-file").addEventListener("change", function (e) {
   var file = e.target.files && e.target.files[0];
   e.target.value = "";
@@ -3552,30 +3689,71 @@ document.getElementById("import-file").addEventListener("change", function (e) {
   reader.onload = function () {
     try {
       var parsed = JSON.parse(String(reader.result));
-      var d = parsed && parsed.data ? parsed.data : parsed;
-      if (!d || typeof d !== "object") throw new Error("bad");
-      if (Array.isArray(d.customLangs)) {
-        state.customLangs = d.customLangs.filter(function (l) {
-          return l && typeof l.code === "string" && l.code !== "en" && l.code !== "es" && l.name;
-        });
+      var toastMsg = "";
+
+      if (Array.isArray(parsed)) {
+        var resArr = importExternalPhrasePack(parsed, null);
+        if (!resArr.addedPhrases && !resArr.skippedDups) {
+          throw new Error("empty");
+        }
+        toastMsg = resArr.addedPhrases
+          ? ("Добавлено фраз: " + resArr.addedPhrases + (resArr.addedCats ? " · разделов: " + resArr.addedCats : "") + (resArr.skippedDups ? " (дубли: " + resArr.skippedDups + ")" : ""))
+          : ("Все фразы из файла уже есть (" + resArr.skippedDups + ")");
+      } else {
+        var d = parsed && parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
+        if (!d || typeof d !== "object") throw new Error("bad");
+
+        if (Array.isArray(parsed && parsed.phrases)) {
+          var resPack = importExternalPhrasePack(parsed.phrases, parsed.categories);
+          if (resPack.addedPhrases || resPack.addedCats) {
+            toastMsg = "Добавлено фраз: " + resPack.addedPhrases
+              + (resPack.addedCats ? " · разделов: " + resPack.addedCats : "")
+              + (resPack.skippedDups ? " (пропущено дублей: " + resPack.skippedDups + ")" : "");
+          } else if (resPack.skippedDups) {
+            toastMsg = "Все фразы из файла уже есть (" + resPack.skippedDups + ")";
+          }
+        }
+
+        var isBackup = Array.isArray(d.customPhrases) || Array.isArray(d.customLangs)
+          || Array.isArray(d.customCats) || Array.isArray(d.favorites)
+          || (d.extraTranslations && typeof d.extraTranslations === "object")
+          || (d.trip && typeof d.trip === "object");
+
+        if (isBackup) {
+          if (Array.isArray(d.customCats)) {
+            state.customCats = sanitizeCustomCats(d.customCats);
+          }
+          if (Array.isArray(d.customLangs)) {
+            state.customLangs = d.customLangs.filter(function (l) {
+              return l && typeof l.code === "string" && l.code !== "en" && l.code !== "es" && l.name;
+            });
+          }
+          if (d.extraTranslations && typeof d.extraTranslations === "object" && !Array.isArray(d.extraTranslations)) {
+            state.extraTranslations = d.extraTranslations;
+          }
+          var validCodes = getAllLangs().map(function (l) { return l.code; });
+          if (validCodes.indexOf(d.lang) !== -1) state.lang = d.lang;
+          if ([0.65, 0.85, 1.05].indexOf(d.rate) !== -1) state.rate = d.rate;
+          if (Array.isArray(d.favorites)) state.favorites = d.favorites;
+          if (Array.isArray(d.customPhrases)) state.customPhrases = d.customPhrases;
+          if (d.trip && typeof d.trip === "object") {
+            state.trip = {
+              ship: String(d.trip.ship || ""),
+              cabin: String(d.trip.cabin || ""),
+              phone: String(d.trip.phone || ""),
+              hotel: String(d.trip.hotel || "")
+            };
+          }
+          if (!toastMsg) toastMsg = "Данные успешно восстановлены";
+        }
+
+        if (!toastMsg) {
+          throw new Error("empty");
+        }
       }
-      if (d.extraTranslations && typeof d.extraTranslations === "object" && !Array.isArray(d.extraTranslations)) {
-        state.extraTranslations = d.extraTranslations;
-      }
-      var validCodes = getAllLangs().map(function (l) { return l.code; });
-      if (validCodes.indexOf(d.lang) !== -1) state.lang = d.lang;
-      if ([0.65, 0.85, 1.05].indexOf(d.rate) !== -1) state.rate = d.rate;
-      if (Array.isArray(d.favorites)) state.favorites = d.favorites;
-      if (Array.isArray(d.customPhrases)) state.customPhrases = d.customPhrases;
-      if (d.trip && typeof d.trip === "object") {
-        state.trip = {
-          ship: String(d.trip.ship || ""),
-          cabin: String(d.trip.cabin || ""),
-          phone: String(d.trip.phone || ""),
-          hotel: String(d.trip.hotel || "")
-        };
-      }
+
       saveState();
+      refreshCatSelect();
       renderLangGrid();
       renderLangManageList();
       setLang(state.lang);
@@ -3583,9 +3761,9 @@ document.getElementById("import-file").addEventListener("change", function (e) {
       renderTripSummary();
       buildChips();
       render();
-      showToast("Данные успешно восстановлены");
+      showToast(toastMsg);
     } catch (err) {
-      showToast("Неверный формат файла JSON");
+      showToast("В файле не найдено фраз или данных копии");
     }
   };
   reader.readAsText(file);
@@ -3770,7 +3948,7 @@ function applyUrlShortcuts() {
     var params = new URLSearchParams(window.location.search);
     var shortcutCat = params.get("cat");
     if (shortcutCat) {
-      var valid = CATS.some(function (c) { return c[0] === shortcutCat; });
+      var valid = getAllCats().some(function (c) { return c[0] === shortcutCat; });
       if (valid || shortcutCat === "fav" || shortcutCat === "custom") {
         cat = shortcutCat;
       }
